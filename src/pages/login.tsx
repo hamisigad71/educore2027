@@ -348,6 +348,7 @@ export default function Login() {
         // Store active admission number, teacher class, and school name so Portal personalizes dynamically
         if (admissionNumber) {
           localStorage.setItem("educore_active_student_adm", admissionNumber.trim());
+          localStorage.setItem("educore_admission_number", admissionNumber.trim());
         }
         if (schoolName) {
           localStorage.setItem("educore_school_name", schoolName.trim());

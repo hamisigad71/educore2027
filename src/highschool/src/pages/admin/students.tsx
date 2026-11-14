@@ -211,6 +211,27 @@ export default function AdminStudents() {
       status: "active",
     }));
 
+    // Register imported students into the global whitelist so parents/students can immediately create accounts
+    try {
+      const existingWhitelist = JSON.parse(localStorage.getItem("educore_registered_students") || "[]");
+      const updatedWhitelist = [...imported.map(r => ({
+        id: `hs_import_${Date.now()}_${r.admission}`,
+        admission: r.admission,
+        admission_number: r.admission,
+        name: r.name,
+        Full_Name: r.name,
+        klass: r.klass,
+        parent: r.parent,
+        phone: r.phone,
+        balance: Number(r.balance || 0),
+        termFee: Number(r.termFee || 0),
+        paidAmount: Number(r.paidAmount || 0),
+        portal: "highschool",
+        isValid: true
+      })), ...existingWhitelist];
+      localStorage.setItem("educore_registered_students", JSON.stringify(updatedWhitelist));
+    } catch (_) {}
+
     setStudents((prev) => [...newItems, ...prev]);
   };
 
