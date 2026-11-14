@@ -361,7 +361,7 @@ export default function PortalDashboard() {
                   <span className="text-[10px] font-bold uppercase tracking-wider">Student Portal</span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mt-1">
-                  Hello, <span className="text-indigo-600 font-extrabold">{user?.name?.split(" ")[0] || student.name.split(" ")[0]}</span> 👋
+                  Hello, <span className="text-indigo-600 font-extrabold">{student.name.split(" ")[0]}</span> 👋
                 </h2>
               </div>
               <p className="text-sm text-slate-500 max-w-xl font-medium leading-relaxed">

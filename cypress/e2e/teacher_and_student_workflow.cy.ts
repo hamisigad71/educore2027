@@ -82,6 +82,7 @@ describe('Teacher Workflow & Student Results Verification', () => {
       win.localStorage.setItem('educore_demo_role', 'parent');
       win.localStorage.setItem('portal', 'primary');
       win.localStorage.setItem('educore_admission_number', 'ADM-2027-014');
+      win.localStorage.setItem('educore_active_student_adm', 'ADM-2027-014');
       win.localStorage.setItem('user', JSON.stringify({
         id: 'stu-2027-014',
         name: 'Stacy Moraa',
