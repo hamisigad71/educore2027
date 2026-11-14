@@ -236,7 +236,9 @@ export default function PortalDashboard() {
 
   // Retrieve active personalized student profile from session or registration
   const activeStudentProfile = React.useMemo(() => {
-    const activeAdm = typeof window !== "undefined" ? localStorage.getItem("educore_active_student_adm") : null;
+    const activeAdm = typeof window !== "undefined"
+      ? (localStorage.getItem("educore_active_student_adm") || localStorage.getItem("educore_admission_number"))
+      : null;
     return getActiveStudentProfile(activeAdm || undefined);
   }, []);
 
@@ -278,7 +280,7 @@ export default function PortalDashboard() {
     photo: user?.photo || "",
   } : {
     id: activeStudentProfile.id,
-    name: user?.name && user.name !== "Student" ? user.name : activeStudentProfile.name,
+    name: activeStudentProfile.name || (user?.name && user.name !== "Student" ? user.name : "Student"),
     admission: activeStudentProfile.admission_number,
     klass: activeStudentProfile.className,
     balance: activeStudentProfile.balance,

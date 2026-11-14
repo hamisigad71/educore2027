@@ -145,6 +145,37 @@ export interface TeacherProfile {
  * Fetch the logged-in teacher's profile, subject, and assigned classes
  */
 export async function getTeacherProfile(userId?: string): Promise<TeacherProfile | null> {
+  // If running in local demo / cypress mode, prioritize localStorage profile
+  if (typeof window !== "undefined" && localStorage.getItem("educore_demo_role") === "teacher" && !userId) {
+    const isClassTeacher = localStorage.getItem("educore_teacher_is_class_teacher") === "true";
+    const customClass = localStorage.getItem("educore_teacher_class");
+    const rawSubjects = localStorage.getItem("educore_teacher_subjects");
+    const teacherName = JSON.parse(localStorage.getItem("user") || "{}").name || "Teacher";
+
+    let teacherSubjects: string[] = ["Mathematics & English"];
+    if (rawSubjects) {
+      try {
+        const parsed = JSON.parse(rawSubjects);
+        if (Array.isArray(parsed) && parsed.length > 0) teacherSubjects = parsed;
+      } catch (_) {}
+    }
+
+    const assignedClasses = customClass ? [customClass] : ["Grade 5 Blue", "Grade 3 Red"];
+    const subjectTitle = teacherSubjects.join(" & ");
+
+    return {
+      id: "teacher-dynamic-001",
+      name: teacherName,
+      tscNumber: localStorage.getItem("educore_teacher_tsc") || "TSC/204850",
+      subject: isClassTeacher ? `Class Teacher (${assignedClasses[0]}) · ${subjectTitle}` : subjectTitle,
+      subjects: teacherSubjects,
+      isClassTeacher,
+      assignedClass: customClass || undefined,
+      classes: assignedClasses,
+      totalStudents: assignedClasses.length * 35,
+    };
+  }
+
   try {
     let query = supabase
       .from("teachers")

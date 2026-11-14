@@ -505,7 +505,7 @@ export function getActiveStudentProfile(admissionNumber?: string): TestStudentPr
   // Check localStorage for recently registered student
   if (typeof window !== "undefined") {
     try {
-      const activeAdm = localStorage.getItem("educore_active_student_adm");
+      const activeAdm = localStorage.getItem("educore_active_student_adm") || localStorage.getItem("educore_admission_number");
       if (activeAdm) {
         const found = findTestStudentByAdmission(activeAdm);
         if (found) return found;

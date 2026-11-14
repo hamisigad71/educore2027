@@ -42,7 +42,7 @@ describe('Teacher Workflow & Student Results Verification', () => {
 
     // Mark as Class Teacher
     cy.contains('button', 'Yes').click({ force: true });
-    cy.get('input[placeholder="e.g. Form 3 West, Grade 5 Blue"]').type('Grade 5 Blue', { force: true });
+    cy.get('input[placeholder="e.g. Grade 5 Blue"]').type('Grade 5 Blue', { force: true });
 
     // Email & Password
     cy.get('input[type="email"]').type('peter.omondi@shule.ke', { force: true });
