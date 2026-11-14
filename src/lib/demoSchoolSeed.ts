@@ -486,11 +486,51 @@ export function initializeDemoSchoolData() {
 }
 
 /**
- * Find student by admission number
+ * Find student by admission number (checks seed roster AND dynamic admin-imported roster)
  */
 export function findTestStudentByAdmission(adm: string): TestStudentProfile | undefined {
   const clean = adm.trim().toLowerCase();
-  return TEST_STUDENTS_ROSTER.find(s => s.admission_number.toLowerCase() === clean);
+  const seedMatch = TEST_STUDENTS_ROSTER.find(s => s.admission_number.toLowerCase() === clean);
+  if (seedMatch) return seedMatch;
+
+  // Check dynamically imported students from localStorage
+  if (typeof window !== "undefined") {
+    try {
+      const registeredList = JSON.parse(localStorage.getItem("educore_registered_students") || "[]");
+      const dynamicMatch = registeredList.find((r: any) => 
+        (r.admission && r.admission.toLowerCase() === clean) ||
+        (r.admission_number && r.admission_number.toLowerCase() === clean)
+      );
+      if (dynamicMatch) {
+        return {
+          id: dynamicMatch.id || `dyn-${clean}`,
+          admission_number: dynamicMatch.admission || dynamicMatch.admission_number || adm,
+          name: dynamicMatch.name || dynamicMatch.Full_Name || "Student",
+          firstName: (dynamicMatch.name || dynamicMatch.Full_Name || "Student").split(" ")[0],
+          lastName: (dynamicMatch.name || dynamicMatch.Full_Name || "Student").split(" ").slice(1).join(" ") || "Student",
+          className: dynamicMatch.klass || "Grade 5 Blue",
+          portal: dynamicMatch.portal === "highschool" ? "highschool" : "primaryschool",
+          gender: dynamicMatch.gender || "Male",
+          guardian_name: dynamicMatch.parent || "Guardian",
+          guardian_phone: dynamicMatch.phone || "+254 700 000 000",
+          totalBilled: Number(dynamicMatch.termFee || dynamicMatch.balance || 24000),
+          totalPaid: Number(dynamicMatch.paidAmount || 0),
+          balance: Number(dynamicMatch.balance || 0),
+          feeStatus: Number(dynamicMatch.balance || 0) === 0 ? "cleared" : "partial",
+          meanScore: 78,
+          overallGrade: "A-",
+          overallPoints: 11,
+          academicResults: [
+            { subjectName: "Mathematics Activities", marks: 82, grade: "EE", points: 4, remarks: "Exceeds Expectations" },
+            { subjectName: "English Language Activities", marks: 78, grade: "ME", points: 3, remarks: "Meets Expectations" },
+            { subjectName: "Science & Technology", marks: 80, grade: "EE", points: 4, remarks: "Exceeds Expectations" },
+            { subjectName: "Kiswahili Language Activities", marks: 75, grade: "ME", points: 3, remarks: "Meets Expectations" },
+          ]
+        };
+      }
+    } catch (_) {}
+  }
+  return undefined;
 }
 
 /**
