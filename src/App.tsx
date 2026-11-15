@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useState, useEffect, useRef, Component } from "react";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { SubscriptionProvider } from "@/context/SubscriptionContext";
+import { FeatureGate } from "@/components/subscription/FeatureGate";
 import Loader from "@/components/ui/loader";
 import ChatbotWidget from "@/components/ui/ChatbotWidget";
 
@@ -266,7 +268,7 @@ function AppRoutes() {
         <Route path="classes" element={<HSTeacherClasses />} />
         <Route path="students" element={<HSTeacherStudents />} />
         <Route path="marks" element={<HSTeacherMarks />} />
-        <Route path="upload-marks" element={<HSTeacherUploadMarks />} />
+        <Route path="upload-marks" element={<FeatureGate featureId="ai_broadsheet"><HSTeacherUploadMarks /></FeatureGate>} />
         <Route path="attendance" element={<HSTeacherAttendance />} />
         <Route path="profile" element={<HSTeacherProfile />} />
         <Route path="lessons" element={<HSTeacherLessons />} />
@@ -381,8 +383,8 @@ function AppRoutes() {
         <Route path="fees" element={<AdminFees />} />
         <Route path="results" element={<AdminResults />} />
         <Route path="attendance" element={<AdminAttendance />} />
-        <Route path="timetable" element={<AdminTimetable />} />
-        <Route path="nemis" element={<NemisSyncPage />} />
+        <Route path="timetable" element={<FeatureGate featureId="ai_timetable"><AdminTimetable /></FeatureGate>} />
+        <Route path="nemis" element={<FeatureGate featureId="nemis_sync"><NemisSyncPage /></FeatureGate>} />
         <Route path="exeat" element={<GateExeatPage />} />
         <Route path="staff" element={<AdminStaffManagement />} />
       </Route>
@@ -395,8 +397,8 @@ function AppRoutes() {
         <Route path="classes" element={<TeacherClasses />} />
         <Route path="students" element={<TeacherStudents />} />
         <Route path="marks" element={<TeacherMarks />} />
-        <Route path="cbc-assessments" element={<CbcAssessmentPage />} />
-        <Route path="upload-marks" element={<TeacherUploadMarks />} />
+        <Route path="cbc-assessments" element={<FeatureGate featureId="cbc_schemes"><CbcAssessmentPage /></FeatureGate>} />
+        <Route path="upload-marks" element={<FeatureGate featureId="ai_broadsheet"><TeacherUploadMarks /></FeatureGate>} />
         <Route path="attendance" element={<TeacherAttendance />} />
         <Route path="profile" element={<TeacherProfile />} />
         <Route path="lessons" element={<TeacherLessons />} />
@@ -428,7 +430,7 @@ function AppRoutes() {
         <Route path="conduct" element={<PortalConduct />} />
         <Route path="meals" element={<PortalMeals />} />
         <Route path="activities" element={<PortalActivities />} />
-        <Route path="vault" element={<PortalVault />} />
+        <Route path="vault" element={<FeatureGate featureId="digital_vault"><PortalVault /></FeatureGate>} />
         <Route path="store" element={<PortalStore />} />
       </Route>
 
@@ -571,17 +573,19 @@ export default function App() {
     <ErrorBoundary>
       <BrowserRouter>
         <AuthProvider>
-          <div style={{ fontFamily: "Inter, system-ui, -apple-system, Roboto, sans-serif" }}>
-            <style>{`
-              * { -webkit-font-smoothing: antialiased; box-sizing: border-box; }
-              :root { color-scheme: light; }
-            `}</style>
-            <NavigationLoader />
-            <AppRoutes />
-            <ChatbotWidget />
-            <PwaInstallBanner />
-            <Toaster />
-          </div>
+          <SubscriptionProvider>
+            <div style={{ fontFamily: "Inter, system-ui, -apple-system, Roboto, sans-serif" }}>
+              <style>{`
+                * { -webkit-font-smoothing: antialiased; box-sizing: border-box; }
+                :root { color-scheme: light; }
+              `}</style>
+              <NavigationLoader />
+              <AppRoutes />
+              <ChatbotWidget />
+              <PwaInstallBanner />
+              <Toaster />
+            </div>
+          </SubscriptionProvider>
         </AuthProvider>
       </BrowserRouter>
     </ErrorBoundary>

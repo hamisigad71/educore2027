@@ -82,8 +82,8 @@ const adminNav: NavGroup[] = [
     items: [
       { to: "/admin/results",    label: "Results",    icon: BarChart3    },
       { to: "/admin/attendance", label: "Attendance", icon: CalendarDays },
-      { to: "/admin/timetable",  label: "Timetable",  icon: CalendarClock },
-      { to: "/admin/nemis",      label: "NEMIS Sync", icon: RefreshCw },
+      { to: "/admin/timetable",  label: "Timetable",  icon: CalendarClock, badge: "PRO", badgeVariant: "warning" as const },
+      { to: "/admin/nemis",      label: "NEMIS Sync", icon: RefreshCw, badge: "PRO", badgeVariant: "warning" as const },
       { to: "/admin/exeat",      label: "Gate Pass / Exeat", icon: KeyRound },
     ],
   },
@@ -114,7 +114,7 @@ const teacherNav: NavGroup[] = [
       { to: "/teacher/classes",     label: "My Classes",     icon: Users, badge: "5" },
       { to: "/teacher/lessons",     label: "Lesson Planner", icon: BookOpen },
       { to: "/teacher/timetable",   label: "My Timetable",   icon: CalendarClock },
-      { to: "/teacher/cbc-assessments", label: "CBC Rubrics", icon: Award, badge: "CBC", badgeVariant: "success" as const },
+      { to: "/teacher/cbc-assessments", label: "CBC Rubrics", icon: Award, badge: "PRO", badgeVariant: "warning" as const },
       { to: "/teacher/resources",   label: "Resources",      icon: Library },
       { to: "/teacher/assignments", label: "Assignments",    icon: FileText },
     ],
@@ -124,7 +124,7 @@ const teacherNav: NavGroup[] = [
     items: [
       { to: "/teacher/students",      label: "Students",      icon: GraduationCap },
       { to: "/teacher/marks",         label: "Enter Marks",   icon: ClipboardList },
-      { to: "/teacher/upload-marks",  label: "Upload Marks",  icon: Upload, badge: "PDF", badgeVariant: "success" as const },
+      { to: "/teacher/upload-marks",  label: "Upload Marks",  icon: Upload, badge: "PRO", badgeVariant: "warning" as const },
       { to: "/teacher/attendance",    label: "Attendance",    icon: CalendarDays },
     ],
   },
@@ -192,7 +192,7 @@ const portalNav: NavGroup[] = [
   {
     groupLabel: "Administrative",
     items: [
-      { to: "/parent-and-student-portal/vault",      label: "Document Vault",  icon: Archive         },
+      { to: "/parent-and-student-portal/vault",      label: "Document Vault",  icon: Archive, badge: "PRO", badgeVariant: "warning" as const },
       { to: "/parent-and-student-portal/store",      label: "Uniform Store",   icon: ShoppingBag     },
     ],
   },
