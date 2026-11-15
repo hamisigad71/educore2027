@@ -461,7 +461,10 @@ export function initializeDemoSchoolData() {
   if (typeof window === "undefined") return;
 
   try {
-    // 1. Whitelist for admission number validation
+    // 1. Whitelist for admission number validation (merge with any dynamically registered students)
+    const existingRaw = localStorage.getItem("educore_registered_students");
+    const existingList: any[] = existingRaw ? JSON.parse(existingRaw) : [];
+
     const whitelistPayload = TEST_STUDENTS_ROSTER.map(s => ({
       id: s.id,
       admission: s.admission_number,
@@ -478,7 +481,12 @@ export function initializeDemoSchoolData() {
       isValid: true
     }));
 
-    localStorage.setItem("educore_registered_students", JSON.stringify(whitelistPayload));
+    // Preserve any dynamically added students not in TEST_STUDENTS_ROSTER
+    const dynamicOnly = existingList.filter(e => 
+      !TEST_STUDENTS_ROSTER.some(s => s.admission_number.toLowerCase() === (e.admission || e.admission_number || "").toLowerCase())
+    );
+
+    localStorage.setItem("educore_registered_students", JSON.stringify([...whitelistPayload, ...dynamicOnly]));
     localStorage.setItem("educore_demo_students_roster", JSON.stringify(TEST_STUDENTS_ROSTER));
   } catch (e) {
     console.warn("Could not seed demo students into localStorage:", e);

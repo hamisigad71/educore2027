@@ -84,42 +84,42 @@ describe('Admin Bulk Student Onboarding & Student/Parent Account Claim', () => {
   });
 
   it('3. Newly registered student logs in and sees their exact uploaded data', () => {
-    // Set authenticated session for the new student and persist student in roster
-    cy.window().then((win) => {
-      win.localStorage.setItem('educore_demo_role', 'parent');
-      win.localStorage.setItem('portal', 'primary');
-      win.localStorage.setItem('educore_admission_number', newStudentAdm);
-      win.localStorage.setItem('educore_active_student_adm', newStudentAdm);
-      
-      const existingRoster = JSON.parse(win.localStorage.getItem('educore_registered_students') || '[]');
-      const newEntry = {
-        id: `stu-${uniqueId}`,
-        admission: newStudentAdm,
-        admission_number: newStudentAdm,
-        name: newStudentName,
-        Full_Name: newStudentName,
-        klass: newStudentClass,
-        parent: 'Hassan Baraka',
-        phone: '+254722001122',
-        balance: 14500,
-        termFee: 32000,
-        paidAmount: 17500,
-        portal: 'primaryschool',
-        isValid: true
-      };
-      win.localStorage.setItem('educore_registered_students', JSON.stringify([newEntry, ...existingRoster]));
+    // Visit Student/Parent Dashboard and setup localStorage before page loads
+    cy.visit('/parent-and-student-portal/dashboard', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem('educore_demo_role', 'parent');
+        win.localStorage.setItem('portal', 'primary');
+        win.localStorage.setItem('educore_admission_number', newStudentAdm);
+        win.localStorage.setItem('educore_active_student_adm', newStudentAdm);
+        
+        const existingRoster = JSON.parse(win.localStorage.getItem('educore_registered_students') || '[]');
+        const newEntry = {
+          id: `stu-${uniqueId}`,
+          admission: newStudentAdm,
+          admission_number: newStudentAdm,
+          name: newStudentName,
+          Full_Name: newStudentName,
+          klass: newStudentClass,
+          parent: 'Hassan Baraka',
+          phone: '+254722001122',
+          balance: 14500,
+          termFee: 32000,
+          paidAmount: 17500,
+          portal: 'primaryschool',
+          isValid: true
+        };
+        win.localStorage.setItem('educore_registered_students', JSON.stringify([newEntry, ...existingRoster]));
 
-      win.localStorage.setItem('user', JSON.stringify({
-        id: `stu-${uniqueId}`,
-        name: newStudentName,
-        role: 'parent',
-        admissionNumber: newStudentAdm,
-        className: newStudentClass
-      }));
+        win.localStorage.setItem('user', JSON.stringify({
+          id: `stu-${uniqueId}`,
+          name: newStudentName,
+          role: 'parent',
+          admissionNumber: newStudentAdm,
+          className: newStudentClass
+        }));
+      }
     });
 
-    // Visit Student/Parent Dashboard
-    cy.visit('/parent-and-student-portal/dashboard');
     cy.get('body').should('be.visible');
 
     // Confirm exact uploaded admission number and class stream display
@@ -127,11 +127,25 @@ describe('Admin Bulk Student Onboarding & Student/Parent Account Claim', () => {
     cy.contains(newStudentClass).should('exist');
 
     // Verify Fees & Payments
-    cy.visit('/parent-and-student-portal/fees');
+    cy.visit('/parent-and-student-portal/fees', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem('educore_demo_role', 'parent');
+        win.localStorage.setItem('portal', 'primary');
+        win.localStorage.setItem('educore_admission_number', newStudentAdm);
+        win.localStorage.setItem('educore_active_student_adm', newStudentAdm);
+      }
+    });
     cy.get('body').should('be.visible');
 
     // Verify Results
-    cy.visit('/parent-and-student-portal/results');
+    cy.visit('/parent-and-student-portal/results', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem('educore_demo_role', 'parent');
+        win.localStorage.setItem('portal', 'primary');
+        win.localStorage.setItem('educore_admission_number', newStudentAdm);
+        win.localStorage.setItem('educore_active_student_adm', newStudentAdm);
+      }
+    });
     cy.get('body').should('be.visible');
 
     cy.screenshot('new-student-exact-data-verified');
