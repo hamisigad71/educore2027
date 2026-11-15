@@ -85,7 +85,7 @@ export default function TeacherDashboard() {
   return (
     <div className="space-y-6">
       <PageHeader 
-        title={`Welcome, ${user?.name?.split(" ")[1] ?? "Teacher"} 👋`} 
+        title={`Welcome, ${teacher.name ? teacher.name.split(" ")[0] : (user?.name?.split(" ")[0] ?? "Teacher")} 👋`} 
         subtitle="Here's a snapshot of your classes and performance today" 
       />
 

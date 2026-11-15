@@ -80,7 +80,17 @@ const roleProfiles: Record<string, AuthUser> = {
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => {
-    const storedDemo = localStorage.getItem("educore_demo_role");
+    // Prioritize user session created during registration
+    if (typeof window !== "undefined") {
+      try {
+        const storedUser = localStorage.getItem("user");
+        if (storedUser) {
+          const parsed = JSON.parse(storedUser);
+          if (parsed && parsed.name && parsed.role) return parsed;
+        }
+      } catch (_) {}
+    }
+    const storedDemo = typeof window !== "undefined" ? localStorage.getItem("educore_demo_role") : null;
     if (storedDemo && roleProfiles[storedDemo]) {
       return roleProfiles[storedDemo];
     }

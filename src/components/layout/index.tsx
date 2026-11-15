@@ -997,7 +997,7 @@ export function PageHeader({
               {title}
             </h1>
             <div className="flex items-center justify-center sm:justify-start gap-2 text-indigo-100/70 text-[11px] font-semibold uppercase tracking-wider">
-               <MapPin size={12} /> Greenwood High School
+               <MapPin size={12} /> {typeof window !== "undefined" ? (localStorage.getItem("educore_school_name") || "EduCore Academy") : "EduCore Academy"}
             </div>
           </div>
           {actions && (

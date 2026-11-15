@@ -114,7 +114,7 @@ export default function TeacherDashboard() {
     <div className="space-y-6">
       <PageHeader 
         variant="banner"
-        title={`Hello, ${user?.name?.split(" ")[1] ?? "Teacher"} 👋`} 
+        title={`Hello, ${teacher.name ? teacher.name.split(" ")[0] : (user?.name?.split(" ")[0] ?? "Teacher")} 👋`} 
         subtitle={getGreeting()} 
       />
 
