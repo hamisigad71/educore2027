@@ -160,7 +160,7 @@ export default function StaffDashboard() {
            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {modules.map((m) => (
                 <Link key={m.id} to={m.path}>
-                  <Card className="h-full border-slate-200/80 hover:border-indigo-400 hover:shadow-xl hover:shadow-indigo-500/5 transition-all group overflow-hidden relative cursor-pointer">
+                  <Card className="h-full hover:border-indigo-400 transition-all group overflow-hidden relative cursor-pointer">
                     <CardContent className="p-6">
                        <div className="flex items-start justify-between mb-6">
                           <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center border shadow-sm transition-transform group-hover:scale-110 duration-300", m.color)}>
@@ -198,7 +198,7 @@ export default function StaffDashboard() {
                  <Badge className="bg-rose-500 text-white font-black text-[9px] border-0">3 URGENT</Badge>
               </div>
               
-              <Card className="border-slate-200/80 shadow-sm overflow-hidden">
+              <Card className="overflow-hidden">
                  <CardContent className="p-0">
                     {[
                       { action: "Visitor Log", area: "Main Gate", time: "08:30 AM", type: "Security", icon: Shield, color: "text-emerald-500" },
@@ -226,7 +226,7 @@ export default function StaffDashboard() {
            </div>
 
            {/* Quick Search */}
-           <Card className="bg-slate-100/50 border-slate-200 border-dashed border-2 p-6 flex flex-col items-center justify-center text-center space-y-3">
+           <Card className="bg-slate-100/50 border-dashed border-2 p-6 flex flex-col items-center justify-center text-center space-y-3">
               <div className="h-12 w-12 rounded-full bg-white flex items-center justify-center text-slate-300">
                  <Search size={24} />
               </div>

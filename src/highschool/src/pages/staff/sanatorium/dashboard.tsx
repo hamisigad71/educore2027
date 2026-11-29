@@ -53,7 +53,7 @@ export default function SanatoriumPortal() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((s) => (
-          <Card key={s.label} className="shadow-sm border-slate-200/80 group hover:border-indigo-100 transition-colors">
+          <Card key={s.label} className="group hover:border-indigo-100 transition-colors">
             <CardContent className="p-5">
               <div className="flex items-center gap-3 mb-3">
                 <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center border", s.bg)}>
@@ -69,7 +69,7 @@ export default function SanatoriumPortal() {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Clinic Visit Logs */}
-        <Card className="xl:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="xl:col-span-2">
           <CardHeader className="p-0">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 pt-5 pb-4">
               <div>
@@ -149,7 +149,7 @@ export default function SanatoriumPortal() {
 
         {/* Medical Inventory & Support */}
         <div className="space-y-6">
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardHeader className="pb-3 px-6 pt-5">
                <CardTitle className="text-xs font-bold text-slate-400 uppercase tracking-widest leading-none">Medical Inventory</CardTitle>
             </CardHeader>
@@ -177,7 +177,7 @@ export default function SanatoriumPortal() {
             </CardContent>
           </Card>
 
-          <Card className="shadow-sm border-slate-200/80 bg-slate-900 text-white p-6 relative overflow-hidden group">
+          <Card className="bg-slate-900 text-white p-6 relative overflow-hidden group">
             <div className="relative z-10 space-y-4">
                <div className="flex items-center gap-3">
                  <div className="h-10 w-10 rounded-2xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center">

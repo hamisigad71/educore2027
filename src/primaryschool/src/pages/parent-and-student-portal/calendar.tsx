@@ -40,7 +40,7 @@ export default function PortalCalendar() {
 
       <div className="grid gap-8 lg:grid-cols-3">
          {/* Calendar View Container */}
-         <Card className="lg:col-span-2 border-slate-200/60 shadow-soft bg-white rounded-[32px] overflow-hidden">
+         <Card className="lg:col-span-2 overflow-hidden">
             <div className="p-8 border-b border-slate-100 flex items-center justify-between">
                <div className="flex items-center gap-4">
                   <h3 className="text-xl font-medium text-slate-900 tracking-tight">{currentMonth}</h3>
@@ -128,7 +128,7 @@ export default function PortalCalendar() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}
                   >
-                    <Card className="border-slate-200/60 shadow-soft bg-white hover:shadow-xl hover:shadow-slate-200/40 transition-all duration-500 rounded-[32px] overflow-hidden group">
+                    <Card className="transition-all duration-500 overflow-hidden group">
                        <CardContent className="p-6">
                           <div className="flex items-center gap-4 mb-4">
                              <div className={cn("h-10 w-10 rounded-2xl flex items-center justify-center text-white shrink-0", event.color)}>

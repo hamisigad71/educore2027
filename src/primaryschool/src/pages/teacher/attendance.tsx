@@ -6,6 +6,7 @@ import { teachersSeed, studentsSeed } from "@/primaryschool/src/data/mockData";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -83,7 +84,7 @@ export default function TeacherAttendance() {
         </div>
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardContent className="p-0">
           <Table>
             <TableHeader>
@@ -117,24 +118,27 @@ export default function TeacherAttendance() {
                     </TableCell>
 
                     <TableCell className="py-4 text-center">
-                       <button
+                       <Button
+                         type="button"
+                         variant="outline"
+                         size="xs"
                          onClick={() => toggle(s.id)}
                          className={cn(
-                           "inline-flex items-center justify-center h-8 px-4 rounded-full text-[10px] font-bold border-2 transition-all",
-                           absent.includes(s.id) 
-                            ? "bg-rose-50 text-rose-600 border-rose-200" 
-                            : "bg-emerald-50 text-emerald-600 border-emerald-200"
+                           "rounded-full px-3 text-[10px] font-bold",
+                           absent.includes(s.id)
+                            ? "bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100"
+                            : "bg-emerald-50 text-emerald-600 border-emerald-200 hover:bg-emerald-100"
                          )}
                        >
                          {absent.includes(s.id) ? "ABSENT" : "PRESENT"}
-                       </button>
+                       </Button>
                     </TableCell>
 
                     <TableCell className="pr-6 py-4 text-right">
-                       <input 
-                         type="text" 
+                       <Input
+                         type="text"
                          placeholder="Add note..."
-                         className="h-8 text-[10px] border-b border-transparent focus:border-indigo-300 outline-none bg-transparent placeholder:text-slate-300 text-right w-32" 
+                         className="h-8 text-xs border-transparent bg-transparent hover:border-border focus-visible:bg-background text-right w-32 ml-auto"
                        />
                     </TableCell>
                 </TableRow>

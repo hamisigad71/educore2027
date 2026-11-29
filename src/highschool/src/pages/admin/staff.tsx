@@ -46,7 +46,7 @@ export default function AdminStaffManagement() {
            { title: "Active Tasks", val: "124", icon: Target, color: "text-amber-500" },
            { title: "Cleared Duties", val: "956", icon: ShieldCheck, color: "text-blue-500" }
          ].map((stat, i) => (
-            <Card key={i} className="shadow-sm border-slate-200/80">
+            <Card key={i}>
                <CardContent className="p-5 flex items-center justify-between">
                   <div>
                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{stat.title}</p>
@@ -60,7 +60,7 @@ export default function AdminStaffManagement() {
          ))}
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardHeader className="p-0">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 pt-5 pb-4">
              <div>

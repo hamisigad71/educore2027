@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ShieldCheck, Mail, Phone, RefreshCw, ArrowRight, CheckCircle2, AlertCircle, KeyRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/use-toast";
@@ -178,60 +179,58 @@ export default function OtpVerificationModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-[480px] p-0 overflow-hidden rounded-[32px] border-zinc-200/60 shadow-2xl bg-white shadow-black/5">
-        <div className="p-8 relative">
-          
-          {/* Header Icon */}
-          <div className="flex items-center justify-between mb-6">
-            <div className="h-12 w-12 rounded-full bg-zinc-100/80 border border-zinc-200/50 flex items-center justify-center text-zinc-800 shadow-sm">
-              <KeyRound size={20} strokeWidth={1.5} />
+      <DialogContent className="sm:max-w-[460px] p-6">
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div className="size-10 rounded-lg bg-muted flex items-center justify-center text-foreground">
+              <KeyRound size={18} strokeWidth={1.75} />
             </div>
-            <Badge variant="outline" className="bg-white text-zinc-500 border-zinc-200 text-[10px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">
+            <Badge variant="outline" className="uppercase tracking-wider text-[10px]">
               Two-Factor Auth
             </Badge>
           </div>
 
-          <h3 className="text-2xl font-semibold text-zinc-900 tracking-tight mb-2">
-            Confirm Your Identity
-          </h3>
-          <p className="text-sm text-zinc-500 font-medium leading-relaxed mb-8">
-            Enter the 8-digit confirmation code sent to your choice of communication channel.
-          </p>
+          <DialogHeader>
+            <DialogTitle className="text-xl font-semibold">Confirm Your Identity</DialogTitle>
+            <DialogDescription>
+              Enter the 8-digit confirmation code sent to your choice of communication channel.
+            </DialogDescription>
+          </DialogHeader>
 
           {/* Delivery Channel Selector */}
-          <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-zinc-100/80 rounded-2xl mb-8">
-            <button
+          <div className="grid grid-cols-2 gap-1.5 p-1 bg-muted rounded-lg">
+            <Button
               type="button"
+              variant={channel === "email" ? "outline" : "ghost"}
+              size="sm"
               onClick={() => handleChannelSwitch("email")}
               className={cn(
-                "flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold transition-all duration-300",
-                channel === "email"
-                  ? "bg-white text-zinc-900 shadow-sm border border-zinc-200/50 ring-1 ring-black/5"
-                  : "text-zinc-500 hover:text-zinc-700"
+                "h-9 text-xs font-semibold",
+                channel === "email" ? "bg-background shadow-sm" : "text-muted-foreground"
               )}
             >
-              <Mail size={14} strokeWidth={2} />
+              <Mail size={14} />
               <span className="truncate">Email ({maskedEmail.split("@")[0]})</span>
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant={channel === "phone" ? "outline" : "ghost"}
+              size="sm"
               onClick={() => handleChannelSwitch("phone")}
               className={cn(
-                "flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold transition-all duration-300",
-                channel === "phone"
-                  ? "bg-white text-zinc-900 shadow-sm border border-zinc-200/50 ring-1 ring-black/5"
-                  : "text-zinc-500 hover:text-zinc-700"
+                "h-9 text-xs font-semibold",
+                channel === "phone" ? "bg-background shadow-sm" : "text-muted-foreground"
               )}
             >
-              <Phone size={14} strokeWidth={2} />
+              <Phone size={14} />
               <span className="truncate">SMS ({maskedPhone})</span>
-            </button>
+            </Button>
           </div>
 
           {/* OTP Digit Inputs */}
-          <div className="flex items-center justify-between gap-1.5 sm:gap-2 mb-8" onPaste={handlePaste}>
+          <div className="flex items-center justify-between gap-1.5" onPaste={handlePaste}>
             {otp.map((digit, idx) => (
-              <input
+              <Input
                 key={idx}
                 ref={(el) => { inputRefs.current[idx] = el; }}
                 type="text"
@@ -239,70 +238,67 @@ export default function OtpVerificationModal({
                 value={digit}
                 onChange={(e) => handleInputChange(idx, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(idx, e)}
-                className={cn(
-                  "w-10 sm:w-11 h-12 sm:h-14 text-center text-xl font-semibold rounded-2xl border transition-all duration-200 outline-none",
-                  digit
-                    ? "border-zinc-400 text-zinc-900 bg-zinc-50 shadow-sm"
-                    : "border-zinc-200 bg-zinc-50/50 focus:border-zinc-500 focus:bg-white focus:ring-4 focus:ring-zinc-100",
-                  error && "border-red-400 bg-red-50/50 text-red-900 focus:border-red-500 focus:ring-red-100"
-                )}
+                aria-invalid={Boolean(error)}
+                className="w-10 sm:w-11 h-12 text-center text-lg font-semibold px-0"
               />
             ))}
           </div>
 
           {/* Error Banner */}
           {error && (
-            <div className="mb-6 p-3 rounded-xl bg-red-50/80 border border-red-100 text-red-700 text-sm font-medium flex items-center gap-3 animate-in fade-in slide-in-from-top-1">
-              <AlertCircle size={16} strokeWidth={2} className="flex-shrink-0 text-red-500" />
+            <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive text-sm font-medium flex items-center gap-2.5">
+              <AlertCircle size={16} className="shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Success Banner */}
           {isVerified && (
-            <div className="mb-6 p-3 rounded-xl bg-emerald-50/80 border border-emerald-100 text-emerald-700 text-sm font-medium flex items-center gap-3 animate-in fade-in">
-              <CheckCircle2 size={16} strokeWidth={2} className="text-emerald-500 flex-shrink-0" />
+            <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 text-sm font-medium flex items-center gap-2.5">
+              <CheckCircle2 size={16} className="shrink-0" />
               <span>OTP Verified! Redirecting to portal...</span>
             </div>
           )}
 
           {/* Resend Link & Timer */}
-          <div className="flex items-center justify-between text-sm mb-8">
-            <span className="text-zinc-500 font-medium">Didn't receive code?</span>
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-muted-foreground">Didn't receive code?</span>
             {timer > 0 ? (
-              <span className="font-semibold text-zinc-600 bg-zinc-100/80 px-3 py-1 rounded-full text-xs">
-                Resend in <span className="font-mono text-zinc-900">{timer}s</span>
-              </span>
+              <Badge variant="secondary" className="font-mono text-xs">
+                Resend in {timer}s
+              </Badge>
             ) : (
-              <button
+              <Button
                 type="button"
+                variant="link"
+                size="xs"
                 onClick={() => handleSendOtp(channel)}
                 disabled={loading}
-                className="font-medium text-zinc-900 hover:text-black flex items-center gap-1.5 underline-offset-4 hover:underline transition-colors text-xs"
               >
-                <RefreshCw size={14} className={cn(loading && "animate-spin")} /> Resend Code
-              </button>
+                <RefreshCw size={13} className={cn(loading && "animate-spin")} /> Resend Code
+              </Button>
             )}
           </div>
 
           {/* Action Buttons */}
-          <div className="space-y-3">
+          <div className="space-y-2">
             <Button
               onClick={handleVerify}
               disabled={verifying || isVerified || otp.join("").length < 8}
-              className="w-full h-14 rounded-2xl bg-zinc-900 hover:bg-black text-white font-semibold text-base shadow-lg shadow-zinc-200/50 gap-2 transition-all duration-300"
+              size="lg"
+              className="w-full h-11 font-semibold"
             >
               {verifying ? (
                 <>
-                  <RefreshCw size={18} className="animate-spin opacity-70" /> Verifying...
+                  <RefreshCw size={16} className="animate-spin" /> Verifying...
                 </>
               ) : isVerified ? (
                 <>
-                  <CheckCircle2 size={18} className="opacity-70" /> Access Granted
+                  <CheckCircle2 size={16} /> Access Granted
                 </>
               ) : (
                 <>
-                  Confirm Code <ArrowRight size={18} className="opacity-70" />
+                  Confirm Code <ArrowRight size={16} />
                 </>
               )}
             </Button>
@@ -310,12 +306,11 @@ export default function OtpVerificationModal({
             <Button
               variant="ghost"
               onClick={onClose}
-              className="w-full h-12 rounded-xl text-sm font-medium text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100/50 transition-colors"
+              className="w-full"
             >
               Cancel
             </Button>
           </div>
-
         </div>
       </DialogContent>
     </Dialog>

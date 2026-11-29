@@ -102,7 +102,7 @@ export default function AdminResults() {
           { label: "Submissions", val: "12 / 16", sub: "Subjects Graded", icon: CheckCircle2, color: "bg-emerald-50 text-emerald-600 border-emerald-100" },
           { label: "Target Growth", val: "80.0%", sub: "End of year goal", icon: TrendingUp, color: "bg-purple-50 text-purple-600 border-purple-100" },
         ].map((item, i) => (
-          <Card key={i} className="shadow-sm border-slate-200/80 group overflow-hidden">
+          <Card key={i} className="group overflow-hidden">
             <CardContent className="p-5">
               <div className="flex items-center justify-between mb-4">
                 <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center border transition-all group-hover:scale-105", item.color)}>
@@ -119,7 +119,7 @@ export default function AdminResults() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Submissions Tracker */}
-        <Card className="lg:col-span-1 shadow-sm border-slate-200/80">
+        <Card className="lg:col-span-1">
           <CardHeader className="pb-3">
              <CardTitle className="text-sm font-bold flex items-center gap-2">
                 <Clock size={16} className="text-indigo-600" />
@@ -151,7 +151,7 @@ export default function AdminResults() {
         </Card>
 
         {/* Subject Breakdown */}
-        <Card className="lg:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="lg:col-span-2">
           <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
              <div>
                 <CardTitle className="text-sm font-bold flex items-center gap-2">
@@ -180,7 +180,7 @@ export default function AdminResults() {
                      <div className="flex items-end justify-between">
                         <p className="text-2xl font-bold text-slate-900">{stat.mean}</p>
                         <div className="w-24 pb-1">
-                           <Progress value={parseFloat(stat.mean)} className="h-1 bg-slate-50 [&>div]:bg-indigo-500" />
+                           <Progress value={parseFloat(stat.mean)} className="h-1 bg-slate-50" indicatorClassName="bg-indigo-500" />
                         </div>
                      </div>
                   </div>
@@ -225,7 +225,7 @@ export default function AdminResults() {
          </div>
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
              <Table>
@@ -277,10 +277,7 @@ export default function AdminResults() {
                          </TableCell>
                          <TableCell className="py-4">
                             <div className="w-32">
-                               <Progress value={s.performance} className={cn(
-                                  "h-1 bg-slate-50 shadow-inner [&>div]:transition-all",
-                                  s.performance >= 80 ? "[&>div]:bg-emerald-500" : "[&>div]:bg-indigo-500"
-                               )} />
+                               <Progress value={s.performance} className="h-1 bg-slate-50" indicatorClassName={cn("transition-all", s.performance >= 80 ? "bg-emerald-500" : "bg-indigo-500")} />
                             </div>
                          </TableCell>
                          <TableCell className="pr-6 py-4 text-right">

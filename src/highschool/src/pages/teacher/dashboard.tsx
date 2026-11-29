@@ -9,6 +9,7 @@ import { getTeacherProfile, getTeacherStudents, TeacherProfile, StudentItem } fr
 // shadcn/ui
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 import { Sparkline } from "@/components/ui/charts";
 
@@ -29,7 +30,7 @@ function TeacherStatCard({
   icon: any; sparkData: number[];
 }) {
   return (
-    <Card className="shadow-sm border-slate-200/80">
+    <Card>
       <CardContent className="p-3.5 sm:p-5">
         <div className="flex items-center justify-between mb-3 sm:mb-4">
           <div className={cn("h-8 w-8 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl flex items-center justify-center border", color)}>
@@ -107,7 +108,7 @@ export default function TeacherDashboard() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Today's lessons */}
-        <Card className="lg:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between px-6 py-5 border-b border-slate-50">
             <div>
               <CardTitle className="text-base font-semibold">Today's Schedule</CardTitle>
@@ -151,7 +152,7 @@ export default function TeacherDashboard() {
         </Card>
 
         {/* Quick Actions */}
-        <Card className="shadow-sm border-slate-200/80 overflow-hidden">
+        <Card className="overflow-hidden">
           <CardHeader className="px-6 py-5 border-b border-slate-50">
             <CardTitle className="text-base font-semibold">Instant Actions</CardTitle>
             <CardDescription className="text-xs">Common administrative tasks</CardDescription>
@@ -163,16 +164,16 @@ export default function TeacherDashboard() {
               { label: "Performance Reports", icon: "📊", desc: "Download analytics" },
               { label: "Message Parents", icon: "💬", desc: "Send SMS or Email" },
             ].map((a, i) => (
-              <button key={i} className="flex items-center justify-between p-3.5 rounded-xl border border-slate-100 bg-white hover:bg-indigo-50 hover:border-indigo-100 transition-all text-left shadow-sm group">
+              <Button key={i} type="button" variant="outline" className="h-auto justify-between p-3 text-left group">
                 <div className="flex items-center gap-3">
                   <span className="text-xl">{a.icon}</span>
                   <div>
-                    <p className="text-sm font-bold text-slate-800 group-hover:text-indigo-900">{a.label}</p>
-                    <p className="text-[10px] text-slate-400 font-medium">{a.desc}</p>
+                    <p className="text-sm font-semibold text-foreground group-hover:text-primary">{a.label}</p>
+                    <p className="text-[11px] text-muted-foreground">{a.desc}</p>
                   </div>
                 </div>
-                <ChevronRight size={14} className="text-slate-300 group-hover:text-indigo-400 transition-transgrade group-hover:translate-x-0.5" />
-              </button>
+                <ChevronRight size={14} className="text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-transform" />
+              </Button>
             ))}
           </CardContent>
         </Card>

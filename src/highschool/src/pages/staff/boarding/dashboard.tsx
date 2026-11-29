@@ -55,7 +55,7 @@ export default function BoardingPortal() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {dorms.map((dorm) => (
-          <Card key={dorm.name} className="shadow-sm border-slate-200/80 group hover:border-indigo-100 transition-colors">
+          <Card key={dorm.name} className="group hover:border-indigo-100 transition-colors">
             <CardContent className="p-5">
               <div className="flex items-center justify-between mb-4">
                 <div className="h-9 w-9 rounded-xl bg-slate-50 flex items-center justify-center border border-slate-100 group-hover:bg-indigo-50 group-hover:border-indigo-100 transition-all">
@@ -76,7 +76,7 @@ export default function BoardingPortal() {
                     <span>Occupancy</span>
                     <span className="text-slate-900">{dorm.occupancy} / {dorm.capacity}</span>
                  </div>
-                 <Progress value={(dorm.occupancy / dorm.capacity) * 100} className={cn("h-1.5 bg-slate-100 rounded-full", `[&>div]:${dorm.color}`)} />
+                 <Progress value={(dorm.occupancy / dorm.capacity) * 100} className="h-1.5 bg-slate-100" indicatorClassName={dorm.color} />
               </div>
             </CardContent>
           </Card>
@@ -85,7 +85,7 @@ export default function BoardingPortal() {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Incident Logs */}
-        <Card className="xl:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="xl:col-span-2">
           <CardHeader className="p-0">
              <div className="flex items-center justify-between px-6 pt-5 pb-4">
                <div>
@@ -151,7 +151,7 @@ export default function BoardingPortal() {
 
         {/* Boarding Toolbox */}
         <div className="space-y-6">
-           <Card className="shadow-sm border-slate-200/80">
+           <Card>
              <CardHeader className="pb-3 px-6 pt-5">
                <CardTitle className="text-xs font-bold text-slate-400 uppercase tracking-widest leading-none">Matron's Toolbox</CardTitle>
              </CardHeader>
@@ -162,20 +162,20 @@ export default function BoardingPortal() {
                  { label: "Night Shift Setup", icon: Moon, color: "text-purple-600", bg: "bg-purple-50" },
                  { label: "Bed Capacity Audit", icon: Layers, color: "text-amber-600", bg: "bg-amber-50" },
                ].map((tool) => (
-                 <button key={tool.label} className="w-full flex items-center justify-between p-3 rounded-xl border border-slate-50 hover:border-indigo-100 hover:bg-white transition-all group shadow-sm hover:shadow-md">
+                 <Button key={tool.label} type="button" variant="outline" className="w-full h-auto justify-between p-3 group">
                    <div className="flex items-center gap-3">
                      <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center", tool.bg)}>
                        <tool.icon size={14} className={tool.color} />
                      </div>
-                     <span className="text-xs font-bold text-slate-700 group-hover:text-slate-900">{tool.label}</span>
+                     <span className="text-xs font-semibold text-foreground">{tool.label}</span>
                    </div>
-                   <Plus size={14} className="text-slate-300 group-hover:text-indigo-400" />
-                 </button>
+                   <Plus size={14} className="text-muted-foreground group-hover:text-primary" />
+                 </Button>
                ))}
              </CardContent>
            </Card>
 
-           <Card className="shadow-sm border-slate-200/80 bg-slate-900 text-white overflow-hidden p-6 group">
+           <Card className="bg-slate-900 text-white overflow-hidden p-6 group">
               <div className="relative z-10 space-y-4">
                  <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center">

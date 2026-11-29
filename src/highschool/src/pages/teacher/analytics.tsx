@@ -180,7 +180,7 @@ export default function AnalyticsPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <Card className="border border-slate-100 shadow-sm rounded-2xl bg-white">
+        <Card>
           <CardContent className="pt-6">
             <div className="flex justify-between items-start">
               <div>
@@ -200,7 +200,7 @@ export default function AnalyticsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border border-slate-100 shadow-sm rounded-2xl bg-white">
+        <Card>
           <CardContent className="pt-6">
             <div className="flex justify-between items-start">
               <div>
@@ -217,7 +217,7 @@ export default function AnalyticsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border border-slate-100 shadow-sm rounded-2xl bg-white">
+        <Card>
           <CardContent className="pt-6">
             <div className="flex justify-between items-start">
               <div>
@@ -232,7 +232,7 @@ export default function AnalyticsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border border-slate-100 shadow-sm rounded-2xl bg-white">
+        <Card>
           <CardContent className="pt-6">
             <div className="flex justify-between items-start">
               <div>
@@ -249,7 +249,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Stream Comparison Leaderboard (Zeraki Format) */}
-      <Card className="border border-slate-200/80 shadow-sm rounded-2xl overflow-hidden bg-white">
+      <Card className="overflow-hidden">
         <CardHeader className="bg-slate-50/70 border-b border-slate-100 pb-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -353,7 +353,7 @@ export default function AnalyticsPage() {
 
       {/* Subject-by-Subject Stream Matrix */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 border border-slate-200/80 shadow-sm rounded-2xl overflow-hidden bg-white">
+        <Card className="lg:col-span-2 overflow-hidden">
           <CardHeader className="bg-slate-50/70 border-b border-slate-100 pb-4">
             <div className="flex items-center justify-between">
               <div>
@@ -418,7 +418,7 @@ export default function AnalyticsPage() {
         </Card>
 
         {/* Actionable Pedagogical Insights */}
-        <Card className="border border-slate-200/80 shadow-sm rounded-2xl bg-white">
+        <Card>
           <CardHeader>
             <CardTitle className="text-base font-bold text-slate-900 flex items-center gap-2">
               <Sparkles className="text-amber-500" size={17} />

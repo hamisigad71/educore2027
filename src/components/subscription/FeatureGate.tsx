@@ -56,16 +56,16 @@ export function FeatureGate({ featureId, children }: FeatureGateProps) {
         transition={{ duration: 0.35, ease: "easeOut" }}
         className="relative z-20 w-full max-w-xl"
       >
-        <Card className="rounded-[32px] border-2 border-slate-200/90 shadow-2xl bg-white/95 backdrop-blur-xl overflow-hidden">
+        <Card className="p-0 overflow-hidden shadow-lg">
           {/* Header Banner */}
           <div className="bg-gradient-to-r from-[#0A2540] to-indigo-900 p-6 sm:p-8 text-white relative">
             <div className="flex items-center justify-between mb-3">
               <Badge className="bg-emerald-400 text-slate-900 font-extrabold text-[10px] tracking-wider uppercase px-2.5 py-0.5">
                 {config.badge}
               </Badge>
-              <span className="flex items-center gap-1.5 text-xs text-sky-200 font-semibold bg-white/10 px-3 py-1 rounded-full border border-white/15">
+              <Badge variant="outline" className="gap-1.5 text-xs text-sky-200 font-semibold bg-white/10 px-3 py-1 border-white/15">
                 <Lock size={12} className="text-amber-400" /> Premium Module
-              </span>
+              </Badge>
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight mb-2">
@@ -112,9 +112,9 @@ export function FeatureGate({ featureId, children }: FeatureGateProps) {
                     Instant M-Pesa STK Activation
                   </span>
                 </div>
-                <span className="text-[10px] font-bold text-emerald-700 bg-white px-2 py-0.5 rounded-full border border-emerald-200">
+                <Badge variant="outline" className="text-[10px] font-bold text-emerald-700 bg-white border-emerald-200">
                   Instant Access
-                </span>
+                </Badge>
               </div>
 
               <div className="space-y-1.5">
@@ -124,7 +124,7 @@ export function FeatureGate({ featureId, children }: FeatureGateProps) {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   disabled={isProcessing}
-                  className="h-11 px-4 text-sm font-semibold bg-white border-emerald-200 rounded-xl focus-visible:ring-emerald-500/20 focus-visible:border-emerald-600"
+                  className="h-11 px-4 text-sm font-semibold bg-white border-emerald-200 rounded-lg focus-visible:ring-emerald-500/20 focus-visible:border-emerald-600"
                 />
               </div>
 
@@ -132,7 +132,7 @@ export function FeatureGate({ featureId, children }: FeatureGateProps) {
                 type="button"
                 onClick={handleSimulatePayment}
                 disabled={isProcessing || phone.trim().length < 10}
-                className="w-full h-11 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md gap-2 transition-all active:scale-[0.98]"
+                className="w-full h-11 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg shadow-md gap-2 transition-all active:scale-[0.98]"
               >
                 {isProcessing ? (
                   <>

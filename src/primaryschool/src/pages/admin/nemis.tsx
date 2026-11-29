@@ -101,7 +101,7 @@ export default function NemisSyncPage() {
           { label: "Pending Birth Certs", val: "1", sub: "Requires Parent Action", color: "text-amber-700 bg-amber-50 border-amber-100" },
           { label: "KNEC Candidate Index", val: "Verified", sub: "Term 3 Ready", color: "text-blue-700 bg-blue-50 border-blue-100" },
         ].map((item, i) => (
-          <Card key={i} className="border-slate-200 shadow-sm bg-white rounded-2xl">
+          <Card key={i}>
             <CardContent className="p-4 sm:p-5">
               <span className={`text-[10px] font-bold px-2 py-0.5 rounded-lg border uppercase ${item.color}`}>{item.label}</span>
               <p className="text-2xl font-black text-slate-900 mt-2">{item.val}</p>
@@ -123,7 +123,7 @@ export default function NemisSyncPage() {
       </div>
 
       {/* Roster Table using shadcn/ui Table */}
-      <Card className="border-slate-200/80 shadow-[0_4px_20px_-4px_rgba(10,37,64,0.04)] bg-white rounded-3xl overflow-hidden">
+      <Card className="overflow-hidden">
         <CardContent className="p-0 overflow-x-auto">
           <Table className="min-w-[700px]">
             <TableHeader className="bg-slate-50/80">

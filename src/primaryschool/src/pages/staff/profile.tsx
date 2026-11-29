@@ -29,7 +29,7 @@ export default function StaffProfile() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Profile Identity */}
-        <Card className="lg:col-span-1 shadow-sm border-slate-200/80 overflow-hidden group">
+        <Card className="lg:col-span-1 overflow-hidden group">
            <div className="h-28 bg-gradient-to-r from-amber-500 to-amber-600" />
            <CardContent className="px-6 pb-8 -mt-12">
               <div className="flex flex-col items-center text-center relative z-10">
@@ -81,7 +81,7 @@ export default function StaffProfile() {
 
         {/* Professional Details */}
         <div className="lg:col-span-2 space-y-6">
-           <Card className="shadow-sm border-slate-200/80">
+           <Card>
               <CardHeader className="px-6 py-5 border-b border-slate-50">
                 <CardTitle className="text-base font-semibold">Contractual Information</CardTitle>
                 <CardDescription className="text-xs">Your professional records and job status</CardDescription>
@@ -106,7 +106,7 @@ export default function StaffProfile() {
               </CardContent>
            </Card>
 
-           <Card className="shadow-sm border-slate-200/80">
+           <Card>
               <CardHeader className="px-6 py-5 border-b border-slate-50">
                 <CardTitle className="text-base font-semibold">Portal Configuration</CardTitle>
                 <CardDescription className="text-xs">Security settings and personal preferences</CardDescription>

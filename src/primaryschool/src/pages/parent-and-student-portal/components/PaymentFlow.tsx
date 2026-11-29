@@ -294,12 +294,13 @@ export function PaymentFlow({ open, onOpenChange, studentName, studentId, onPaym
                   <Label className="text-slate-400 font-bold text-[10px] uppercase tracking-wider pl-1">Select Channel</Label>
                   <div className="grid grid-cols-3 gap-2.5">
                     {methods.map(m => (
-                      <button
+                      <Button
                         key={m.id}
                         type="button"
+                        variant="ghost"
                         onClick={() => { setMethod(m.id); setErrorMessage(""); }}
                         className={cn(
-                          "flex flex-col items-center justify-center gap-1.5 p-3 rounded-[20px] border transition-all duration-300 text-center",
+                          "h-auto flex-col items-center justify-center gap-1.5 p-3 rounded-xl border text-center",
                           method === m.id ? m.activeBg : m.inactiveBg
                         )}
                       >
@@ -309,7 +310,7 @@ export function PaymentFlow({ open, onOpenChange, studentName, studentId, onPaym
                         <span className={cn("text-[11px] font-bold tracking-tight transition-colors", method === m.id ? "text-white" : "text-slate-400")}>
                           {m.label}
                         </span>
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </div>

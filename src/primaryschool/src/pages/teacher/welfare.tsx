@@ -39,7 +39,7 @@ const WelfarePage = () => {
 
       {/* Welfare Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="border-none shadow-sm bg-white overflow-hidden group">
+        <Card className="overflow-hidden group">
           <CardContent className="pt-6 relative">
             <div className="flex items-center gap-4">
                <div className="h-12 w-12 rounded-2xl bg-rose-50 flex items-center justify-center text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition-all duration-300">
@@ -53,7 +53,7 @@ const WelfarePage = () => {
           </CardContent>
         </Card>
         
-        <Card className="border-none shadow-sm bg-white overflow-hidden group">
+        <Card className="overflow-hidden group">
           <CardContent className="pt-6 relative">
             <div className="flex items-center gap-4">
                <div className="h-12 w-12 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-600 group-hover:bg-amber-600 group-hover:text-white transition-all duration-300">
@@ -67,7 +67,7 @@ const WelfarePage = () => {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white overflow-hidden group">
+        <Card className="overflow-hidden group">
           <CardContent className="pt-6 relative">
             <div className="flex items-center gap-4">
                <div className="h-12 w-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
@@ -91,7 +91,7 @@ const WelfarePage = () => {
            
            <div className="space-y-4">
              {flags.map((flag, i) => (
-               <Card key={i} className="border-slate-100 hover:shadow-sm transition-all group overflow-hidden">
+               <Card key={i} className="transition-all group overflow-hidden">
                  <CardContent className="p-0">
                    <div className="flex flex-col md:flex-row items-stretch">
                      <div className={cn(
@@ -139,7 +139,7 @@ const WelfarePage = () => {
         </div>
 
         <div className="space-y-6">
-           <Card className="border-slate-100 shadow-sm bg-gradient-to-br from-white to-slate-50/50">
+           <Card className="bg-gradient-to-br from-white to-slate-50/50">
              <CardHeader className="pb-3 border-b border-slate-50">
                <CardTitle className="text-base flex items-center gap-2">
                  <MessageSquare size={18} className="text-indigo-600" />
@@ -158,7 +158,7 @@ const WelfarePage = () => {
              </CardContent>
            </Card>
 
-           <Card className="border-none shadow-sm bg-indigo-50 p-6 text-indigo-900">
+           <Card className="bg-indigo-50 p-6 text-indigo-900">
               <h4 className="text-sm font-bold flex items-center gap-2 mb-3">
                 <Stethoscope size={16} />
                 Medical Alerts

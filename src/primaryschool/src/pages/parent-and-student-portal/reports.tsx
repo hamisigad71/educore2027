@@ -33,7 +33,7 @@ export default function PortalReports() {
 
       {/* Progress Summary Section */}
       <div className="grid gap-6 lg:grid-cols-4">
-         <Card className="lg:col-span-3 border-indigo-100 bg-gradient-to-br from-white to-indigo-50/10 shadow-soft rounded-[32px] overflow-hidden group">
+         <Card className="lg:col-span-3 border-indigo-100 bg-gradient-to-br from-white to-indigo-50/10 overflow-hidden group">
             <CardContent className="p-8 lg:p-10">
                <div className="flex flex-col lg:flex-row items-center gap-10">
                   <div className="h-24 w-24 rounded-3xl bg-indigo-600 flex items-center justify-center text-white shrink-0 shadow-2xl shadow-indigo-200 rotate-3 group-hover:rotate-0 transition-transform duration-500">
@@ -59,7 +59,7 @@ export default function PortalReports() {
             </CardContent>
          </Card>
 
-         <Card className="border-indigo-100 bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-[32px] overflow-hidden text-white flex flex-col justify-center p-8 shadow-xl shadow-indigo-100">
+         <Card className="border-indigo-100 bg-gradient-to-br from-indigo-600 to-indigo-800 overflow-hidden text-white flex flex-col justify-center p-8">
              <div className="flex items-center gap-2 mb-6">
                  <div className="h-8 w-8 rounded-xl bg-white/10 flex items-center justify-center border border-white/10">
                     <Bookmark className="size-4 text-indigo-100" />
@@ -78,7 +78,7 @@ export default function PortalReports() {
 
       <div className="grid gap-6 md:grid-cols-2">
         {REPORTS.map((report, i) => (
-          <Card key={i} className="border-slate-200/60 shadow-soft bg-white hover:shadow-xl hover:shadow-slate-200/40 transition-all duration-500 rounded-[32px] overflow-hidden group">
+          <Card key={i} className="transition-all duration-500 overflow-hidden group">
              <CardContent className="p-0">
                 <div className="p-8">
                    <div className="flex items-start justify-between mb-6">

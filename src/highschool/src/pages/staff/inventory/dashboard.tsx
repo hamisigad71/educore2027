@@ -67,7 +67,7 @@ export default function InventoryPortal() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((s) => (
-          <Card key={s.label} className="shadow-sm border-slate-200/80 hover:border-indigo-100 transition-colors">
+          <Card key={s.label} className="hover:border-indigo-100 transition-colors">
             <CardContent className="p-5">
               <div className="flex items-center gap-3 mb-3">
                 <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center border", s.bg)}>
@@ -81,7 +81,7 @@ export default function InventoryPortal() {
         ))}
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardHeader className="p-0">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 pt-5 pb-4">
             <div>

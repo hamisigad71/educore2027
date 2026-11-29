@@ -94,7 +94,7 @@ export default function PortalResults() {
       <div className="grid gap-6 lg:grid-cols-3">
         
         {/* Performance Overview */}
-        <Card className="shadow-sm border-slate-200 bg-white group overflow-hidden">
+        <Card className="group overflow-hidden">
           <CardContent className="p-0">
              <div className="p-6">
                 <div className="flex items-center justify-between mb-4">
@@ -111,9 +111,7 @@ export default function PortalResults() {
                         <span className="text-slate-500 uppercase">Class Ranking</span>
                         <span className="text-indigo-600">8 / 38 Students</span>
                       </div>
-                      <Progress value={avg} className="h-2 bg-slate-100 overflow-hidden shadow-inner">
-                        <div className="h-full bg-gradient-to-r from-indigo-500 to-indigo-600 transition-all" style={{ width: `${avg}%` }} />
-                      </Progress>
+                      <Progress value={avg} className="h-2" />
                    </div>
                    <p className="text-[10px] font-semibold text-slate-500 leading-relaxed italic text-center py-2 px-4 bg-slate-50 rounded-xl">
                     "You are currently performing in the top 15% of your class. Keep up the momentum!"
@@ -124,7 +122,7 @@ export default function PortalResults() {
         </Card>
 
         {/* Grade Distribution Visualization */}
-        <Card className="shadow-sm border-slate-200 bg-white lg:col-span-2">
+        <Card className="lg:col-span-2">
           <CardHeader className="p-6 pb-0">
             <div className="flex items-center justify-between">
               <CardTitle className="text-sm font-bold text-slate-900">Grade Distribution</CardTitle>
@@ -177,7 +175,7 @@ export default function PortalResults() {
 
       {/* ── Actionable Insights & Trends ───────────────────────────── */}
       <div className="grid gap-6 md:grid-cols-2">
-        <Card className="border-indigo-100 bg-gradient-to-br from-white to-indigo-50/10 shadow-sm overflow-hidden group">
+        <Card className="border-indigo-100 bg-gradient-to-br from-white to-indigo-50/10 overflow-hidden group">
            <CardContent className="p-6">
               <div className="flex gap-5">
                  <div className="h-12 w-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-indigo-100 group-hover:scale-110 transition-transform">
@@ -197,7 +195,7 @@ export default function PortalResults() {
            </CardContent>
         </Card>
 
-        <Card className="border-amber-100 bg-gradient-to-br from-white to-amber-50/10 shadow-sm overflow-hidden group">
+        <Card className="border-amber-100 bg-gradient-to-br from-white to-amber-50/10 overflow-hidden group">
            <CardContent className="p-6">
               <div className="flex gap-5">
                  <div className="h-12 w-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-amber-100 group-hover:scale-110 transition-transform">
@@ -218,7 +216,7 @@ export default function PortalResults() {
       </div>
 
       {/* ── Subject Performance Table ───────────────────────────── */}
-      <Card className="shadow-sm border-slate-200 overflow-hidden">
+      <Card className="overflow-hidden">
         <CardHeader className="px-6 py-5 border-b border-slate-100 bg-slate-50/40">
            <div className="flex items-center justify-between">
               <div>
@@ -339,7 +337,7 @@ export default function PortalResults() {
       </div>
 
       {/* ── Teacher Recommendation ──────────────────────────────────── */}
-      <Card className="shadow-2xl shadow-indigo-100/40 border-indigo-100 overflow-hidden relative">
+      <Card className="border-indigo-100 overflow-hidden relative">
          <div className="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none">
             <Trophy size={120} />
          </div>

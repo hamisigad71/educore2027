@@ -173,7 +173,7 @@ export default function StaffTasks() {
           { label: "High Priority", value: highCount, icon: AlertCircle, color: "text-rose-600", bg: "bg-rose-50" },
           { label: "Starred", value: starredCount, icon: Star, color: "text-amber-500", bg: "bg-amber-50" },
         ].map((kpi) => (
-          <Card key={kpi.label} className="shadow-sm border-slate-200/80">
+          <Card key={kpi.label}>
             <CardContent className="p-5 flex items-center gap-4">
               <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center shrink-0", kpi.bg)}>
                 <kpi.icon size={18} className={kpi.color} />
@@ -189,7 +189,7 @@ export default function StaffTasks() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Progress card */}
-        <Card className="shadow-sm border-slate-200/80 bg-slate-900 text-white overflow-hidden relative">
+        <Card className="bg-slate-900 text-white overflow-hidden relative">
           <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
             style={{ backgroundImage: "radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 60%)" }} />
           <CardContent className="p-6 relative">
@@ -204,7 +204,7 @@ export default function StaffTasks() {
               </div>
             </div>
 
-            <Progress value={progress} className="h-2 bg-white/10 mb-4 [&>div]:bg-indigo-500" />
+            <Progress value={progress} className="h-2 bg-white/10 mb-4" indicatorClassName="bg-indigo-500" />
 
             <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/10">
               {(["High", "Medium", "Low"] as Priority[]).map(p => {
@@ -224,7 +224,7 @@ export default function StaffTasks() {
         </Card>
 
         {/* Task list */}
-        <Card className="lg:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="lg:col-span-2">
           <CardHeader className="px-6 py-4 border-b border-slate-100">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -269,12 +269,17 @@ export default function StaffTasks() {
                   )}
                 >
                   <div className="flex items-center gap-3 flex-1 min-w-0" onClick={() => toggle(t.id)}>
-                    <button className={cn(
-                      "h-5 w-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all",
-                      t.done ? "bg-emerald-500 border-emerald-500" : "border-slate-300 hover:border-indigo-400"
-                    )}>
-                      {t.done && <CheckCircle2 size={11} className="text-white" />}
-                    </button>
+                    <Button
+                      type="button"
+                      size="icon-xs"
+                      variant={t.done ? "default" : "outline"}
+                      className={cn(
+                        "rounded-full shrink-0",
+                        t.done && "bg-emerald-500 hover:bg-emerald-600 border-emerald-500 text-white"
+                      )}
+                    >
+                      {t.done && <CheckCircle2 size={11} />}
+                    </Button>
                     <div className="min-w-0">
                       <p className={cn("text-sm font-medium truncate", t.done ? "line-through text-slate-400" : "text-slate-800")}>
                         {t.title}
@@ -294,15 +299,17 @@ export default function StaffTasks() {
                       {t.priority}
                     </Badge>
 
-                    <button onClick={() => toggleStar(t.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Star size={13} className={t.starred ? "fill-amber-400 text-amber-400" : "text-slate-300"} />
-                    </button>
+                    <Button variant="ghost" size="icon-xs" onClick={() => toggleStar(t.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Star size={13} className={t.starred ? "fill-amber-400 text-amber-400" : "text-muted-foreground"} />
+                    </Button>
 
                     <DropdownMenu>
-                    <DropdownMenuTrigger>
-                        <button className="h-7 w-7 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-400 opacity-0 group-hover:opacity-100 transition-all">
-                          <MoreVertical size={13} />
-                        </button>
+                      <DropdownMenuTrigger
+                        render={
+                          <Button variant="ghost" size="icon-xs" className="text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                        }
+                      >
+                        <MoreVertical size={13} />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-40 text-xs">
                         <DropdownMenuItem onClick={() => openEdit(t)} className="gap-2">

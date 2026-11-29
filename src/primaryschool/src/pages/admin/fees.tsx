@@ -76,7 +76,7 @@ function StatCard({
   icon: React.ReactNode; iconBg: string; valueClass?: string;
 }) {
   return (
-    <Card className="shadow-sm border-slate-200/80">
+    <Card>
       <CardContent className="p-5">
         <div className="flex items-start justify-between mb-4">
           <div className={cn("h-11 w-11 rounded-xl flex items-center justify-center border", iconBg)}>
@@ -246,7 +246,7 @@ export default function AdminFees() {
           iconBg="bg-indigo-50 border-indigo-100"
           icon={<CreditCard size={18} className="text-indigo-600" />}
         />
-        <Card className="shadow-sm border-slate-200/80">
+        <Card>
           <CardContent className="p-5">
             <div className="flex items-start justify-between mb-4">
               <div className="h-11 w-11 rounded-xl flex items-center justify-center border bg-purple-50 border-purple-100">
@@ -260,7 +260,7 @@ export default function AdminFees() {
               {collectionRate}%
             </p>
             <p className="text-sm text-slate-500 mt-1.5 mb-3">Fee Collection Rate</p>
-            <Progress value={collectionRate} className="h-1.5 bg-purple-100 [&>div]:bg-purple-500" />
+            <Progress value={collectionRate} className="h-1.5 bg-purple-100" indicatorClassName="bg-purple-500" />
           </CardContent>
         </Card>
       </div>
@@ -269,7 +269,7 @@ export default function AdminFees() {
       <div className="grid gap-5 xl:grid-cols-3">
 
         {/* Transactions table */}
-        <Card className="xl:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="xl:col-span-2">
           <CardHeader className="p-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 pt-5 pb-4">
               <div>
@@ -434,7 +434,7 @@ export default function AdminFees() {
         </Card>
 
         {/* Outstanding balances */}
-        <Card className="shadow-sm border-slate-200/80">
+        <Card>
           <CardHeader className="p-0">
             <div className="px-5 pt-5 pb-4">
               <div className="flex items-start justify-between">
@@ -487,11 +487,9 @@ export default function AdminFees() {
                     </div>
                     <Progress
                       value={pct}
-                      className={cn("h-1 bg-slate-100",
-                        s.balance > 30000
-                          ? "[&>div]:bg-rose-400"
-                          : "[&>div]:bg-amber-400"
-                      )}
+                      className="h-1 bg-slate-100" indicatorClassName={s.balance > 30000
+                          ? "bg-rose-400"
+                          : "bg-amber-400"}
                     />
                   </div>
                 );

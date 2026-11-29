@@ -175,7 +175,7 @@ export default function StaffNotices() {
           { label: "Unread",        value: unreadCount,                                     icon: Eye,           bg: "bg-amber-50",   color: "text-amber-600" },
           { label: "Acknowledged",  value: notices.filter(n => n.viewed).length,            icon: ThumbsUp,      bg: "bg-emerald-50", color: "text-emerald-600" },
         ].map(kpi => (
-          <Card key={kpi.label} className="shadow-sm border-slate-200/80">
+          <Card key={kpi.label}>
             <CardContent className="p-5 flex items-center gap-4">
               <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center shrink-0", kpi.bg)}>
                 <kpi.icon size={18} className={kpi.color} />
@@ -213,7 +213,7 @@ export default function StaffNotices() {
       {/* Notice cards */}
       <div className="space-y-3">
         {filtered.length === 0 && (
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardContent className="py-16 flex flex-col items-center text-slate-400">
               <Bell size={32} className="mb-2 opacity-30" />
               <p className="text-sm font-medium">No notices found</p>
@@ -228,7 +228,7 @@ export default function StaffNotices() {
             <Card
               key={n.id}
               className={cn(
-                "shadow-sm border-slate-200/80 group transition-shadow hover:shadow-md relative overflow-hidden",
+                "group transition-shadow relative overflow-hidden",
                 n.pinned && "ring-1 ring-slate-300 bg-slate-50/40",
                 !n.viewed && "bg-slate-50/60"
               )}
@@ -324,10 +324,12 @@ export default function StaffNotices() {
                           {cfg.label}
                         </Badge>
                       </div>
-                      <SheetClose asChild>
-                        <button className="h-8 w-8 rounded-lg flex items-center justify-center hover:bg-slate-100 text-slate-400 transition-colors">
-                          <X size={15} />
-                        </button>
+                      <SheetClose
+                        render={
+                          <Button variant="ghost" size="icon-sm" className="text-muted-foreground" />
+                        }
+                      >
+                        <X size={15} />
                       </SheetClose>
                     </div>
                     <SheetTitle className="text-base font-semibold text-slate-900 mt-3 leading-snug">

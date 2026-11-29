@@ -54,7 +54,7 @@ export default function BursarExpenses() {
           { label: "Utilities Pool", value: currency(450000), icon: Zap, color: "text-amber-500" },
           { label: "Remaining Balance", value: currency(660000), icon: Wallet, color: "text-emerald-500" },
         ].map((stat, i) => (
-          <Card key={i} className="shadow-sm border-slate-200/80">
+          <Card key={i}>
             <CardContent className="p-5">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-8 w-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center">
@@ -68,7 +68,7 @@ export default function BursarExpenses() {
         ))}
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardHeader className="p-0">
           <div className="flex items-center justify-between px-6 pt-5 pb-4">
              <div>

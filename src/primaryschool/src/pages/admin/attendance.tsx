@@ -87,7 +87,7 @@ export default function AdminAttendance() {
           { label: "Absent Today", val: absentCount, sub: absentCount > 0 ? "Action required" : "Perfect day", icon: XCircle, color: "bg-rose-50 text-rose-600 border-rose-100" },
           { label: "Weekly Average", val: `${weeklyAvg.toFixed(1)}%`, sub: "Current performance", icon: TrendingUp, color: "bg-amber-50 text-amber-600 border-amber-100" },
         ].map((item, i) => (
-          <Card key={i} className="shadow-sm border-slate-200/80 group hover:border-indigo-200 transition-all overflow-hidden relative">
+          <Card key={i} className="group hover:border-indigo-200 transition-all overflow-hidden relative">
             <CardContent className="p-6">
               <div className="flex items-center gap-4">
                 <div className={cn("h-12 w-12 rounded-xl flex items-center justify-center border transition-all group-hover:scale-105", item.color)}>
@@ -108,7 +108,7 @@ export default function AdminAttendance() {
 
       <div className="grid gap-8 xl:grid-cols-3">
         {/* Enhanced Daily Attendance Roster */}
-        <Card className="xl:col-span-2 shadow-sm border-slate-200/80 overflow-hidden">
+        <Card className="xl:col-span-2 overflow-hidden">
           <CardHeader className="px-6 py-5 border-b border-slate-50">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                <div>
@@ -144,7 +144,7 @@ export default function AdminAttendance() {
                 </p>
                 <Badge className="bg-indigo-600 text-white border-0 text-[10px] font-bold px-2 py-0.5 rounded-full">{attendanceRate}%</Badge>
               </div>
-              <Progress value={attendanceRate} className="h-2 bg-slate-100 shadow-inner overflow-hidden [&>div]:bg-indigo-600" />
+              <Progress value={attendanceRate} className="h-2 bg-slate-100" indicatorClassName="bg-indigo-600" />
             </div>
 
             <div className="overflow-x-auto">
@@ -220,7 +220,7 @@ export default function AdminAttendance() {
         {/* Enhanced Analytics Sidebar */}
         <div className="space-y-6">
            {/* Weekly Trends */}
-           <Card className="shadow-sm border-slate-200/80 group">
+           <Card className="group">
               <CardHeader className="px-6 py-5 border-b border-slate-50 flex flex-row items-center justify-between">
                  <div>
                    <CardTitle className="text-base font-bold text-slate-900">Weekly Flow</CardTitle>
@@ -250,7 +250,7 @@ export default function AdminAttendance() {
                         </div>
                         <Progress 
                           value={data.rate} 
-                          className="h-1.5 bg-slate-100 shadow-inner overflow-hidden [&>div]:bg-indigo-600"
+                          className="h-1.5 bg-slate-100" indicatorClassName="bg-indigo-600"
                         />
                       </div>
                     );
@@ -273,7 +273,7 @@ export default function AdminAttendance() {
            </Card>
 
            {/* Enhanced SMS Alerts Card */}
-           <Card className="shadow-md border-indigo-100 bg-indigo-50/40 overflow-hidden relative group">
+           <Card className="border-indigo-100 bg-indigo-50/40 overflow-hidden relative group">
               <div className="absolute top-0 right-0 p-6 opacity-5 pointer-events-none group-hover:scale-110 transition-transform duration-500">
                 <UserCheck size={80} className="text-indigo-600" />
               </div>

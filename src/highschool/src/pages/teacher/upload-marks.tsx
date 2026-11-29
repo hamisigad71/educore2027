@@ -8,12 +8,14 @@ import {
   BroadsheetStudentRow 
 } from "@/lib/academicBroadsheet";
 
-import { Card } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/toaster";
 import { useToast } from "@/components/ui/use-toast";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 import { 
   Upload, FileText, CheckCircle2, AlertTriangle, 
@@ -255,57 +257,62 @@ export default function HSTeacherUploadMarks() {
 
       {/* Class Selector & Exam Controls */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
-            Select Class
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {profile.classes.map(c => (
-              <button
-                key={c}
-                onClick={() => {
-                  setKlass(c);
-                  clearUpload();
-                }}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border active:scale-[0.98]",
-                  klass === c
-                    ? "bg-[#0A2540] border-[#0A2540] text-white shadow-sm"
-                    : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-                )}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        </div>
-        
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
-            Exam / Term Evaluation
-          </label>
-          <Input 
-            value={exam} 
-            onChange={(e) => setExam(e.target.value)} 
-            className="h-10 border-slate-200 font-semibold text-sm"
-          />
-        </div>
+        <Card size="sm">
+          <CardContent className="space-y-2">
+            <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+              Select Class
+            </Label>
+            <div className="flex flex-wrap gap-2">
+              {profile.classes.map(c => (
+                <Button
+                  key={c}
+                  type="button"
+                  size="sm"
+                  variant={klass === c ? "default" : "outline"}
+                  onClick={() => {
+                    setKlass(c);
+                    clearUpload();
+                  }}
+                  className="text-xs font-bold"
+                >
+                  {c}
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
-        <div className="bg-gradient-to-br from-sky-50 to-emerald-50 p-4 rounded-2xl border border-sky-100 flex flex-col justify-between">
-          <div>
-            <p className="text-xs font-bold text-sky-900 uppercase tracking-wider">Class Broadsheet</p>
-            <p className="text-xs text-slate-600 mt-0.5">
-              Download pre-filled Excel/CSV with your {myStudents.length} enrolled students.
-            </p>
-          </div>
-          <Button 
-            onClick={handleDownloadTemplateClick}
-            variant="outline"
-            className="mt-2 h-9 bg-white text-sky-700 border-sky-200 hover:bg-sky-50 text-xs font-bold flex items-center gap-1.5 active:scale-[0.98]"
-          >
-            <Download size={14} /> Download {klass} Template
-          </Button>
-        </div>
+        <Card size="sm">
+          <CardContent className="space-y-2">
+            <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+              Exam / Term Evaluation
+            </Label>
+            <Input
+              value={exam}
+              onChange={(e) => setExam(e.target.value)}
+              className="h-10 font-semibold text-sm"
+            />
+          </CardContent>
+        </Card>
+
+        <Card size="sm" className="bg-sky-50/70 border-sky-200 ring-sky-200/70">
+          <CardContent className="flex flex-col justify-between h-full gap-2">
+            <div>
+              <p className="text-xs font-bold text-sky-900 uppercase tracking-wider">Class Broadsheet</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Download pre-filled Excel/CSV with your {myStudents.length} enrolled students.
+              </p>
+            </div>
+            <Button
+              onClick={handleDownloadTemplateClick}
+              variant="outline"
+              size="sm"
+              className="bg-background text-sky-700 border-sky-200 hover:bg-sky-50 text-xs font-bold"
+            >
+              <Download size={14} /> Download {klass} Template
+            </Button>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Upload Zone or Data Table */}
@@ -396,53 +403,53 @@ export default function HSTeacherUploadMarks() {
              </div>
           </div>
 
-          <Card className="rounded-2xl border-slate-200 overflow-hidden shadow-sm">
-            <div className="overflow-x-auto max-h-[55vh]">
-              <table className="w-full text-xs text-left">
-                <thead className="bg-[#f8fafc] text-slate-500 text-[10px] uppercase tracking-wider font-bold sticky top-0 border-b border-slate-200">
-                  <tr>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3">Adm No.</th>
-                    <th className="px-4 py-3">Student Name</th>
+          <Card className="py-0">
+            <div className="max-h-[55vh] overflow-y-auto">
+              <Table className="text-xs">
+                <TableHeader className="bg-muted/50 sticky top-0">
+                  <TableRow>
+                    <TableHead className="px-4 text-[10px] uppercase tracking-wider font-bold">Status</TableHead>
+                    <TableHead className="px-4 text-[10px] uppercase tracking-wider font-bold">Adm No.</TableHead>
+                    <TableHead className="px-4 text-[10px] uppercase tracking-wider font-bold">Student Name</TableHead>
                     {activeHeaders.map(h => (
-                      <th key={h} className="px-3 py-3 text-center">{h}</th>
+                      <TableHead key={h} className="px-3 text-center text-[10px] uppercase tracking-wider font-bold">{h}</TableHead>
                     ))}
-                    <th className="px-4 py-3 text-center bg-slate-100/70">Mean</th>
-                    <th className="px-4 py-3 text-center bg-slate-100/70">KCSE Grade</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
+                    <TableHead className="px-4 text-center text-[10px] uppercase tracking-wider font-bold bg-muted/60">Mean</TableHead>
+                    <TableHead className="px-4 text-center text-[10px] uppercase tracking-wider font-bold bg-muted/60">KCSE Grade</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {matchedStudents.map((m, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="px-4 py-2.5">
+                    <TableRow key={idx}>
+                      <TableCell className="px-4 py-2.5">
                         {m.status === "matched" ? (
-                          <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md text-[10px] font-bold">
+                          <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px]">
                             <CheckCircle2 size={11} /> Matched
-                          </span>
+                          </Badge>
                         ) : (
-                          <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-md text-[10px] font-bold" title="No enrolled student found in this class">
+                          <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200 text-[10px]" title="No enrolled student found in this class">
                             <AlertTriangle size={11} /> Unlinked
-                          </span>
+                          </Badge>
                         )}
-                      </td>
-                      <td className="px-4 py-2.5 font-mono text-slate-600 font-semibold">
+                      </TableCell>
+                      <TableCell className="px-4 py-2.5 font-mono text-muted-foreground font-semibold">
                         {m.admissionNumber}
-                      </td>
-                      <td className="px-4 py-2.5 font-bold text-slate-900">
+                      </TableCell>
+                      <TableCell className="px-4 py-2.5 font-semibold text-foreground">
                         {m.studentName}
-                      </td>
+                      </TableCell>
                       {activeHeaders.map(h => {
                         const val = m.subjects[h];
                         return (
-                          <td key={h} className="px-3 py-2.5 text-center font-medium text-slate-700">
+                          <TableCell key={h} className="px-3 py-2.5 text-center font-medium text-muted-foreground">
                             {val !== undefined ? String(val) : "-"}
-                          </td>
+                          </TableCell>
                         );
                       })}
-                      <td className="px-4 py-2.5 text-center font-bold text-slate-900 bg-slate-50/50">
+                      <TableCell className="px-4 py-2.5 text-center font-bold text-foreground bg-muted/30">
                         {m.meanScore !== undefined ? `${m.meanScore}%` : "-"}
-                      </td>
-                      <td className="px-4 py-2.5 text-center bg-slate-50/50">
+                      </TableCell>
+                      <TableCell className="px-4 py-2.5 text-center bg-muted/30">
                         {m.kcseGrade ? (
                           <Badge variant="outline" className={cn(
                             "font-bold text-[10px] px-2 py-0.5",
@@ -454,11 +461,11 @@ export default function HSTeacherUploadMarks() {
                             {m.kcseGrade} ({m.kcsePoints} pts)
                           </Badge>
                         ) : "-"}
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
           </Card>
         </div>

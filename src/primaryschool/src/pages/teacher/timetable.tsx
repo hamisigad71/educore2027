@@ -15,6 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useToast } from "@/components/ui/use-toast";
 
 const TimetablePage = () => {
@@ -119,66 +120,64 @@ const TimetablePage = () => {
       </div>
 
       {/* Timetable Grid */}
-      <Card className="border-slate-200 overflow-hidden shadow-sm">
+      <Card className="py-0">
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse bg-white">
-              <thead>
-                <tr>
-                  <th className="py-4 px-6 border-b border-r border-slate-200 bg-slate-50/80 text-left w-24">
-                    <Clock size={16} className="text-slate-400 mx-auto" />
-                  </th>
-                  {days.map(day => (
-                    <th key={day} className="py-4 px-4 border-b border-slate-200 bg-slate-50/80 text-center min-w-[160px]">
-                      <span className="text-xs font-black uppercase tracking-widest text-slate-500">{day}</span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {hours.map(hour => (
-                  <tr key={hour} className="group">
-                    <td className="py-6 px-4 border-r border-b border-slate-200 bg-slate-50/30 text-center align-top pt-8">
-                      <span className="text-[11px] font-bold text-slate-500 whitespace-nowrap">{hour}</span>
-                    </td>
-                    {days.map(day => {
-                      const session = schedule[`${day}-${hour}`];
-                      return (
-                        <td key={day} className="p-2.5 border-b border-r border-slate-100 last:border-r-0 align-top group-hover:bg-slate-50/50 transition-colors h-[120px]">
-                          {session ? (
-                            <div className={cn(
-                              "h-full p-3.5 rounded-xl border hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between",
-                              session.color
-                            )}>
-                              <div>
-                                <span className="text-sm font-black leading-tight block mb-1.5">{session.subject}</span>
-                                <div className="flex items-center gap-1.5 opacity-80 mb-2">
-                                  <Users size={12} />
-                                  <span className="text-xs font-bold">{session.class}</span>
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-1.5 opacity-80 mt-auto bg-black/5 w-fit px-2 py-1 rounded-md">
-                                <MapPin size={12} />
-                                <span className="text-[11px] font-bold">{session.room}</span>
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-muted/40">
+                <TableHead className="py-3.5 px-5 border-r w-24 text-center">
+                  <Clock size={15} className="text-muted-foreground mx-auto" />
+                </TableHead>
+                {days.map(day => (
+                  <TableHead key={day} className="py-3.5 px-4 text-center min-w-[160px]">
+                    <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{day}</span>
+                  </TableHead>
+                ))}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {hours.map(hour => (
+                <TableRow key={hour} className="group">
+                  <TableCell className="py-5 px-4 border-r bg-muted/20 text-center align-top pt-6">
+                    <span className="text-[11px] font-bold text-muted-foreground whitespace-nowrap">{hour}</span>
+                  </TableCell>
+                  {days.map(day => {
+                    const session = schedule[`${day}-${hour}`];
+                    return (
+                      <TableCell key={day} className="p-2.5 border-r last:border-r-0 align-top h-[116px]">
+                        {session ? (
+                          <div className={cn(
+                            "h-full p-3 rounded-lg border transition-colors cursor-pointer flex flex-col justify-between",
+                            session.color
+                          )}>
+                            <div>
+                              <span className="text-sm font-bold leading-tight block mb-1">{session.subject}</span>
+                              <div className="flex items-center gap-1.5 opacity-80 mb-2">
+                                <Users size={12} />
+                                <span className="text-xs font-semibold">{session.class}</span>
                               </div>
                             </div>
-                          ) : (
-                            <div className="w-full h-full min-h-[100px]" />
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                            <div className="flex items-center gap-1.5 opacity-80 mt-auto bg-black/5 w-fit px-2 py-0.5 rounded-md">
+                              <MapPin size={12} />
+                              <span className="text-[11px] font-semibold">{session.room}</span>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="w-full h-full min-h-[96px]" />
+                        )}
+                      </TableCell>
+                    );
+                  })}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </CardContent>
       </Card>
 
       {/* Legend & Summary */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <Card className="border-slate-100 shadow-sm">
+        <Card>
           <CardHeader className="pb-3"><CardTitle className="text-base">Teaching Load Summary</CardTitle></CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between text-sm">

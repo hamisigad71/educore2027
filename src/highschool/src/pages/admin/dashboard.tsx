@@ -42,7 +42,7 @@ function DashboardStatCard({
   icon: any; trend?: string; trendDir?: 'up' | 'down';
 }) {
   return (
-    <Card className="shadow-sm border-slate-200/80">
+    <Card>
       <CardContent className="p-3.5 sm:p-5">
         <div className="flex items-center justify-between mb-3 sm:mb-4">
           <div className={cn("h-8 w-8 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl flex items-center justify-center border", color)}>
@@ -133,7 +133,7 @@ export default function AdminDashboard() {
       {/* Main Row */}
       <div className="grid gap-4 xl:grid-cols-3">
         {/* Fee Collection Chart */}
-        <Card className="xl:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="xl:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between px-6 py-5 border-b border-slate-50">
             <div>
               <CardTitle className="text-base font-semibold">Fee Collection Trend</CardTitle>
@@ -149,7 +149,7 @@ export default function AdminDashboard() {
         </Card>
 
         {/* Top Forms */}
-        <Card className="shadow-sm border-slate-200/80">
+        <Card>
           <CardHeader className="px-6 py-5 border-b border-slate-50">
             <CardTitle className="text-base font-semibold">Top Pergradeing Forms</CardTitle>
             <CardDescription className="text-xs mt-0.5">Average academic score this term</CardDescription>
@@ -180,7 +180,7 @@ export default function AdminDashboard() {
       {/* Bottom Row */}
       <div className="grid gap-4 lg:grid-cols-3">
         {/* Recent Payments */}
-        <Card className="lg:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="lg:col-span-2">
           <CardHeader className="px-6 py-5 border-b border-slate-50">
             <CardTitle className="text-base font-semibold">Recent Fee Payments</CardTitle>
             <CardDescription className="text-xs mt-0.5">Real-time secondary school fee logs</CardDescription>
@@ -247,7 +247,7 @@ export default function AdminDashboard() {
         </Card>
 
         {/* AI Insights Card */}
-        <Card className="shadow-sm border-indigo-100 bg-indigo-50/40 overflow-hidden relative group">
+        <Card className="border-indigo-100 bg-indigo-50/40 overflow-hidden relative group">
           <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
             <Zap size={120} className="text-indigo-600" />
           </div>

@@ -29,7 +29,7 @@ export default function TeacherProfile() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Basic Info */}
-        <Card className="lg:col-span-1 shadow-sm border-slate-200/80 overflow-hidden">
+        <Card className="lg:col-span-1 overflow-hidden">
           <div className="h-24 bg-indigo-600" />
           <CardContent className="px-6 pb-6 -mt-12">
             <div className="flex flex-col items-center text-center">
@@ -76,7 +76,7 @@ export default function TeacherProfile() {
 
         {/* Professional Details */}
         <div className="lg:col-span-2 space-y-6">
-           <Card className="shadow-sm border-slate-200/80">
+           <Card>
              <CardHeader className="px-6 py-5 border-b border-slate-50">
                 <CardTitle className="text-base font-semibold">Professional Information</CardTitle>
                 <CardDescription className="text-xs">Your academic background and work history</CardDescription>
@@ -101,7 +101,7 @@ export default function TeacherProfile() {
              </CardContent>
            </Card>
 
-           <Card className="shadow-sm border-slate-200/80">
+           <Card>
               <CardHeader className="px-6 py-5 border-b border-slate-50">
                 <CardTitle className="text-base font-semibold">Security & Access</CardTitle>
                 <CardDescription className="text-xs">Maintain your account security</CardDescription>

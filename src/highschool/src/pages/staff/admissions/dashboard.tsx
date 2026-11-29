@@ -64,7 +64,7 @@ export default function AdmissionsPortal() {
       {/* Intake Progress Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {intakeStats.map((stat) => (
-          <Card key={stat.label} className="shadow-sm border-slate-200/80">
+          <Card key={stat.label}>
             <CardContent className="p-4 sm:p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className={cn("h-9 w-9 rounded-lg flex items-center justify-center border", stat.bg)}>
@@ -120,7 +120,7 @@ export default function AdmissionsPortal() {
         <TabsContent value="intake" className="space-y-6">
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
             {/* Main Application Table */}
-            <Card className="xl:col-span-2 shadow-sm border-slate-200/80">
+            <Card className="xl:col-span-2">
               <CardHeader className="px-6 py-4 border-b border-slate-50">
                  <div className="flex items-center justify-between">
                    <CardTitle className="text-base font-bold text-slate-900 leading-none">Form 1 Intake (2025)</CardTitle>
@@ -175,7 +175,7 @@ export default function AdmissionsPortal() {
 
             {/* Sidebar Tools */}
             <div className="space-y-6">
-              <Card className="shadow-sm border-slate-200/80">
+              <Card>
                 <CardHeader>
                   <CardTitle className="text-sm font-bold text-slate-900 border-l-2 border-indigo-500 pl-3">Intake Checklist</CardTitle>
                 </CardHeader>
@@ -199,7 +199,7 @@ export default function AdmissionsPortal() {
                 </CardContent>
               </Card>
 
-              <Card className="shadow-sm border-slate-200/80 bg-slate-900 text-white overflow-hidden relative">
+              <Card className="bg-slate-900 text-white overflow-hidden relative">
                 <div className="absolute top-0 right-0 h-full w-1/2 bg-gradient-to-l from-indigo-500/10 to-transparent pointer-events-none" />
                 <CardHeader>
                   <CardTitle className="text-sm font-bold text-white flex items-center gap-2">
@@ -228,7 +228,7 @@ export default function AdmissionsPortal() {
         </TabsContent>
         
         <TabsContent value="roster">
-           <Card className="shadow-sm border-slate-200/80 py-20 text-center flex flex-col items-center">
+           <Card className="py-20 text-center flex flex-col items-center">
               <div className="h-16 w-16 rounded-full bg-slate-50 flex items-center justify-center mb-4">
                 <Users size={32} className="text-slate-200" />
               </div>

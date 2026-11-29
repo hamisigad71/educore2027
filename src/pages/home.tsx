@@ -49,6 +49,10 @@ import {
   CreditCard
 } from "lucide-react";
 import { LogoFull } from "../components/Logo";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge as UiBadge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 // ─── Utility ─────────────────────────────────────────────────────────────────
 
@@ -87,12 +91,15 @@ const fadeRight = {
 
 function Badge({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn(
-      "inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-[11px] font-black uppercase tracking-[0.15em]",
-      className
-    )}>
+    <UiBadge
+      variant="outline"
+      className={cn(
+        "h-auto gap-2 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em]",
+        className
+      )}
+    >
       {children}
-    </div>
+    </UiBadge>
   );
 }
 
@@ -136,27 +143,20 @@ function FeatureCard({ icon: Icon, title, description, color = "indigo", delay =
       whileInView="visible"
       viewport={{ once: true }}
       custom={delay}
-      whileHover={{ y: -6 }}
-      className={cn(
-        "relative p-7 rounded-3xl bg-card border border-slate-200 shadow-sm group",
-        "transition-all duration-300 hover:shadow-2xl hover:border-transparent cursor-default overflow-hidden",
-        c.glow
-      )}
+      whileHover={{ y: -4 }}
     >
-      {/* Background pattern */}
-      <div className="absolute inset-0 bg-gradient-to-br from-transparent to-secondary/50 pointer-events-none" />
-      
-      <div className={cn(
-        "relative w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300",
-        c.bg, c.text, c.hover, "group-hover:text-white group-hover:scale-110 group-hover:rotate-3"
-      )}>
-        <Icon size={26} />
-      </div>
-      <h3 className="relative text-base font-black text-foreground mb-2.5 tracking-tight">{title}</h3>
-      <p className="relative text-sm text-muted-foreground leading-relaxed font-medium">{description}</p>
-      
-      {/* Hover border glow */}
-      <div className="absolute inset-0 rounded-3xl border-2 border-transparent group-hover:border-indigo-100 transition-all duration-300 pointer-events-none" />
+      <Card className="relative h-full p-6 group transition-all duration-300 hover:shadow-lg cursor-default">
+        <CardContent className="p-0">
+          <div className={cn(
+            "relative w-12 h-12 rounded-lg flex items-center justify-center mb-5 transition-all duration-300",
+            c.bg, c.text, c.hover, "group-hover:text-white group-hover:scale-105"
+          )}>
+            <Icon size={22} />
+          </div>
+          <h3 className="text-base font-bold text-foreground mb-2 tracking-tight">{title}</h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+        </CardContent>
+      </Card>
     </motion.div>
   );
 }
@@ -191,23 +191,28 @@ function TestimonialCard({ quote, name, role, school, avatar, rating = 5, delay 
       whileInView="visible"
       viewport={{ once: true }}
       custom={delay}
-      className="w-[85vw] sm:w-[50vw] md:w-[400px] lg:w-[450px] shrink-0 snap-center p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:shadow-indigo-50/30 transition-all duration-300 hover:-translate-y-1"
+      className="w-[85vw] sm:w-[50vw] md:w-[400px] lg:w-[450px] shrink-0 snap-center"
     >
-      <div className="flex gap-1 mb-5">
-        {Array.from({ length: rating }).map((_, i) => (
-          <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
-        ))}
-      </div>
-      <p className="text-sm text-slate-600 leading-relaxed font-medium mb-6 italic">"{quote}"</p>
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-primary/10">
-          <img src={`https://i.pravatar.cc/150?u=${avatar}`} alt={name} className="w-full h-full object-cover" />
-        </div>
-        <div>
-          <div className="text-sm font-black text-foreground">{name}</div>
-          <div className="text-[11px] text-muted-foreground font-semibold">{role} · {school}</div>
-        </div>
-      </div>
+      <Card className="h-full p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+        <CardContent className="p-0">
+          <div className="flex gap-1 mb-4">
+            {Array.from({ length: rating }).map((_, i) => (
+              <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
+            ))}
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-6 italic">"{quote}"</p>
+          <div className="flex items-center gap-3">
+            <Avatar size="lg">
+              <AvatarImage src={`https://i.pravatar.cc/150?u=${avatar}`} alt={name} />
+              <AvatarFallback>{name.slice(0, 2).toUpperCase()}</AvatarFallback>
+            </Avatar>
+            <div>
+              <div className="text-sm font-bold text-foreground">{name}</div>
+              <div className="text-xs text-muted-foreground">{role} · {school}</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </motion.div>
   );
 }
@@ -222,97 +227,98 @@ function PricingCard({ tier, price, monthlyFee, description, features, highlight
       whileInView="visible"
       viewport={{ once: true }}
       custom={delay}
-      whileHover={{ y: -6 }}
-      className={cn(
-        "relative p-8 rounded-3xl border transition-all duration-300",
-        highlighted
-          ? "bg-primary border-primary shadow-2xl shadow-primary/20 text-primary-foreground"
-          : "bg-card border-border shadow-sm hover:shadow-xl hover:shadow-primary/5 text-foreground"
-      )}
+      whileHover={{ y: -4 }}
     >
-      {highlighted && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-400 text-amber-900 text-[10px] font-black uppercase tracking-widest">
-          Most Popular
-        </div>
-      )}
-      <div className={cn("text-xs font-black uppercase tracking-[0.2em] mb-2", highlighted ? "text-indigo-200" : "text-indigo-600")}>
-        {tier}
-      </div>
-      <div className="flex flex-col mb-4 gap-1">
-        <div className="flex items-baseline gap-1">
-          <span className="text-4xl font-black">{price}</span>
-          <span className={cn("text-xs font-bold uppercase tracking-wider", highlighted ? "text-indigo-200" : "text-slate-400")}>Setup Fee</span>
-        </div>
-        {monthlyFee && (
-          <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black">{monthlyFee}</span>
-            <span className={cn("text-sm font-semibold", highlighted ? "text-indigo-200" : "text-slate-400")}>/month access</span>
-          </div>
-        )}
-      </div>
-      <p className={cn("text-sm font-medium mb-8 leading-relaxed", highlighted ? "text-indigo-100" : "text-slate-500")}>
-        {description}
-      </p>
-      <ul className="space-y-3.5 mb-8">
-        {features.map((f) => (
-          <li key={f} className="flex items-center gap-3 text-sm font-medium">
-            <div className={cn("w-4 h-4 rounded-full flex items-center justify-center shrink-0",
-              highlighted ? "bg-white/20" : "bg-indigo-50"
-            )}>
-              <CheckCircle2 size={10} className={highlighted ? "text-white" : "text-indigo-600"} />
-            </div>
-            <span className={highlighted ? "text-indigo-50" : "text-slate-600"}>{f}</span>
-          </li>
-        ))}
-      </ul>
-      <Link
-        to="/login"
+      <Card
         className={cn(
-          "flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl text-sm font-black transition-all duration-200 hover:-translate-y-0.5",
+          "relative h-full p-6 transition-all duration-300 overflow-visible",
           highlighted
-            ? "bg-white text-primary hover:bg-secondary shadow-lg"
-            : "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/10"
+            ? "bg-primary ring-primary shadow-xl text-primary-foreground"
+            : "bg-card text-foreground hover:shadow-lg"
         )}
       >
-        Get Started <ArrowRight size={14} />
-      </Link>
+        <CardContent className="p-0 flex flex-col h-full">
+          {highlighted && (
+            <UiBadge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-400 text-amber-950 border-0 uppercase tracking-widest text-[10px] font-bold">
+              Most Popular
+            </UiBadge>
+          )}
+          <div className={cn("text-xs font-bold uppercase tracking-[0.2em] mb-2", highlighted ? "text-indigo-200" : "text-primary")}>
+            {tier}
+          </div>
+          <div className="flex flex-col mb-4 gap-1">
+            <div className="flex items-baseline gap-1">
+              <span className="text-4xl font-black">{price}</span>
+              <span className={cn("text-xs font-bold uppercase tracking-wider", highlighted ? "text-indigo-200" : "text-muted-foreground")}>Setup Fee</span>
+            </div>
+            {monthlyFee && (
+              <div className="flex items-baseline gap-1">
+                <span className="text-2xl font-black">{monthlyFee}</span>
+                <span className={cn("text-sm font-semibold", highlighted ? "text-indigo-200" : "text-muted-foreground")}>/month access</span>
+              </div>
+            )}
+          </div>
+          <p className={cn("text-sm mb-6 leading-relaxed", highlighted ? "text-indigo-100" : "text-muted-foreground")}>
+            {description}
+          </p>
+          <ul className="space-y-3 mb-8 flex-1">
+            {features.map((f) => (
+              <li key={f} className="flex items-center gap-2.5 text-sm">
+                <div className={cn("w-4 h-4 rounded-full flex items-center justify-center shrink-0",
+                  highlighted ? "bg-white/20" : "bg-primary/10"
+                )}>
+                  <CheckCircle2 size={10} className={highlighted ? "text-white" : "text-primary"} />
+                </div>
+                <span className={highlighted ? "text-indigo-50" : "text-muted-foreground"}>{f}</span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            to="/login"
+            className={cn(
+              "flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-semibold transition-colors",
+              highlighted
+                ? "bg-white text-primary hover:bg-secondary"
+                : "bg-primary text-primary-foreground hover:bg-primary/90"
+            )}
+          >
+            Get Started <ArrowRight size={14} />
+          </Link>
+        </CardContent>
+      </Card>
     </motion.div>
   );
 }
 
 function IntegrationBadge({ name, icon: Icon, color, image }: { name: string; icon?: any; color?: string; image?: string }) {
   return (
-    <div className={cn(
-      "flex items-center gap-3 px-5 py-3 rounded-2xl bg-white border border-slate-200/60 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] shrink-0",
-      "hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 cursor-default"
-    )}>
-      <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden shadow-inner", !image && color)}>
-        {image ? (
-          <img src={image} alt={name} className="w-full h-full object-contain p-2" />
-        ) : (
-          Icon && <Icon size={20} className="text-white drop-shadow-sm" />
-        )}
-      </div>
-      <span className="text-[15px] font-bold text-slate-700 tracking-tight whitespace-nowrap">{name}</span>
-    </div>
+    <Card size="sm" className="px-4 py-2.5 shrink-0 hover:-translate-y-0.5 transition-transform">
+      <CardContent className="p-0 flex items-center gap-3">
+        <div className={cn("w-9 h-9 rounded-lg flex items-center justify-center overflow-hidden", !image && color)}>
+          {image ? (
+            <img src={image} alt={name} className="w-full h-full object-contain p-1.5" />
+          ) : (
+            Icon && <Icon size={18} className="text-white" />
+          )}
+        </div>
+        <span className="text-sm font-semibold text-foreground tracking-tight whitespace-nowrap">{name}</span>
+      </CardContent>
+    </Card>
   );
 }
 
 function DashboardMockup() {
   return (
-    <div className="relative rounded-[2rem] overflow-hidden border border-slate-200/60 shadow-[0_20px_50px_rgba(8,_112,_184,_0.07)] bg-white p-2 md:p-3">
-      <div className="relative rounded-[1.5rem] overflow-hidden group bg-slate-50 border border-slate-200">
-        <img 
-          src="/waap1.png" 
-          alt="EduCore Dashboard" 
-          className="w-full h-auto block transition-transform duration-700 group-hover:scale-[1.05]"
+    <Card className="p-2 md:p-3 shadow-lg">
+      <div className="relative rounded-lg overflow-hidden group bg-muted/40 border border-border">
+        <img
+          src="/waap1.png"
+          alt="EduCore Dashboard"
+          className="w-full h-auto block transition-transform duration-700 group-hover:scale-[1.03]"
         />
-        
-        {/* Subtle glass and gradient overlays for premium feel */}
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/20 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-[1.5rem]" />
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/15 to-transparent pointer-events-none" />
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -351,36 +357,32 @@ function RolePortalCard({ role, description, color, icon: Icon, features, cta }:
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      whileHover={{ y: -8 }}
-      className={cn(
-        "relative p-8 rounded-3xl border overflow-hidden group transition-all duration-300 hover:shadow-2xl",
-        color
-      )}
+      whileHover={{ y: -4 }}
     >
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
-      
-      <div className="relative z-10">
-        <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-          <Icon size={28} />
-        </div>
-        <div className="text-xs font-black uppercase tracking-[0.2em] opacity-60 mb-1">{role}</div>
-        <p className="text-sm font-medium opacity-80 leading-relaxed mb-6">{description}</p>
-        <ul className="space-y-2.5 mb-8">
-          {features.map((f) => (
-            <li key={f} className="flex items-center gap-2.5 text-xs font-semibold">
-              <CheckCircle2 size={12} className="opacity-70 shrink-0" />
-              <span className="opacity-80">{f}</span>
-            </li>
-          ))}
-        </ul>
-        <Link
-          to="/login"
-          className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest opacity-80 hover:opacity-100 transition-opacity group/cta"
-        >
-          {cta}
-          <ArrowRight size={12} className="group-hover/cta:translate-x-1 transition-transform" />
-        </Link>
-      </div>
+      <Card className={cn("relative h-full p-6 group transition-all duration-300 hover:shadow-lg", color)}>
+        <CardContent className="p-0 relative z-10 flex flex-col h-full">
+          <div className="w-12 h-12 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+            <Icon size={24} />
+          </div>
+          <div className="text-xs font-bold uppercase tracking-[0.2em] opacity-70 mb-1">{role}</div>
+          <p className="text-sm opacity-85 leading-relaxed mb-5">{description}</p>
+          <ul className="space-y-2 mb-6 flex-1">
+            {features.map((f) => (
+              <li key={f} className="flex items-center gap-2 text-xs font-medium">
+                <CheckCircle2 size={12} className="opacity-75 shrink-0" />
+                <span className="opacity-85">{f}</span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest opacity-85 hover:opacity-100 transition-opacity group/cta"
+          >
+            {cta}
+            <ArrowRight size={12} className="group-hover/cta:translate-x-1 transition-transform" />
+          </Link>
+        </CardContent>
+      </Card>
     </motion.div>
   );
 }
@@ -483,12 +485,14 @@ export default function Home() {
           </div>
 
           {/* Mobile hamburger */}
-          <button
-            className="md:hidden w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center"
+          <Button
+            variant="secondary"
+            size="icon-lg"
+            className="md:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          </Button>
         </div>
 
         {/* Mobile menu */}
@@ -572,10 +576,10 @@ export default function Home() {
                   Start Free Trial
                   <ArrowRight size={16} />
                 </Link>
-                <button className="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-white text-slate-700 font-bold border border-slate-200 hover:border-indigo-200 hover:text-indigo-600 transition-all hover:-translate-y-1 active:translate-y-0 text-sm shadow-sm">
+                <Button variant="outline" size="lg" className="h-12 px-7 font-bold">
                   <Play size={14} className="fill-current" />
                   Watch Demo
-                </button>
+                </Button>
               </motion.div>
 
               {/* Trust row */}
@@ -619,51 +623,57 @@ export default function Home() {
               <motion.div
                 animate={{ y: [0, -12, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-6 -left-8 hidden lg:block bg-white p-4 rounded-2xl shadow-2xl border border-slate-200"
+                className="absolute -top-6 -left-8 hidden lg:block"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center">
-                    <TrendingUp size={18} className="text-emerald-600" />
+                <Card size="sm" className="p-4 shadow-lg">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center">
+                      <TrendingUp size={18} className="text-emerald-600" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-foreground">Attendance Rate</div>
+                      <div className="text-lg font-black text-emerald-600">94.2%</div>
+                      <div className="text-[10px] text-muted-foreground">↑ 3.1% from last week</div>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-xs font-black text-slate-900">Attendance Rate</div>
-                    <div className="text-lg font-black text-emerald-600">94.2%</div>
-                    <div className="text-[9px] text-slate-400 font-bold">↑ 3.1% from last week</div>
-                  </div>
-                </div>
+                </Card>
               </motion.div>
 
               <motion.div
                 animate={{ y: [0, 12, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute -bottom-6 -right-8 hidden lg:block bg-white p-4 rounded-2xl shadow-2xl border border-slate-200"
+                className="absolute -bottom-6 -right-8 hidden lg:block"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-indigo-50 flex items-center justify-center">
-                    <Wallet size={18} className="text-indigo-600" />
+                <Card size="sm" className="p-4 shadow-lg">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <Wallet size={18} className="text-primary" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-foreground">Fees Collected</div>
+                      <div className="text-lg font-black text-primary">KES 2.4M</div>
+                      <div className="text-[10px] text-muted-foreground">Term 1, 2026</div>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-xs font-black text-slate-900">Fees Collected</div>
-                    <div className="text-lg font-black text-indigo-600">KES 2.4M</div>
-                    <div className="text-[9px] text-slate-400 font-bold">Term 1, 2026</div>
-                  </div>
-                </div>
+                </Card>
               </motion.div>
 
               <motion.div
                 animate={{ x: [0, -8, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                className="absolute top-1/2 -translate-y-1/2 -right-10 hidden xl:block bg-white p-3 rounded-xl shadow-xl border border-slate-200"
+                className="absolute top-1/2 -translate-y-1/2 -right-10 hidden xl:block"
               >
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-violet-50 flex items-center justify-center">
-                    <Bell size={13} className="text-violet-600" />
+                <Card size="sm" className="p-3 shadow-lg">
+                  <div className="flex items-center gap-2">
+                    <div className="w-7 h-7 rounded-md bg-violet-50 flex items-center justify-center">
+                      <Bell size={13} className="text-violet-600" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-bold text-foreground">New Fee Alert</div>
+                      <div className="text-[9px] text-muted-foreground">Wanjiku K. — Form 4A</div>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-[9px] font-black text-slate-900">New Fee Alert</div>
-                    <div className="text-[8px] text-slate-400">Wanjiku K. — Form 4A</div>
-                  </div>
-                </div>
+                </Card>
               </motion.div>
             </motion.div>
           </div>
@@ -712,7 +722,7 @@ export default function Home() {
       {/* ── STATS ─────────────────────────────────────────────────────────── */}
       <section className="py-28">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="relative p-10 md:p-16 rounded-[2.5rem] bg-indigo-600 overflow-hidden">
+          <Card className="relative p-10 md:p-16 bg-primary text-primary-foreground border-0 ring-0 overflow-hidden">
             {/* Decorative circles */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-xl" />
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-xl" />
@@ -745,7 +755,7 @@ export default function Home() {
                 </motion.div>
               ))}
             </div>
-          </div>
+          </Card>
         </div>
       </section>
 
@@ -892,95 +902,103 @@ export default function Home() {
             </motion.div>
 
             <motion.div variants={fadeRight} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-              <div className="relative">
-                <div className="rounded-[2rem] overflow-hidden bg-gradient-to-br from-emerald-50 to-indigo-50 p-8 border border-slate-200 shadow-2xl">
-                  <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-4">
-                    <div className="flex items-center justify-between mb-4">
-                      <div>
-                        <div className="text-xs font-black text-slate-900">Fee Collection</div>
-                        <div className="text-[10px] text-slate-400">Term 1, 2026</div>
+              <Card className="p-6 bg-gradient-to-br from-emerald-50 to-indigo-50 shadow-lg">
+                <CardContent className="p-0 space-y-4">
+                  <Card size="sm" className="p-5">
+                    <CardContent className="p-0">
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <div className="text-xs font-bold text-foreground">Fee Collection</div>
+                          <div className="text-[11px] text-muted-foreground">Term 1, 2026</div>
+                        </div>
+                        <UiBadge variant="secondary" className="bg-emerald-50 text-emerald-700">+12.4%</UiBadge>
                       </div>
-                      <div className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-black">+12.4%</div>
-                    </div>
-                    <div className="text-3xl font-black text-slate-900 mb-1">KES 4,820,000</div>
-                    <div className="text-xs text-slate-400 mb-4">of KES 6,000,000 target</div>
-                    <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full" style={{ width: "80.3%" }} />
-                    </div>
-                    <div className="flex justify-between mt-1">
-                      <span className="text-[10px] text-slate-400">80.3% collected</span>
-                      <span className="text-[10px] text-emerald-600 font-bold">KES 1.18M pending</span>
-                    </div>
-                  </div>
+                      <div className="text-3xl font-black text-foreground mb-1">KES 4,820,000</div>
+                      <div className="text-xs text-muted-foreground mb-4">of KES 6,000,000 target</div>
+                      <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full" style={{ width: "80.3%" }} />
+                      </div>
+                      <div className="flex justify-between mt-1.5">
+                        <span className="text-[10px] text-muted-foreground">80.3% collected</span>
+                        <span className="text-[10px] text-emerald-600 font-bold">KES 1.18M pending</span>
+                      </div>
+                    </CardContent>
+                  </Card>
                   <div className="space-y-2">
                     {[
                       { name: "James Odhiambo", form: "4A", amount: "KES 32,000", status: "Paid", time: "2 min ago" },
                       { name: "Amina Sheikh", form: "2C", amount: "KES 18,000", status: "Paid", time: "14 min ago" },
                       { name: "Brian Mutua", form: "3B", amount: "KES 12,000", status: "Partial", time: "1 hr ago" },
                     ].map((item) => (
-                      <div key={item.name} className="flex items-center justify-between bg-white rounded-xl px-4 py-3 border border-slate-200">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-full overflow-hidden bg-slate-100">
-                            <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${item.name}`} alt={item.name} />
+                      <Card key={item.name} size="sm" className="px-4 py-2.5">
+                        <CardContent className="p-0 flex items-center justify-between">
+                          <div className="flex items-center gap-2.5">
+                            <Avatar size="sm">
+                              <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${item.name}`} alt={item.name} />
+                              <AvatarFallback>{item.name.slice(0, 2)}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <div className="text-xs font-bold text-foreground">{item.name}</div>
+                              <div className="text-[10px] text-muted-foreground">Form {item.form}</div>
+                            </div>
                           </div>
-                          <div>
-                            <div className="text-[10px] font-black text-slate-900">{item.name}</div>
-                            <div className="text-[9px] text-slate-400">Form {item.form}</div>
+                          <div className="text-right">
+                            <div className="text-xs font-bold text-foreground">{item.amount}</div>
+                            <div className={cn("text-[10px] font-semibold", item.status === "Paid" ? "text-emerald-600" : "text-amber-600")}>{item.status}</div>
                           </div>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-[10px] font-black text-slate-900">{item.amount}</div>
-                          <div className={cn("text-[9px] font-bold", item.status === "Paid" ? "text-emerald-600" : "text-amber-600")}>{item.status}</div>
-                        </div>
-                      </div>
+                        </CardContent>
+                      </Card>
                     ))}
                   </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             </motion.div>
           </div>
 
           {/* Row 2 */}
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <motion.div variants={fadeRight} initial="hidden" whileInView="visible" viewport={{ once: true }} className="order-2 lg:order-1">
-              <div className="relative">
-                <div className="rounded-[2rem] overflow-hidden bg-gradient-to-br from-indigo-50 to-violet-50 p-8 border border-slate-200 shadow-2xl">
-                  {/* Attendance widget */}
-                  <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-4">
-                    <div className="flex items-center justify-between mb-5">
-                      <div>
-                        <div className="text-xs font-black text-slate-900">Attendance — Form 3B</div>
-                        <div className="text-[10px] text-slate-400">Tuesday, Jan 14 · Period 3</div>
-                      </div>
-                      <div className="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-black">
-                        38/42 Present
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-6 gap-1.5">
-                      {Array.from({ length: 42 }).map((_, i) => (
-                        <div key={i} className={cn(
-                          "aspect-square rounded-lg flex items-center justify-center text-[7px] font-black",
-                          i < 38 ? "bg-indigo-100 text-indigo-700" : "bg-red-50 text-red-400"
-                        )}>
-                          {String(i + 1).padStart(2, "0")}
+              <Card className="p-6 bg-gradient-to-br from-indigo-50 to-violet-50 shadow-lg">
+                <CardContent className="p-0 space-y-4">
+                  <Card size="sm" className="p-5">
+                    <CardContent className="p-0">
+                      <div className="flex items-center justify-between mb-5">
+                        <div>
+                          <div className="text-xs font-bold text-foreground">Attendance — Form 3B</div>
+                          <div className="text-[11px] text-muted-foreground">Tuesday, Jan 14 · Period 3</div>
                         </div>
-                      ))}
-                    </div>
-                  </div>
+                        <UiBadge variant="secondary" className="bg-primary/10 text-primary">
+                          38/42 Present
+                        </UiBadge>
+                      </div>
+                      <div className="grid grid-cols-6 gap-1.5">
+                        {Array.from({ length: 42 }).map((_, i) => (
+                          <div key={i} className={cn(
+                            "aspect-square rounded-md flex items-center justify-center text-[8px] font-bold",
+                            i < 38 ? "bg-indigo-100 text-indigo-700" : "bg-red-50 text-red-500"
+                          )}>
+                            {String(i + 1).padStart(2, "0")}
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
                   <div className="grid grid-cols-3 gap-3">
                     {[
                       { label: "Present", value: "38", color: "text-indigo-600 bg-indigo-50" },
                       { label: "Absent", value: "04", color: "text-red-500 bg-red-50" },
-                      { label: "Late", value: "02", color: "text-amber-500 bg-amber-50" },
+                      { label: "Late", value: "02", color: "text-amber-600 bg-amber-50" },
                     ].map((s) => (
-                      <div key={s.label} className={cn("rounded-xl p-3 text-center", s.color)}>
-                        <div className="text-xl font-black">{s.value}</div>
-                        <div className="text-[9px] font-bold uppercase tracking-wider opacity-70">{s.label}</div>
-                      </div>
+                      <Card key={s.label} size="sm" className={cn("p-3 text-center ring-0", s.color)}>
+                        <CardContent className="p-0">
+                          <div className="text-xl font-black">{s.value}</div>
+                          <div className="text-[9px] font-bold uppercase tracking-wider opacity-80">{s.label}</div>
+                        </CardContent>
+                      </Card>
                     ))}
                   </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             </motion.div>
 
             <motion.div variants={fadeLeft} initial="hidden" whileInView="visible" viewport={{ once: true }} className="order-1 lg:order-2">
@@ -1064,20 +1082,24 @@ export default function Home() {
             </motion.div>
             
             <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="flex items-center justify-center md:justify-end gap-3 pb-2">
-              <button 
-                onClick={() => scrollTestimonial('left')} 
-                className="w-12 h-12 rounded-full border border-slate-200 bg-white shadow-sm flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:border-indigo-200 hover:scale-105 active:scale-95 transition-all"
+              <Button
+                variant="outline"
+                size="icon-lg"
+                onClick={() => scrollTestimonial('left')}
+                className="rounded-full"
                 aria-label="Previous Testimonial"
               >
                 <ChevronLeft size={20} />
-              </button>
-              <button 
-                onClick={() => scrollTestimonial('right')} 
-                className="w-12 h-12 rounded-full border border-slate-200 bg-white shadow-sm flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:border-indigo-200 hover:scale-105 active:scale-95 transition-all"
+              </Button>
+              <Button
+                variant="outline"
+                size="icon-lg"
+                onClick={() => scrollTestimonial('right')}
+                className="rounded-full"
                 aria-label="Next Testimonial"
               >
                 <ChevronRight size={20} />
-              </button>
+              </Button>
             </motion.div>
           </div>
 
@@ -1190,7 +1212,7 @@ export default function Home() {
             </motion.div>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {faqs.map((faq, i) => (
               <motion.div
                 key={i}
@@ -1200,33 +1222,36 @@ export default function Home() {
                 viewport={{ once: true }}
                 custom={i * 0.05}
               >
-                <button
-                  onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-indigo-100 hover:shadow-md transition-all text-left group"
-                >
-                  <span className="text-sm font-black text-slate-900 pr-4">{faq.q}</span>
-                  <div className={cn(
-                    "w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-all",
-                    activeFaq === i ? "bg-indigo-600 text-white rotate-45" : "bg-slate-100 text-slate-500 group-hover:bg-indigo-50 group-hover:text-indigo-600"
-                  )}>
-                    <ChevronRight size={14} />
-                  </div>
-                </button>
-                <AnimatePresence>
-                  {activeFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 py-5 text-sm text-slate-500 font-medium leading-relaxed bg-indigo-50/50 rounded-b-2xl border border-t-0 border-indigo-100 -mt-1">
-                        {faq.a}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <Card size="sm" className="py-0">
+                  <Button
+                    variant="ghost"
+                    onClick={() => setActiveFaq(activeFaq === i ? null : i)}
+                    className="w-full h-auto flex items-center justify-between p-5 rounded-none text-left group hover:bg-muted/40"
+                  >
+                    <span className="text-sm font-bold text-foreground pr-4 whitespace-normal">{faq.q}</span>
+                    <div className={cn(
+                      "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-all",
+                      activeFaq === i ? "bg-primary text-primary-foreground rotate-45" : "bg-muted text-muted-foreground"
+                    )}>
+                      <ChevronRight size={14} />
+                    </div>
+                  </Button>
+                  <AnimatePresence>
+                    {activeFaq === i && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-5 py-4 text-sm text-muted-foreground leading-relaxed bg-muted/30 border-t border-border">
+                          {faq.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </Card>
               </motion.div>
             ))}
           </div>
@@ -1241,8 +1266,8 @@ export default function Home() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="relative rounded-[3rem] overflow-hidden"
           >
+            <Card className="relative overflow-hidden border-0 ring-0 py-0 bg-primary text-primary-foreground">
             {/* Background */}
             <div className="absolute inset-0 bg-indigo-600" />
             <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
@@ -1276,10 +1301,10 @@ export default function Home() {
                   Start Free Trial
                   <ArrowRight size={14} className="md:w-4 md:h-4 shrink-0" />
                 </Link>
-                <button className="inline-flex items-center justify-center gap-1.5 md:gap-2 flex-1 md:flex-none px-3 py-3.5 md:px-10 md:py-5 rounded-xl md:rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white text-[11px] md:text-sm font-black hover:bg-white/20 transition-all hover:-translate-y-1">
-                  <Mail size={14} className="md:w-4 md:h-4 shrink-0" />
+                <Button variant="outline" size="lg" className="flex-1 md:flex-none h-12 px-8 bg-white/10 border-white/20 text-white hover:bg-white/20 hover:text-white font-bold">
+                  <Mail size={15} className="shrink-0" />
                   Contact Sales
-                </button>
+                </Button>
               </div>
               <div className="mt-8 md:mt-10 grid grid-cols-3 gap-2 md:gap-8 text-indigo-200 text-[9px] md:text-xs font-bold max-w-sm md:max-w-none mx-auto">
                 <span className="flex flex-col md:flex-row items-center text-center justify-start md:justify-center gap-1 md:gap-1.5"><CheckCircle2 size={14} className="shrink-0 md:w-4 md:h-4 opacity-80" /> <span className="leading-tight">No credit card<br className="md:hidden"/> required</span></span>
@@ -1287,6 +1312,7 @@ export default function Home() {
                 <span className="flex flex-col md:flex-row items-center text-center justify-start md:justify-center gap-1 md:gap-1.5"><CheckCircle2 size={14} className="shrink-0 md:w-4 md:h-4 opacity-80" /> <span className="leading-tight">Cancel<br className="md:hidden"/> anytime</span></span>
               </div>
             </div>
+            </Card>
           </motion.div>
         </div>
       </section>

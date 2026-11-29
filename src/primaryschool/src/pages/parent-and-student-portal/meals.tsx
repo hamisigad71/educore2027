@@ -39,7 +39,7 @@ export default function PortalMeals() {
          {/* Today's Menu Highlight */}
          <div className="space-y-6">
             <h4 className="text-[13px] font-bold text-slate-400 uppercase tracking-widest px-1">Today's Selection</h4>
-            <Card className="border-indigo-100 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white rounded-[32px] overflow-hidden p-8 shadow-2xl shadow-indigo-200/40 relative">
+            <Card className="border-indigo-100 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white overflow-hidden p-8 relative">
                <motion.div 
                  className="absolute -top-12 -right-12 h-40 w-40 rounded-full bg-white/10 blur-3xl"
                  animate={{ scale: [1, 1.2, 1] }}
@@ -93,7 +93,7 @@ export default function PortalMeals() {
          </div>
 
          {/* Weekly Planner List */}
-         <Card className="lg:col-span-2 border-slate-200/60 shadow-soft bg-white rounded-[32px] overflow-hidden">
+         <Card className="lg:col-span-2 overflow-hidden">
             <div className="p-8 border-b border-slate-100 flex items-center justify-between">
                <h3 className="text-xl font-medium text-slate-900 tracking-tight">Weekly Menu Guide</h3>
                <div className="flex gap-2">

@@ -7,6 +7,8 @@ import { LogoFull } from "@/components/Logo";
 // shadcn/ui
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import {
   DropdownMenu,
@@ -226,52 +228,55 @@ export function Topbar({
 
         {/* ── Search bar ─────────────────────────────────────────────── */}
         <div className="hidden md:flex relative w-[280px] lg:w-[340px]">
-          <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-          <input
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none z-10" />
+          <Input
             ref={searchRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onFocus={() => setSearchOpen(true)}
             onBlur={() => setTimeout(() => setSearchOpen(false), 150)}
             placeholder="Search anything…"
-            className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-16 text-sm outline-none transition-all focus:ring-2 focus:ring-indigo-500/15 focus:border-indigo-300 focus:bg-white placeholder:text-slate-400"
+            className="h-9 bg-muted/40 pl-9 pr-14 focus-visible:bg-background"
           />
           {/* Keyboard shortcut hint */}
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
-            <kbd className="inline-flex items-center h-5 px-1.5 rounded border border-slate-200 bg-slate-100 text-[10px] font-mono text-slate-400">⌘K</kbd>
+          <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5 pointer-events-none">
+            <kbd className="inline-flex items-center h-5 px-1.5 rounded border border-border bg-muted text-[10px] font-mono text-muted-foreground">⌘K</kbd>
           </div>
 
           {/* Search dropdown */}
           {searchOpen && (
-            <div className="absolute top-full left-0 mt-2 w-full bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden z-50">
-              <div className="px-3 py-2 border-b border-slate-100">
-                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Quick Links</p>
+            <Card size="sm" className="absolute top-full left-0 mt-2 w-full py-1 shadow-lg z-50 gap-0">
+              <div className="px-3 py-2 border-b border-border/60">
+                <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Quick Links</p>
               </div>
               {QUICK_LINKS.filter((l) =>
                 q === "" || l.label.toLowerCase().includes(q.toLowerCase())
               ).map((l) => (
-                <button
+                <Button
                   key={l.href}
+                  variant="ghost"
                   onMouseDown={() => navigate(l.href)}
-                  className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                  className="justify-start gap-3 w-full rounded-none px-3 py-2.5 h-auto text-sm font-normal"
                 >
-                  <span className="text-slate-400">{l.icon}</span>
+                  <span className="text-muted-foreground">{l.icon}</span>
                   {l.label}
-                  <ChevronRight size={12} className="ml-auto text-slate-300" />
-                </button>
+                  <ChevronRight size={12} className="ml-auto text-muted-foreground" />
+                </Button>
               ))}
               {q && (
-                <div className="px-3 py-2.5 border-t border-slate-100">
-                  <button
+                <div className="px-3 py-2 border-t border-border/60">
+                  <Button
+                    variant="link"
+                    size="xs"
                     onMouseDown={() => navigate(`/admin/search?q=${q}`)}
-                    className="flex items-center gap-2 text-xs text-indigo-600 font-medium w-full hover:underline"
+                    className="gap-2 px-0 h-auto w-full justify-start"
                   >
                     <Search size={12} />
                     Search for "{q}"
-                  </button>
+                  </Button>
                 </div>
               )}
-            </div>
+            </Card>
           )}
         </div>
 
@@ -303,73 +308,79 @@ export function Topbar({
 
           {/* Notifications bell */}
           <Popover>
-            <PopoverTrigger>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="relative h-9 w-9 p-0 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-lg"
-              >
-                <Bell size={17} />
-                {unread > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[9px] font-bold text-white leading-none">
-                    {unread > 9 ? "9+" : unread}
-                  </span>
-                )}
-              </Button>
+            <PopoverTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="relative text-muted-foreground hover:text-foreground"
+                />
+              }
+            >
+              <Bell size={17} />
+              {unread > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[9px] font-bold text-white leading-none">
+                  {unread > 9 ? "9+" : unread}
+                </span>
+              )}
             </PopoverTrigger>
-            <PopoverContent align="end" className="w-[360px] p-0 shadow-xl border-slate-200 rounded-xl overflow-hidden">
+            <PopoverContent align="end" className="w-[360px] p-0 overflow-hidden gap-0">
               {/* Header */}
-              <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/50">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/40">
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">Notifications</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-sm font-semibold text-foreground">Notifications</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
                     {unread > 0 ? `${unread} unread` : "All caught up"}
                   </p>
                 </div>
                 {unread > 0 && (
-                  <button
+                  <Button
+                    variant="link"
+                    size="xs"
                     onClick={markAllRead}
-                    className="text-[11px] font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+                    className="px-0 h-auto text-[11px]"
                   >
                     Mark all read
-                  </button>
+                  </Button>
                 )}
               </div>
 
               {/* List */}
-              <div className="divide-y divide-slate-100 max-h-[340px] overflow-y-auto">
+              <div className="divide-y divide-border/60 max-h-[340px] overflow-y-auto">
                 {notifications.length === 0 ? (
                   <div className="flex flex-col items-center py-10 text-center">
-                    <Bell size={28} className="text-slate-200 mb-2" />
-                    <p className="text-xs text-slate-400">No notifications</p>
+                    <Bell size={28} className="text-muted-foreground/30 mb-2" />
+                    <p className="text-xs text-muted-foreground">No notifications</p>
                   </div>
                 ) : (
                   notifications.map((n) => (
                     <div
                       key={n.id}
                       className={cn(
-                        "flex gap-3 px-4 py-3 hover:bg-slate-50 transition-colors group",
-                        !n.read && "bg-indigo-50/30"
+                        "flex gap-3 px-4 py-3 hover:bg-muted/40 transition-colors group",
+                        !n.read && "bg-primary/5"
                       )}
                     >
                       <NotifIcon type={n.type} />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2">
-                          <p className={cn("text-xs leading-tight", n.read ? "text-slate-600 font-normal" : "text-slate-900 font-semibold")}>
+                          <p className={cn("text-xs leading-tight", n.read ? "text-muted-foreground font-normal" : "text-foreground font-semibold")}>
                             {n.title}
                           </p>
-                          <button
+                          <Button
+                            variant="ghost"
+                            size="icon-xs"
                             onClick={() => dismissNotif(n.id)}
-                            className="opacity-0 group-hover:opacity-100 text-slate-300 hover:text-slate-500 transition-opacity flex-shrink-0"
+                            className="opacity-0 group-hover:opacity-100 text-muted-foreground shrink-0 size-5"
                           >
                             <X size={12} />
-                          </button>
+                          </Button>
                         </div>
-                        <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">{n.desc}</p>
-                        <p className="text-[10px] text-slate-300 mt-1">{n.time}</p>
+                        <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">{n.desc}</p>
+                        <p className="text-[10px] text-muted-foreground/70 mt-1">{n.time}</p>
                       </div>
                       {!n.read && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 flex-shrink-0 mt-1.5" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0 mt-1.5" />
                       )}
                     </div>
                   ))
@@ -377,13 +388,15 @@ export function Topbar({
               </div>
 
               {/* Footer */}
-              <div className="px-4 py-2.5 border-t border-slate-100 bg-slate-50/50">
-                <button
+              <div className="px-4 py-2 border-t border-border bg-muted/40">
+                <Button
+                  variant="link"
+                  size="xs"
                   onClick={() => navigate("/notifications")}
-                  className="flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-700 w-full justify-center hover:underline"
+                  className="w-full justify-center gap-1"
                 >
                   View all notifications <ChevronRight size={12} />
-                </button>
+                </Button>
               </div>
             </PopoverContent>
           </Popover>
@@ -391,9 +404,9 @@ export function Topbar({
           {/* Settings shortcut */}
           <Button
             variant="ghost"
-            size="sm"
+            size="icon"
             onClick={() => navigate("/settings")}
-            className="h-9 w-9 p-0 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-lg"
+            className="text-muted-foreground hover:text-foreground"
           >
             <Settings size={16} />
           </Button>
@@ -402,21 +415,26 @@ export function Topbar({
 
           {/* User dropdown */}
           <DropdownMenu>
-            <DropdownMenuTrigger>
-              <button className="flex items-center gap-2.5 pl-1 hover:bg-slate-50 rounded-xl pr-2 py-1 transition-colors group">
-                <Avatar className="h-8 w-8 ring-2 ring-slate-100 group-hover:ring-indigo-200 transition-all shadow-sm">
-                  <AvatarImage src={userImg || user?.photo} className="object-cover" />
-                  <AvatarFallback className="bg-indigo-50 text-indigo-700 font-bold text-xs">
-                    {initials}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="hidden sm:block text-left">
-                  <p className="text-xs font-semibold text-slate-900 leading-tight max-w-[110px] truncate">
-                    {displayName}
-                  </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5 capitalize">{displayRole}</p>
-                </div>
-              </button>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  className="h-auto gap-2.5 pl-1 pr-2 py-1 rounded-xl"
+                />
+              }
+            >
+              <Avatar>
+                <AvatarImage src={userImg || user?.photo} className="object-cover" />
+                <AvatarFallback className="font-bold text-xs">
+                  {initials}
+                </AvatarFallback>
+              </Avatar>
+              <div className="hidden sm:block text-left">
+                <p className="text-xs font-semibold text-foreground leading-tight max-w-[110px] truncate">
+                  {displayName}
+                </p>
+                <p className="text-[10px] text-muted-foreground mt-0.5 capitalize">{displayRole}</p>
+              </div>
             </DropdownMenuTrigger>
 
             <DropdownMenuContent align="end" className="w-[220px] shadow-xl border-slate-200 rounded-xl p-1.5 mt-1">
@@ -471,27 +489,31 @@ export function Topbar({
       </div>
 
       {/* ── Breadcrumb bar ──────────────────────────────────────────── */}
-      <div className="flex items-center gap-1.5 px-6 h-9 border-t border-slate-100 bg-slate-50/60 overflow-x-auto scrollbar-none">
-        <button
+      <div className="flex items-center gap-1.5 px-6 h-9 border-t border-border/60 bg-muted/30 overflow-x-auto scrollbar-none">
+        <Button
+          variant="ghost"
+          size="icon-xs"
           onClick={() => navigate("/")}
-          className="flex items-center text-slate-400 hover:text-indigo-600 transition-colors flex-shrink-0"
+          className="text-muted-foreground hover:text-primary shrink-0"
         >
           <Home size={12} />
-        </button>
+        </Button>
         {breadcrumbs.map((b) => (
           <React.Fragment key={b.href}>
-            <ChevronRight size={11} className="text-slate-300 flex-shrink-0" />
-            <button
+            <ChevronRight size={11} className="text-muted-foreground/50 shrink-0" />
+            <Button
+              variant="ghost"
+              size="xs"
               onClick={() => !b.isLast && navigate(b.href)}
               className={cn(
-                "text-[11px] font-medium whitespace-nowrap transition-colors flex-shrink-0",
+                "text-[11px] font-medium whitespace-nowrap h-6 px-1.5 shrink-0",
                 b.isLast
-                  ? "text-slate-700 cursor-default"
-                  : "text-slate-400 hover:text-indigo-600 cursor-pointer"
+                  ? "text-foreground cursor-default hover:bg-transparent"
+                  : "text-muted-foreground hover:text-primary"
               )}
             >
               {b.label}
-            </button>
+            </Button>
           </React.Fragment>
         ))}
 

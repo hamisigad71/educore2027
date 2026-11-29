@@ -52,7 +52,7 @@ export default function LibraryPortal() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((s) => (
-          <Card key={s.label} className="shadow-sm border-slate-200/80 group hover:border-indigo-100 transition-colors">
+          <Card key={s.label} className="group hover:border-indigo-100 transition-colors">
             <CardContent className="p-5">
               <div className="flex items-center gap-3 mb-3">
                 <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center border", s.bg)}>
@@ -68,7 +68,7 @@ export default function LibraryPortal() {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Circulation Table */}
-        <Card className="xl:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="xl:col-span-2">
           <CardHeader className="p-0">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 pt-5 pb-4">
               <div>
@@ -155,7 +155,7 @@ export default function LibraryPortal() {
 
         {/* Action Sidebar */}
         <div className="space-y-6">
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardHeader className="pb-3 px-6 pt-5">
                <CardTitle className="text-sm font-bold text-slate-900 border-l-2 border-indigo-500 pl-3 leading-none uppercase tracking-wider">Librarian Toolbox</CardTitle>
             </CardHeader>
@@ -166,20 +166,20 @@ export default function LibraryPortal() {
                  { label: "Inventory Audit", icon: ClipboardList, color: "text-amber-600", bg: "bg-amber-50" },
                  { label: "Fine Collection", icon: History, color: "text-rose-600", bg: "bg-rose-50" },
                ].map((tool) => (
-                 <button key={tool.label} className="w-full flex items-center justify-between p-3 rounded-xl border border-slate-50 hover:border-indigo-100 hover:bg-indigo-50/30 transition-all group">
+                 <Button key={tool.label} type="button" variant="outline" className="w-full h-auto justify-between p-3 group">
                    <div className="flex items-center gap-3">
                      <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center", tool.bg)}>
                        <tool.icon size={14} className={tool.color} />
                      </div>
-                     <span className="text-xs font-bold text-slate-700 group-hover:text-slate-900">{tool.label}</span>
+                     <span className="text-xs font-semibold text-foreground">{tool.label}</span>
                    </div>
-                   <Plus size={14} className="text-slate-300 group-hover:text-indigo-400" />
-                 </button>
+                   <Plus size={14} className="text-muted-foreground group-hover:text-primary" />
+                 </Button>
                ))}
             </CardContent>
           </Card>
 
-          <Card className="shadow-sm border-slate-200/80 bg-slate-900 text-white p-5 overflow-hidden relative">
+          <Card className="bg-slate-900 text-white p-5 overflow-hidden relative">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
             <div className="flex flex-col items-center text-center space-y-3 relative z-10">
               <div className="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center">

@@ -101,10 +101,10 @@ function StatCard({
       className={cn("h-full", onClick && "cursor-pointer")}
     >
       <Card className={cn(
-        "h-full relative overflow-hidden group transition-all duration-500 rounded-[28px]",
+        "h-full relative overflow-hidden group transition-all duration-500",
         isDark 
-          ? "border-white/10 bg-indigo-700 shadow-[0_20px_50px_-12px_rgba(67,56,202,0.4)]"
-          : "border-slate-100 bg-white shadow-[0_10px_30px_-5px_rgba(0,0,0,0.03)]"
+          ? "border-white/10 bg-indigo-700"
+          : ""
       )}>
         {/* Grain Overlay (Dark Mode Only) */}
         {isDark && (
@@ -153,10 +153,8 @@ function StatCard({
             <div className="mt-4">
               <Progress 
                 value={progress} 
-                className={cn(
-                  "h-1.5 rounded-full overflow-hidden bg-slate-100", 
-                  isDark ? "[&>div]:bg-white shadow-inner" : progressColor
-                )} 
+                className="h-1.5 bg-slate-100"
+                indicatorClassName={isDark ? "bg-white shadow-inner" : progressColor || "bg-indigo-600"}
               />
             </div>
           )}
@@ -379,7 +377,11 @@ export default function PortalDashboard() {
                   <span>Term Completion</span>
                   <span className="text-slate-700">65%</span>
                 </div>
-                <Progress value={65} className="h-1.5 bg-slate-100 [&>div]:bg-gradient-to-r [&>div]:from-indigo-500 [&>div]:to-indigo-600" />
+                <Progress
+                  value={65}
+                  className="h-1.5 bg-slate-100"
+                  indicatorClassName="bg-gradient-to-r from-indigo-500 to-indigo-600"
+                />
               </div>
 
               <div className="pt-3 flex items-center justify-between border-t border-slate-200/40">
@@ -408,7 +410,7 @@ export default function PortalDashboard() {
         <StatCard
           label="Average Score" value={`${avgScore}%`} subText="All subjects · Term 2"
           icon={Trophy} iconBg="bg-slate-50 border-slate-100" iconColor="text-indigo-600"
-          progress={avgScore} progressColor="[&>div]:bg-indigo-600"
+          progress={avgScore} progressColor="bg-indigo-600"
           trend={{ val: avgScore >= 70 ? "+5%" : "-3%", up: avgScore >= 70 }}
         />
         <StatCard
@@ -423,7 +425,7 @@ export default function PortalDashboard() {
           iconBg="bg-slate-50 border-slate-100"
           iconColor={feesCleared ? "text-indigo-600" : "text-slate-600"}
           progress={Math.round((paid / (paid + student.balance)) * 100)}
-          progressColor="[&>div]:bg-indigo-600"
+          progressColor="bg-indigo-600"
           onClick={!feesCleared ? () => setPayOpen(true) : undefined}
         />
       </div>
@@ -432,7 +434,7 @@ export default function PortalDashboard() {
       <div className="grid gap-5 lg:grid-cols-3">
 
         {/* Academic Results Table */}
-        <Card className="lg:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="lg:col-span-2">
           <CardHeader className="p-0">
             <div className="flex items-center justify-between px-6 pt-5 pb-4">
               <div>
@@ -494,11 +496,10 @@ export default function PortalDashboard() {
                       </TableCell>
                       <TableCell className="py-4 w-[120px]">
                         <div className="space-y-1">
-                          <Progress value={m.score}
-                            className={cn("h-1.5 bg-slate-100",
-                              m.score >= 80 ? "[&>div]:bg-indigo-600"
-                              : "[&>div]:bg-indigo-500/60"
-                            )}
+                          <Progress
+                            value={m.score}
+                            className="h-1.5 bg-slate-100"
+                            indicatorClassName={m.score >= 80 ? "bg-indigo-600" : "bg-indigo-500/60"}
                           />
                           <p className="text-[10px] text-slate-400">{m.score}%</p>
                         </div>
@@ -596,25 +597,26 @@ export default function PortalDashboard() {
                     { label: "Fees", icon: CreditCard, color: "text-amber-600", bg: "bg-amber-50", border: "hover:border-amber-200", shadow: "hover:shadow-amber-50", href: "/highschool/parent-and-student-portal/fees" },
                     { label: "Profile", icon: GraduationCap, color: "text-purple-600", bg: "bg-purple-50", border: "hover:border-purple-200", shadow: "hover:shadow-purple-50", href: "/highschool/parent-and-student-portal/profile" },
                   ].map((l) => (
-                    <button key={l.href}
+                    <Button
+                      key={l.href}
+                      type="button"
+                      variant="outline"
                       onClick={() => navigate(l.href)}
                       className={cn(
-                        "flex flex-col items-start gap-3 w-full p-4 rounded-2xl transition-all duration-300",
-                        "border border-slate-100 bg-white group text-left",
-                        "hover:shadow-lg hover:-translate-y-1",
-                        l.border, l.shadow
+                        "h-auto flex-col items-start gap-2.5 w-full p-3.5 group text-left",
+                        l.border
                       )}
                     >
-                      <div className={cn("h-9 w-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110", l.bg)}>
+                      <div className={cn("h-9 w-9 rounded-lg flex items-center justify-center shrink-0 transition-transform group-hover:scale-105", l.bg)}>
                         <l.icon size={16} className={l.color} />
                       </div>
                       <div className="space-y-0.5">
-                        <span className="text-[13px] font-medium text-slate-800 group-hover:text-slate-900 block">{l.label}</span>
-                        <span className="text-[9px] text-slate-400 font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                          View details <ChevronRight size={8} />
+                        <span className="text-[13px] font-semibold text-foreground block">{l.label}</span>
+                        <span className="text-[10px] text-muted-foreground flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          View details <ChevronRight size={9} />
                         </span>
                       </div>
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -627,7 +629,7 @@ export default function PortalDashboard() {
 
           {/* Marketing Card */}
                   {/* Second Marketing Card (wapp1.png) */}
-          <Card className="shadow-sm border-slate-200/80 overflow-hidden group">
+          <Card className="overflow-hidden group">
             <CardHeader className="p-0">
                <div className="flex items-center justify-between px-5 pt-5 pb-4 bg-gradient-to-r from-indigo-50 to-bg-card">
                 <div>

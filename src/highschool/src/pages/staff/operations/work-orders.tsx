@@ -44,7 +44,7 @@ export default function OperationsWorkOrders() {
            { title: "Pending Assignment", val: "8", icon: Clock, color: "text-amber-500" },
            { title: "Completed (7 Days)", val: "15", icon: CheckCircle, color: "text-emerald-500" }
          ].map((stat, i) => (
-            <Card key={i} className="shadow-sm border-slate-200/80">
+            <Card key={i}>
                <CardContent className="p-5 flex items-center gap-3">
                   <div className={cn("h-10 w-10 shrink-0 rounded-full bg-slate-50 flex items-center justify-center", stat.color)}>
                      <stat.icon size={18} />
@@ -58,7 +58,7 @@ export default function OperationsWorkOrders() {
          ))}
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardHeader className="p-0">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 pt-5 pb-4">
              <div>

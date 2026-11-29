@@ -42,20 +42,23 @@ export default function AdminSettings() {
              { label: "Payments", icon: CreditCard },
              { label: "External Portal", icon: Globe },
            ].map((item, i) => (
-             <button key={i} className={cn(
-               "w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left text-sm font-bold transition-all",
-               i === 0 
-                ? "bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100" 
-                : "text-slate-500 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
-             )}>
+             <Button
+               key={i}
+               type="button"
+               variant={i === 0 ? "secondary" : "ghost"}
+               className={cn(
+                 "w-full justify-start gap-3 h-11 px-4 text-sm font-semibold",
+                 i === 0 && "bg-primary/10 text-primary"
+               )}
+             >
                 <item.icon size={16} />
                 {item.label}
-             </button>
+             </Button>
            ))}
         </div>
 
         {/* Content */}
-        <Card className="lg:col-span-3 shadow-sm border-slate-200/80">
+        <Card className="lg:col-span-3">
            <CardHeader className="px-6 py-5 border-b border-slate-50">
               <CardTitle className="text-base font-semibold">General Ingradeation</CardTitle>
               <CardDescription className="text-xs">Configure your institution's public branding and contact details</CardDescription>
@@ -98,7 +101,7 @@ export default function AdminSettings() {
                            <p className="text-sm font-bold text-slate-800 group-hover:text-indigo-950 transition-colors">{pref.title}</p>
                            <p className="text-[11px] text-slate-400 font-medium">{pref.desc}</p>
                         </div>
-                        <Switch checked={pref.active} className="data-[state=checked]:bg-indigo-600" />
+                        <Switch checked={pref.active} />
                       </div>
                     ))}
                  </div>

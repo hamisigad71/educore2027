@@ -1,44 +1,49 @@
 "use client"
 
 import * as React from "react"
-import * as ToastPrimitives from "@radix-ui/react-toast"
+import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 import { cva, type VariantProps } from "class-variance-authority"
-import { X, CheckCircle2, AlertTriangle, Info, AlertCircle } from "lucide-react"
+import { XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-const ToastProvider = ToastPrimitives.Provider
+const toastManager = ToastPrimitive.createToastManager()
+
+const ToastProvider = ({
+  children,
+  ...props
+}: Omit<ToastPrimitive.Provider.Props, "toastManager">) => (
+  <ToastPrimitive.Provider toastManager={toastManager} {...props}>
+    {children}
+  </ToastPrimitive.Provider>
+)
 
 const ToastViewport = React.forwardRef<
-  React.ElementRef<typeof ToastPrimitives.Viewport>,
-  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Viewport>
+  HTMLDivElement,
+  ToastPrimitive.Viewport.Props
 >(({ className, ...props }, ref) => (
-  <ToastPrimitives.Viewport
-    ref={ref}
-    className={cn(
-      "fixed top-4 right-4 z-[100] flex max-h-screen w-full flex-col gap-2 p-4 sm:bottom-4 sm:right-4 sm:top-auto md:max-w-[420px] pointer-events-none",
-      className
-    )}
-    {...props}
-  />
+  <ToastPrimitive.Portal>
+    <ToastPrimitive.Viewport
+      ref={ref}
+      data-slot="toast-viewport"
+      className={cn(
+        "fixed right-0 bottom-0 z-[100] flex max-h-screen w-full flex-col gap-2 p-4 sm:max-w-[400px]",
+        className
+      )}
+      {...props}
+    />
+  </ToastPrimitive.Portal>
 ))
-ToastViewport.displayName = ToastPrimitives.Viewport.displayName
+ToastViewport.displayName = "ToastViewport"
 
 const toastVariants = cva(
-  "group pointer-events-auto relative flex w-full items-start gap-3.5 overflow-hidden rounded-2xl border p-4 shadow-[0_12px_32px_-6px_rgba(10,37,64,0.15)] backdrop-blur-xl transition-all duration-200 ease-out data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full active:scale-[0.99]",
+  "group pointer-events-auto relative flex w-full items-center justify-between gap-4 overflow-hidden rounded-xl border p-4 pr-8 shadow-lg ring-1 ring-foreground/10 transition-all data-open:animate-in data-open:fade-in-0 data-open:slide-in-from-bottom-2 data-closed:animate-out data-closed:fade-out-0 data-closed:slide-out-to-right-full",
   {
     variants: {
       variant: {
-        default:
-          "border-slate-200/90 bg-white/95 text-slate-900 shadow-slate-900/5",
-        success:
-          "border-emerald-200/90 bg-emerald-50/95 text-emerald-950 shadow-emerald-900/10",
+        default: "border-border bg-popover text-popover-foreground",
         destructive:
-          "border-rose-200/90 bg-rose-50/95 text-rose-950 shadow-rose-900/10",
-        warning:
-          "border-amber-200/90 bg-amber-50/95 text-amber-950 shadow-amber-900/10",
-        info:
-          "border-sky-200/90 bg-sky-50/95 text-sky-950 shadow-sky-900/10",
+          "border-destructive/30 bg-destructive text-destructive-foreground",
       },
     },
     defaultVariants: {
@@ -47,82 +52,84 @@ const toastVariants = cva(
   }
 )
 
-const Toast = React.forwardRef<
-  React.ElementRef<typeof ToastPrimitives.Root>,
-  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Root> &
-    VariantProps<typeof toastVariants>
->(({ className, variant, ...props }, ref) => {
+type ToastProps = Omit<ToastPrimitive.Root.Props, "toast"> & {
+  toast?: ToastPrimitive.Root.ToastObject<any>
+  variant?: VariantProps<typeof toastVariants>["variant"]
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+}
+
+function Toast({ className, variant = "default", toast: toastObj, ...props }: ToastProps) {
+  if (!toastObj) return null
   return (
-    <ToastPrimitives.Root
-      ref={ref}
+    <ToastPrimitive.Root
+      data-slot="toast"
+      toast={toastObj}
       className={cn(toastVariants({ variant }), className)}
       {...props}
     />
   )
-})
-Toast.displayName = ToastPrimitives.Root.displayName
+}
 
-const ToastAction = React.forwardRef<
-  React.ElementRef<typeof ToastPrimitives.Action>,
-  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Action>
->(({ className, ...props }, ref) => (
-  <ToastPrimitives.Action
-    ref={ref}
-    className={cn(
-      "inline-flex h-8 shrink-0 items-center justify-center rounded-xl border bg-transparent px-3 text-xs font-bold ring-offset-background transition-colors hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.97]",
-      className
-    )}
-    {...props}
-  />
-))
-ToastAction.displayName = ToastPrimitives.Action.displayName
+function ToastAction({
+  className,
+  ...props
+}: ToastPrimitive.Action.Props) {
+  return (
+    <ToastPrimitive.Action
+      data-slot="toast-action"
+      className={cn(
+        "inline-flex h-8 shrink-0 items-center justify-center rounded-lg border bg-transparent px-3 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+        className
+      )}
+      {...props}
+    />
+  )
+}
 
-const ToastClose = React.forwardRef<
-  React.ElementRef<typeof ToastPrimitives.Close>,
-  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Close>
->(({ className, ...props }, ref) => (
-  <ToastPrimitives.Close
-    ref={ref}
-    className={cn(
-      "absolute right-3 top-3 rounded-lg p-1 text-slate-400 opacity-70 transition-opacity hover:opacity-100 focus:opacity-100 focus:outline-none",
-      className
-    )}
-    toast-close=""
-    {...props}
-  >
-    <X className="h-4 w-4" />
-  </ToastPrimitives.Close>
-))
-ToastClose.displayName = ToastPrimitives.Close.displayName
+function ToastClose({ className, ...props }: ToastPrimitive.Close.Props) {
+  return (
+    <ToastPrimitive.Close
+      data-slot="toast-close"
+      className={cn(
+        "absolute top-2.5 right-2.5 rounded-md p-1 text-current/60 opacity-70 transition-opacity hover:text-current hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className
+      )}
+      aria-label="Close"
+      {...props}
+    >
+      <XIcon className="size-4" />
+    </ToastPrimitive.Close>
+  )
+}
 
-const ToastTitle = React.forwardRef<
-  React.ElementRef<typeof ToastPrimitives.Title>,
-  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Title>
->(({ className, ...props }, ref) => (
-  <ToastPrimitives.Title
-    ref={ref}
-    className={cn("text-xs font-bold tracking-tight text-inherit", className)}
-    {...props}
-  />
-))
-ToastTitle.displayName = ToastPrimitives.Title.displayName
+function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
+  return (
+    <ToastPrimitive.Title
+      data-slot="toast-title"
+      className={cn("text-sm font-semibold", className)}
+      {...props}
+    />
+  )
+}
 
-const ToastDescription = React.forwardRef<
-  React.ElementRef<typeof ToastPrimitives.Description>,
-  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Description>
->(({ className, ...props }, ref) => (
-  <ToastPrimitives.Description
-    ref={ref}
-    className={cn("text-xs text-slate-600 mt-0.5 leading-relaxed font-medium", className)}
-    {...props}
-  />
-))
-ToastDescription.displayName = ToastPrimitives.Description.displayName
+function ToastDescription({
+  className,
+  ...props
+}: ToastPrimitive.Description.Props) {
+  return (
+    <ToastPrimitive.Description
+      data-slot="toast-description"
+      className={cn("text-xs opacity-90", className)}
+      {...props}
+    />
+  )
+}
 
-type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>
 type ToastActionElement = React.ReactElement<typeof ToastAction>
 
 export {
+  toastManager,
   type ToastProps,
   type ToastActionElement,
   ToastProvider,

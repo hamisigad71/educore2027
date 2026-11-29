@@ -41,7 +41,7 @@ export default function CanteenPortal() {
           { label: "Days Served", val: "3 / 5", icon: CheckCircle2, color: "text-amber-600", bg: "bg-amber-50" },
           { label: "Pending Orders", val: "2", icon: ShoppingCart, color: "text-rose-600", bg: "bg-rose-50" },
         ].map((s) => (
-          <Card key={s.label} className="shadow-sm border-slate-200/80">
+          <Card key={s.label}>
             <CardContent className="p-5">
               <div className="flex items-center gap-3 mb-3">
                 <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center", s.bg)}>
@@ -55,7 +55,7 @@ export default function CanteenPortal() {
         ))}
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardHeader className="p-0">
           <div className="px-6 pt-5 pb-4">
             <CardTitle className="text-base font-bold text-slate-900 leading-none">This Week's Meal Schedule</CardTitle>

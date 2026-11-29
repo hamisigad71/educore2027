@@ -166,7 +166,7 @@ export default function PortalFees() {
           { label: "Transactions",  value: fees.length,                                         icon: Receipt,      bg: "bg-indigo-50",  color: "text-indigo-600"  },
           { label: "Payment Rate",  value: `${paidPercent}%`,                                   icon: TrendingUp,   bg: "bg-amber-50",   color: "text-amber-600"   },
         ].map(kpi => (
-          <Card key={kpi.label} className="shadow-sm border-slate-200/80 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+          <Card key={kpi.label} className="focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
             <CardContent className="p-3.5 sm:p-5 flex flex-col sm:flex-row items-center sm:items-center gap-2 sm:gap-4 text-center sm:text-left">
               <div className={cn("h-9 w-9 sm:h-10 sm:w-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm", kpi.bg)}>
                 <kpi.icon size={16} className={cn("sm:w-[18px] sm:h-[18px]", kpi.color)} />
@@ -184,7 +184,7 @@ export default function PortalFees() {
         {/* Left: Balance summary + Term breakdown */}
         <div className="space-y-4">
           {/* Balance card */}
-          <Card className="shadow-sm border-slate-200/80 bg-white overflow-hidden relative">
+          <Card className="overflow-hidden relative">
             <div
               className="absolute inset-0 opacity-[0.03] pointer-events-none"
               style={{ backgroundImage: "radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 60%)" }}
@@ -210,7 +210,7 @@ export default function PortalFees() {
                   <span className="text-slate-500">Paid so far</span>
                   <span className="text-emerald-600">{paidPercent}%</span>
                 </div>
-                <Progress value={paidPercent} className="h-2 bg-slate-100 [&>div]:bg-emerald-500 shadow-inner" />
+                <Progress value={paidPercent} className="h-2 bg-slate-100" indicatorClassName="bg-emerald-500" />
                 <div className="flex justify-between text-[10px] text-slate-400 font-medium">
                   <span>{currency(paidTotal)} paid</span>
                   <span>{currency(totalDue)} total</span>
@@ -232,7 +232,7 @@ export default function PortalFees() {
           </Card>
 
           {/* Term breakdown */}
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardHeader className="px-5 py-4 border-b border-slate-100">
               <CardTitle className="text-xs font-semibold text-slate-700">Term 2 Fee Breakdown</CardTitle>
             </CardHeader>
@@ -265,7 +265,7 @@ export default function PortalFees() {
         </div>
 
         {/* Right: Transaction history */}
-        <Card className="lg:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="lg:col-span-2">
           <CardHeader className="px-6 py-5 border-b border-slate-100 flex flex-row items-center justify-between">
             <div>
               <CardTitle className="text-sm font-semibold">Payment History</CardTitle>

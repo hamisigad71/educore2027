@@ -72,7 +72,7 @@ export default function BursarDashboard() {
           { label: "Payroll Budget", value: currency(3200000), trend: "Stable", up: true, icon: Wallet, color: "text-indigo-600", bg: "bg-indigo-50" },
           { label: "Operating Exp", value: currency(850000), trend: "+5.1%", up: false, icon: PieChart, color: "text-amber-600", bg: "bg-amber-50" },
         ].map((s) => (
-          <Card key={s.label} className="shadow-sm border-slate-200/80">
+          <Card key={s.label}>
             <CardContent className="p-5">
               <div className="flex items-center justify-between mb-3">
                  <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center border", s.bg)}>
@@ -96,7 +96,7 @@ export default function BursarDashboard() {
          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {modules.map((m) => (
               <Link key={m.title} to={m.path}>
-                <Card className="h-full border-slate-200/80 hover:border-indigo-400 hover:shadow-md transition-all group cursor-pointer relative overflow-hidden">
+                <Card className="h-full hover:border-indigo-400 transition-all group cursor-pointer relative overflow-hidden">
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between mb-8">
                        <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center border shadow-sm transition-transform group-hover:scale-110", m.bg)}>
@@ -117,7 +117,7 @@ export default function BursarDashboard() {
             ))}
          </div>
 
-         <Card className="shadow-sm border-slate-200/80 overflow-hidden">
+         <Card className="overflow-hidden">
             <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-4">
                <CardTitle className="text-sm font-bold text-slate-900 border-l-2 border-indigo-500 pl-3">Term Collection Snapshot</CardTitle>
             </CardHeader>
@@ -127,7 +127,7 @@ export default function BursarDashboard() {
                      <span className="text-2xl font-black text-slate-900 tracking-tighter">{percentage}%</span>
                      <span className="text-xs font-bold text-slate-500">Collected</span>
                   </div>
-                  <Progress value={percentage} className="h-2.5 bg-slate-100 [&>div]:bg-indigo-600 rounded-full" />
+                  <Progress value={percentage} className="h-2.5 bg-slate-100" indicatorClassName="bg-indigo-600" />
                   <div className="flex justify-between text-[11px] font-bold text-slate-400 tracking-tighter uppercase whitespace-nowrap overflow-hidden text-ellipsis">
                      <span>{currency(collected)}</span>
                      <span>Target: {currency(totalFees)}</span>

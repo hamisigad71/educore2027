@@ -138,7 +138,7 @@ export default function PortalAttendance() {
           { label: "Days Absent",     value: totalAbsent,         icon: XCircle,       bg: "bg-rose-50",    color: "text-rose-600"    },
           { label: "Late Arrivals",   value: totalLate,           icon: Clock,         bg: "bg-amber-50",   color: "text-amber-600"   },
         ].map(kpi => (
-          <Card key={kpi.label} className="shadow-sm border-slate-200/80 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+          <Card key={kpi.label} className="focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
             <CardContent className="p-3.5 sm:p-5 flex flex-col sm:flex-row items-center sm:items-center gap-2 sm:gap-4 text-center sm:text-left">
               <div className={cn("h-9 w-9 sm:h-10 sm:w-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm", kpi.bg)}>
                 <kpi.icon size={16} className={cn("sm:w-[18px] sm:h-[18px]", kpi.color)} />
@@ -155,7 +155,7 @@ export default function PortalAttendance() {
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Left: Summary card */}
         <div className="space-y-4">
-          <Card className="shadow-sm border-slate-200/80 bg-white overflow-hidden relative">
+          <Card className="overflow-hidden relative">
             <div
               className="absolute inset-0 opacity-[0.03] pointer-events-none"
               style={{ backgroundImage: "radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 60%)" }}
@@ -173,7 +173,7 @@ export default function PortalAttendance() {
               </div>
 
               <div className="space-y-4 pt-1">
-                <Progress value={student.attendance} className="h-2 bg-slate-100 mb-4 [&>div]:bg-indigo-500 shadow-inner" />
+                <Progress value={student.attendance} className="h-2 bg-slate-100 mb-4" indicatorClassName="bg-indigo-500" />
 
                 <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100">
                   {[
@@ -192,7 +192,7 @@ export default function PortalAttendance() {
           </Card>
 
           {/* Mini heatmap */}
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardHeader className="px-5 py-4 border-b border-slate-100">
               <CardTitle className="text-xs font-semibold text-slate-700">Recent Days</CardTitle>
             </CardHeader>
@@ -229,7 +229,7 @@ export default function PortalAttendance() {
         </div>
 
         {/* Right: Monthly / Daily tabs */}
-        <Card className="lg:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="lg:col-span-2">
           <CardHeader className="px-6 py-4 border-b border-slate-100">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -272,12 +272,9 @@ export default function PortalAttendance() {
 
                       <Progress
                         value={m.rate}
-                        className={cn(
-                          "h-1.5 bg-slate-100",
-                          m.rate >= 95 ? "[&>div]:bg-emerald-500" :
-                          m.rate >= 90 ? "[&>div]:bg-indigo-600" :
-                                         "[&>div]:bg-amber-500"
-                        )}
+                        className="h-1.5 bg-slate-100" indicatorClassName={m.rate >= 95 ? "bg-emerald-500" :
+                          m.rate >= 90 ? "bg-indigo-600" :
+                                         "bg-amber-500"}
                       />
 
                       <div className="flex items-center justify-end mt-2 text-[10px] text-indigo-500 font-semibold opacity-0 group-hover:opacity-100 transition-opacity gap-0.5">
@@ -328,7 +325,7 @@ export default function PortalAttendance() {
       </div>
 
       {/* Leave request banner */}
-      <Card className="shadow-sm border-slate-200/80 border-l-4 border-l-indigo-600">
+      <Card className="border-l-4 border-l-indigo-600">
         <CardContent className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-4">
             <div className="h-10 w-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0">
@@ -373,12 +370,9 @@ export default function PortalAttendance() {
 
               <Progress
                 value={detailMonth.rate}
-                className={cn(
-                  "h-2 bg-slate-100",
-                  detailMonth.rate >= 95 ? "[&>div]:bg-emerald-500" :
-                  detailMonth.rate >= 90 ? "[&>div]:bg-indigo-600" :
-                                           "[&>div]:bg-amber-500"
-                )}
+                className="h-2 bg-slate-100" indicatorClassName={detailMonth.rate >= 95 ? "bg-emerald-500" :
+                  detailMonth.rate >= 90 ? "bg-indigo-600" :
+                                           "bg-amber-500"}
               />
 
               <div className="grid grid-cols-3 gap-3">

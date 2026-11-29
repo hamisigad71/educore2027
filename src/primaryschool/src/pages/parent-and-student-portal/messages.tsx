@@ -80,7 +80,7 @@ export default function PortalMessages() {
 
       <div className="flex-1 flex gap-6 min-h-0">
          {/* Teachers List sidebar */}
-         <Card className="w-80 border-slate-200/60 shadow-soft bg-white rounded-[32px] overflow-hidden flex flex-col shrink-0">
+         <Card className="w-80 overflow-hidden flex flex-col shrink-0">
             <div className="p-6 border-b border-slate-100">
                <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
@@ -89,15 +89,12 @@ export default function PortalMessages() {
             </div>
             <div className="flex-1 overflow-y-auto p-4 space-y-2">
                {TEACHERS.map(teacher => (
-                  <button
+                  <Button
                     key={teacher.id}
+                    type="button"
+                    variant={activeTeacher.id === teacher.id ? "default" : "ghost"}
                     onClick={() => setActiveTeacher(teacher)}
-                    className={cn(
-                      "w-full p-4 rounded-2xl flex gap-3 transition-all duration-300 text-left group",
-                      activeTeacher.id === teacher.id 
-                        ? "bg-indigo-600 text-white shadow-lg shadow-indigo-100/50" 
-                        : "hover:bg-slate-50"
-                    )}
+                    className="w-full h-auto p-3.5 justify-start gap-3 text-left group"
                   >
                      <div className="relative">
                         <div className={cn(
@@ -132,13 +129,13 @@ export default function PortalMessages() {
                           {teacher.unread}
                        </div>
                      )}
-                  </button>
+                  </Button>
                ))}
             </div>
          </Card>
 
          {/* Chat Interface */}
-         <Card className="flex-1 border-slate-200/60 shadow-soft bg-white rounded-[32px] overflow-hidden flex flex-col">
+         <Card className="flex-1 overflow-hidden flex flex-col">
             {/* Chat Header */}
             <div className="px-8 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/30">
                <div className="flex items-center gap-4">

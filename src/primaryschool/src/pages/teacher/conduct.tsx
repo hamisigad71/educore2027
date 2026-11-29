@@ -41,7 +41,7 @@ const ConductPage = () => {
 
       {/* Sentiment Overview */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="border-none shadow-sm bg-emerald-50/30">
+        <Card className="bg-emerald-50/30">
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
@@ -60,7 +60,7 @@ const ConductPage = () => {
           </CardContent>
         </Card>
         
-        <Card className="border-none shadow-sm bg-rose-50/30">
+        <Card className="bg-rose-50/30">
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
@@ -79,7 +79,7 @@ const ConductPage = () => {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-indigo-50/30">
+        <Card className="bg-indigo-50/30">
           <CardContent className="pt-6">
              <div className="flex items-center justify-between">
                <div>
@@ -110,7 +110,7 @@ const ConductPage = () => {
 
           <div className="space-y-3">
             {incidents.map((log, i) => (
-              <Card key={i} className={cn("border bg-white shadow-none group transition-all hover:translate-x-1", log.borderColor)}>
+              <Card key={i} className={cn("border group transition-all hover:translate-x-1", log.borderColor)}>
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
@@ -145,7 +145,7 @@ const ConductPage = () => {
         </div>
 
         <div className="space-y-6">
-          <Card className="border-none shadow-sm bg-indigo-600 text-white overflow-hidden relative p-6">
+          <Card className="bg-indigo-600 text-white overflow-hidden relative p-6">
              {/* Decorative pattern */}
             <div className="absolute top-0 right-0 p-2 opacity-10">
               <Users size={80} />
@@ -171,7 +171,7 @@ const ConductPage = () => {
             </div>
           </Card>
           
-          <Card className="border-slate-100 shadow-sm">
+          <Card>
              <CardHeader className="pb-2">
                <CardTitle className="text-base">Quick Guidelines</CardTitle>
              </CardHeader>

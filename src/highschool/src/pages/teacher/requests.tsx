@@ -42,7 +42,7 @@ const RequestsPage = () => {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="border-none shadow-sm bg-white overflow-hidden group">
+        <Card className="overflow-hidden group">
           <CardContent className="pt-6 relative">
             <div className="flex items-center gap-4">
                <div className="h-12 w-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
@@ -56,7 +56,7 @@ const RequestsPage = () => {
           </CardContent>
         </Card>
         
-        <Card className="border-none shadow-sm bg-white overflow-hidden group">
+        <Card className="overflow-hidden group">
           <CardContent className="pt-6 relative">
             <div className="flex items-center gap-4">
                <div className="h-12 w-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300">
@@ -70,7 +70,7 @@ const RequestsPage = () => {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white overflow-hidden group">
+        <Card className="overflow-hidden group">
           <CardContent className="pt-6 relative">
             <div className="flex items-center gap-4">
                <div className="h-12 w-12 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-600 group-hover:bg-amber-600 group-hover:text-white transition-all duration-300">
@@ -96,7 +96,7 @@ const RequestsPage = () => {
 
         <div className="space-y-3">
           {requests.map((req, i) => (
-            <Card key={i} className={cn("border bg-white shadow-none group transition-all hover:bg-slate-50/30", req.borderColor)}>
+            <Card key={i} className={cn("border group transition-all hover:bg-slate-50/30", req.borderColor)}>
               <CardContent className="p-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex items-center gap-4">

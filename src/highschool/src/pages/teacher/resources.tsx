@@ -16,6 +16,7 @@ import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 const ResourcesPage = () => {
   const resources = [
@@ -40,7 +41,7 @@ const ResourcesPage = () => {
       </div>
 
       {/* Storage Summary */}
-      <Card className="border-none shadow-sm bg-gradient-to-r from-slate-900 to-indigo-950 text-white overflow-hidden relative">
+      <Card className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white overflow-hidden relative">
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="flex-1 space-y-3 w-full">
@@ -87,49 +88,47 @@ const ResourcesPage = () => {
       </div>
 
       {/* File List */}
-      <Card className="border-slate-100 shadow-sm overflow-hidden">
+      <Card className="py-0">
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="bg-slate-50/50 border-b border-slate-100">
-                  <th className="py-4 px-6 text-left text-[10px] font-bold uppercase tracking-widest text-slate-400">Resource Name</th>
-                  <th className="py-4 px-6 text-left text-[10px] font-bold uppercase tracking-widest text-slate-400">Size</th>
-                  <th className="py-4 px-6 text-left text-[10px] font-bold uppercase tracking-widest text-slate-400">Uploaded On</th>
-                  <th className="py-4 px-6 text-right text-[10px] font-bold uppercase tracking-widest text-slate-400">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {resources.map((res, i) => (
-                  <tr key={i} className="group hover:bg-slate-50/50 transition-colors border-b border-slate-50 last:border-0 text-slate-700">
-                    <td className="py-4 px-6">
-                      <div className="flex items-center gap-3">
-                        <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center shrink-0", res.color)}>
-                          <res.icon size={20} />
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{res.name}</span>
-                          <span className="text-[10px] font-semibold text-slate-400">{res.type}</span>
-                        </div>
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-muted/40">
+                <TableHead className="px-6 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Resource Name</TableHead>
+                <TableHead className="px-6 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Size</TableHead>
+                <TableHead className="px-6 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Uploaded On</TableHead>
+                <TableHead className="px-6 text-right text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {resources.map((res, i) => (
+                <TableRow key={i} className="group">
+                  <TableCell className="py-3.5 px-6">
+                    <div className="flex items-center gap-3">
+                      <div className={cn("size-9 rounded-lg flex items-center justify-center shrink-0", res.color)}>
+                        <res.icon size={18} />
                       </div>
-                    </td>
-                    <td className="py-4 px-6 text-sm font-medium text-slate-500">{res.size}</td>
-                    <td className="py-4 px-6 text-sm font-medium text-slate-500">{res.date}</td>
-                    <td className="py-4 px-6">
-                      <div className="flex items-center justify-end gap-1">
-                        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all">
-                          <Download size={16} />
-                        </Button>
-                        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-all">
-                          <MoreVertical size={16} />
-                        </Button>
+                      <div className="flex flex-col">
+                        <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{res.name}</span>
+                        <span className="text-[11px] text-muted-foreground">{res.type}</span>
                       </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="py-3.5 px-6 text-sm text-muted-foreground">{res.size}</TableCell>
+                  <TableCell className="py-3.5 px-6 text-sm text-muted-foreground">{res.date}</TableCell>
+                  <TableCell className="py-3.5 px-6">
+                    <div className="flex items-center justify-end gap-1">
+                      <Button variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-primary">
+                        <Download size={16} />
+                      </Button>
+                      <Button variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-destructive">
+                        <MoreVertical size={16} />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </CardContent>
       </Card>
     </div>

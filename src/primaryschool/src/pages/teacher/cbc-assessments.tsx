@@ -107,7 +107,7 @@ export default function CbcAssessmentPage() {
       />
 
       {/* Configuration Selectors */}
-      <Card className="border-slate-200 shadow-sm bg-white rounded-2xl">
+      <Card>
         <CardContent className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="space-y-1.5">
             <label className="text-[10px] font-black uppercase text-slate-400 tracking-wider">Class / Grade</label>
@@ -161,7 +161,7 @@ export default function CbcAssessmentPage() {
       </div>
 
       {/* Student Rubric Matrix */}
-      <Card className="border-slate-200 shadow-sm bg-white rounded-3xl overflow-hidden">
+      <Card className="overflow-hidden">
         <CardHeader className="p-5 border-b border-slate-100 flex flex-row items-center justify-between">
           <div>
             <CardTitle className="text-base font-black text-slate-900">
@@ -194,22 +194,23 @@ export default function CbcAssessmentPage() {
                     {(["EE", "ME", "AE", "BE"] as const).map((lvl) => {
                       const isSelected = currentLevel === lvl;
                       return (
-                        <button
+                        <Button
                           key={lvl}
                           type="button"
+                          size="sm"
+                          variant={isSelected ? "default" : "outline"}
                           onClick={() => handleLevelChange(student.id, lvl)}
                           className={cn(
-                            "h-9 px-4 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1 border",
-                            isSelected && lvl === "EE" && "bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-100",
-                            isSelected && lvl === "ME" && "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-100",
-                            isSelected && lvl === "AE" && "bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-100",
-                            isSelected && lvl === "BE" && "bg-rose-600 text-white border-rose-600 shadow-md shadow-rose-100",
-                            !isSelected && "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100"
+                            "h-8 px-3.5 text-xs font-bold",
+                            isSelected && lvl === "EE" && "bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600",
+                            isSelected && lvl === "ME" && "bg-blue-600 hover:bg-blue-700 text-white border-blue-600",
+                            isSelected && lvl === "AE" && "bg-amber-500 hover:bg-amber-600 text-white border-amber-500",
+                            isSelected && lvl === "BE" && "bg-rose-600 hover:bg-rose-700 text-white border-rose-600"
                           )}
                         >
                           {lvl}
-                          {isSelected && <CheckCircle2 size={13} className="ml-0.5" />}
-                        </button>
+                          {isSelected && <CheckCircle2 size={13} />}
+                        </Button>
                       );
                     })}
                   </div>

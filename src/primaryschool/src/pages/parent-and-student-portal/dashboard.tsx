@@ -125,10 +125,10 @@ function StatCard({
       className={cn("h-full", onClick && "cursor-pointer")}
     >
       <Card className={cn(
-        "h-full relative overflow-hidden group transition-all duration-500 rounded-[28px]",
+        "h-full relative overflow-hidden group transition-all duration-500",
         isDark 
-          ? "border-white/10 bg-indigo-700 shadow-[0_20px_50px_-12px_rgba(67,56,202,0.4)]"
-          : "border-slate-100 bg-white shadow-[0_10px_30px_-5px_rgba(0,0,0,0.03)]"
+          ? "border-white/10 bg-indigo-700"
+          : ""
       )}>
         {/* Grain Overlay (Dark Mode Only) */}
         {isDark && (
@@ -188,7 +188,8 @@ function StatCard({
             <div className="mt-3 w-full">
               <Progress
                 value={progress}
-                className={cn("h-1.5 bg-slate-50 [&>div]:bg-indigo-600 shadow-none", progressColor)}
+                className="h-1.5 bg-slate-50 shadow-none"
+                indicatorClassName={progressColor || "bg-indigo-600"}
               />
             </div>
           )}
@@ -408,7 +409,11 @@ export default function PortalDashboard() {
                   <span>Term Completion</span>
                   <span className="text-slate-700">65%</span>
                 </div>
-                <Progress value={65} className="h-1.5 bg-slate-100 [&>div]:bg-gradient-to-r [&>div]:from-indigo-500 [&>div]:to-indigo-650" />
+                <Progress
+                  value={65}
+                  className="h-1.5 bg-slate-100"
+                  indicatorClassName="bg-gradient-to-r from-indigo-500 to-indigo-600"
+                />
               </div>
 
               <div className="pt-3 flex items-center justify-between border-t border-slate-200/40">
@@ -429,13 +434,13 @@ export default function PortalDashboard() {
           variant="darkBlue"
           label="Attendance Rate" value={`${student.attendance}%`} subText="Present this term"
           icon={Calendar} iconBg="bg-slate-50 border-slate-100" iconColor="text-indigo-600"
-          progress={student.attendance} progressColor="[&>div]:bg-indigo-600"
+          progress={student.attendance} progressColor="bg-indigo-600"
           trend={{ val: "+2%", up: true }}
         />
         <StatCard
           label="Average Score" value={`${avgScore}%`} subText="All subjects · Term 2"
           icon={Trophy} iconBg="bg-slate-50 border-slate-100" iconColor="text-indigo-600"
-          progress={avgScore} progressColor="[&>div]:bg-indigo-600"
+          progress={avgScore} progressColor="bg-indigo-600"
           trend={{ val: avgScore >= 70 ? "+5%" : "-3%", up: avgScore >= 70 }}
         />
         <StatCard
@@ -450,7 +455,7 @@ export default function PortalDashboard() {
           iconBg="bg-slate-50 border-slate-100"
           iconColor={feesCleared ? "text-indigo-600" : "text-slate-600"}
           progress={Math.round((paid / (paid + student.balance)) * 100)}
-          progressColor="[&>div]:bg-indigo-600"
+          progressColor="bg-indigo-600"
           onClick={!feesCleared ? () => setPayOpen(true) : undefined}
         />
       </div>
@@ -459,7 +464,7 @@ export default function PortalDashboard() {
       <div className="grid gap-5 lg:grid-cols-3">
 
         {/* Academic Results Table (Glass3D) */}
-        <Card className="lg:col-span-2 shadow-2xl border-slate-100 bg-white/80 backdrop-blur-xl overflow-hidden group relative">
+        <Card className="lg:col-span-2 overflow-hidden group relative">
           {/* Grain Overlay */}
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
           
@@ -524,11 +529,10 @@ export default function PortalDashboard() {
                       </TableCell>
                       <TableCell className="py-4 w-[120px]">
                         <div className="space-y-1">
-                          <Progress value={m.score}
-                            className={cn("h-1.5 bg-slate-100",
-                              m.score >= 80 ? "[&>div]:bg-indigo-600"
-                              : "[&>div]:bg-indigo-500/60"
-                            )}
+                          <Progress
+                            value={m.score}
+                            className="h-1.5 bg-slate-100"
+                            indicatorClassName={m.score >= 80 ? "bg-indigo-600" : "bg-indigo-500/60"}
                           />
                           <p className="text-[10px] text-slate-400">{m.score}%</p>
                         </div>
@@ -664,7 +668,7 @@ export default function PortalDashboard() {
         <div className="space-y-5">
 
           {/* Marketing Card (Glass3D) */}
-          <Card className="shadow-2xl border-slate-100 bg-white/80 backdrop-blur-xl overflow-hidden group relative">
+          <Card className="overflow-hidden group relative">
             {/* Grain Overlay */}
             <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
             

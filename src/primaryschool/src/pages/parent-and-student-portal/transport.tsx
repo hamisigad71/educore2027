@@ -41,7 +41,7 @@ export default function PortalTransport() {
 
       <div className="grid gap-8 lg:grid-cols-3">
          {/* Live Map Simulation */}
-         <Card className="lg:col-span-2 border-slate-200/60 shadow-soft bg-slate-100 rounded-[32px] overflow-hidden relative min-h-[400px]">
+         <Card className="lg:col-span-2 bg-slate-100 overflow-hidden relative min-h-[400px]">
             {/* Map Placeholder Graphic */}
             <div className="absolute inset-0 bg-slate-200" />
             
@@ -87,7 +87,7 @@ export default function PortalTransport() {
 
          {/* Transport Details Sidebar */}
          <div className="space-y-6">
-            <Card className="border-slate-200/60 shadow-soft bg-white rounded-[32px] overflow-hidden group">
+            <Card className="overflow-hidden group">
                <CardContent className="p-8">
                   <div className="flex items-center justify-between mb-6">
                      <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-100 text-[10px] font-bold px-3 py-1 rounded-xl">

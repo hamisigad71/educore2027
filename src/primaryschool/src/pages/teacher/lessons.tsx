@@ -46,7 +46,7 @@ const LessonPlannerPage = () => {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="border-none shadow-sm bg-gradient-to-br from-indigo-50/50 to-white">
+        <Card className="bg-gradient-to-br from-indigo-50/50 to-white">
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
               <div className="h-12 w-12 rounded-2xl bg-indigo-100 flex items-center justify-center text-indigo-600">
@@ -59,7 +59,7 @@ const LessonPlannerPage = () => {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-none shadow-sm bg-gradient-to-br from-emerald-50/50 to-white">
+        <Card className="bg-gradient-to-br from-emerald-50/50 to-white">
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
               <div className="h-12 w-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600">
@@ -72,7 +72,7 @@ const LessonPlannerPage = () => {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-none shadow-sm bg-gradient-to-br from-amber-50/50 to-white">
+        <Card className="bg-gradient-to-br from-amber-50/50 to-white">
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
               <div className="h-12 w-12 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-600">
@@ -98,7 +98,7 @@ const LessonPlannerPage = () => {
           
           <div className="space-y-4">
             {currentLessons.map((lesson, idx) => (
-              <Card key={idx} className="group hover:shadow-md transition-all duration-300 border-slate-100 items-center overflow-hidden">
+              <Card key={idx} className="group transition-all duration-300 items-center overflow-hidden">
                 <CardContent className="p-0">
                   <div className="flex items-stretch">
                     <div className={cn(
@@ -145,7 +145,7 @@ const LessonPlannerPage = () => {
 
         {/* Sidebar / Quick Tips */}
         <div className="space-y-6">
-          <Card className="border-none shadow-sm bg-slate-900 text-white overflow-hidden relative">
+          <Card className="bg-slate-900 text-white overflow-hidden relative">
             <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Pro Tip</CardTitle>
@@ -161,7 +161,7 @@ const LessonPlannerPage = () => {
             </CardContent>
           </Card>
 
-          <Card className="border-slate-100 shadow-sm">
+          <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-base">Recent Activities</CardTitle>
             </CardHeader>

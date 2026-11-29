@@ -109,7 +109,7 @@ export default function AdminTeacherProfile() {
         {/* TAB: Overview */}
         <TabsContent value="overview" className="mt-0 outline-none">
           <div className="grid md:grid-cols-2 gap-6">
-             <Card className="shadow-sm border-slate-200/80">
+             <Card>
                <CardHeader className="pb-3 border-b border-slate-100">
                  <CardTitle className="text-sm font-semibold flex items-center gap-2">
                    <BookOpen size={16} className="text-indigo-500" />
@@ -136,7 +136,7 @@ export default function AdminTeacherProfile() {
                </CardContent>
              </Card>
 
-             <Card className="shadow-sm border-slate-200/80">
+             <Card>
                <CardHeader className="pb-3 border-b border-slate-100">
                  <CardTitle className="text-sm font-semibold flex items-center gap-2">
                    <Calendar size={16} className="text-emerald-500" />
@@ -172,7 +172,7 @@ export default function AdminTeacherProfile() {
         
         {/* TAB: Activities */}
         <TabsContent value="activities" className="mt-0 outline-none">
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardHeader className="pb-3 border-b border-slate-100">
               <CardTitle className="text-sm font-semibold flex items-center gap-2">
                 <Activity size={16} className="text-amber-500" />
@@ -217,7 +217,7 @@ export default function AdminTeacherProfile() {
         <TabsContent value="health" className="mt-0 outline-none">
           <div className="grid md:grid-cols-3 gap-6">
             <div className="md:col-span-2 space-y-6">
-              <Card className="shadow-sm border-slate-200/80">
+              <Card>
                 <CardHeader className="pb-3 border-b border-slate-100">
                   <CardTitle className="text-sm font-semibold flex items-center gap-2">
                     <Heart size={16} className="text-rose-500" />
@@ -248,7 +248,7 @@ export default function AdminTeacherProfile() {
                 </CardContent>
               </Card>
 
-              <Card className="shadow-sm border-slate-200/80 border-l-4 border-l-amber-400">
+              <Card className="border-l-4 border-l-amber-400">
                 <CardContent className="p-5 flex items-center justify-between">
                    <div>
                      <h4 className="text-sm font-semibold text-slate-900">Annual Medical Checkup</h4>
@@ -260,7 +260,7 @@ export default function AdminTeacherProfile() {
             </div>
             
             <div className="space-y-6">
-               <Card className="shadow-sm border-slate-200/80">
+               <Card>
                  <CardHeader className="pb-3 border-b border-slate-100 bg-slate-50/50">
                    <CardTitle className="text-sm font-semibold text-slate-800">Emergency Contact</CardTitle>
                  </CardHeader>

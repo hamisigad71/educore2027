@@ -38,7 +38,7 @@ export default function PortalConduct() {
 
       <div className="grid gap-6 md:grid-cols-3">
          {/* Stats Cards */}
-         <Card className="border-emerald-100 bg-emerald-50/20 shadow-soft rounded-[32px] overflow-hidden group">
+         <Card className="border-emerald-100 bg-emerald-50/20 overflow-hidden group">
             <CardContent className="p-8">
                <div className="flex items-center gap-4 mb-4">
                   <div className="h-12 w-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-100">
@@ -55,7 +55,7 @@ export default function PortalConduct() {
             </CardContent>
          </Card>
 
-         <Card className="border-rose-100 bg-rose-50/20 shadow-soft rounded-[32px] overflow-hidden group">
+         <Card className="border-rose-100 bg-rose-50/20 overflow-hidden group">
             <CardContent className="p-8">
                <div className="flex items-center gap-4 mb-4">
                   <div className="h-12 w-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center shadow-lg shadow-rose-100">
@@ -72,7 +72,7 @@ export default function PortalConduct() {
             </CardContent>
          </Card>
 
-         <Card className="border-indigo-100 bg-indigo-50/20 shadow-soft rounded-[32px] overflow-hidden group">
+         <Card className="border-indigo-100 bg-indigo-50/20 overflow-hidden group">
             <CardContent className="p-8">
                <div className="flex items-center gap-4 mb-4">
                   <div className="h-12 w-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-100">
@@ -91,7 +91,7 @@ export default function PortalConduct() {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-4">
-         <Card className="lg:col-span-3 border-slate-200/60 shadow-soft bg-white rounded-[32px] overflow-hidden">
+         <Card className="lg:col-span-3 overflow-hidden">
             <div className="p-8 border-b border-slate-100 flex items-center justify-between">
                <h3 className="text-xl font-medium text-slate-900 tracking-tight">Recent Activity</h3>
                <Button variant="ghost" className="text-indigo-600 font-bold text-[11px] uppercase tracking-widest hover:bg-indigo-50 rounded-xl px-4 h-9">
@@ -136,7 +136,7 @@ export default function PortalConduct() {
          </Card>
 
          <div className="space-y-6">
-            <Card className="border-indigo-100 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white rounded-[32px] overflow-hidden p-8 shadow-2xl shadow-indigo-200/40">
+            <Card className="border-indigo-100 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white overflow-hidden p-8">
                <TrendingUp className="size-8 text-indigo-200 mb-6" />
                <h4 className="text-lg font-medium tracking-tight mb-3">Road to Next Milestone</h4>
                <p className="text-indigo-100/70 text-xs font-medium leading-relaxed mb-6">

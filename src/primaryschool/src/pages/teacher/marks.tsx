@@ -157,7 +157,7 @@ export default function TeacherMarks() {
         </div>
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardContent className="p-0">
           <Table>
             <TableHeader>
@@ -223,14 +223,14 @@ export default function TeacherMarks() {
 
                     <TableCell className="pr-6 py-4 text-right">
                        <div className="flex items-center justify-end gap-2">
-                         <input 
-                           type="text" 
+                         <Input
+                           type="text"
                            value={remarks[s.id] || ""}
                            onChange={(e) => updateRemark(s.id, e.target.value)}
-                           placeholder={gradeInfo?.remarks || "Excellent work..."} 
-                           className="h-8 text-[11px] text-right border-0 border-b border-transparent focus:border-indigo-300 outline-none bg-transparent placeholder:text-slate-300 text-slate-600 focus:text-indigo-900"
+                           placeholder={gradeInfo?.remarks || "Excellent work..."}
+                           className="h-8 w-40 text-xs text-right border-transparent bg-transparent hover:border-border focus-visible:bg-background"
                          />
-                         <ChevronRight size={14} className="text-slate-300" />
+                         <ChevronRight size={14} className="text-muted-foreground shrink-0" />
                        </div>
                     </TableCell>
                 </TableRow>

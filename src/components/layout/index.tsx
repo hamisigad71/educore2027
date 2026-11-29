@@ -5,6 +5,8 @@ import { useAuth } from "@/context/AuthContext";
 
 // shadcn/ui
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import {
   Tooltip,
@@ -324,9 +326,9 @@ function NavItemLink({
 
   if (collapsed) {
     return (
-      <TooltipProvider delayDuration={0}>
+      <TooltipProvider delay={0}>
         <Tooltip>
-          <TooltipTrigger asChild>{link}</TooltipTrigger>
+          <TooltipTrigger render={link} />
           <TooltipContent side="right" className="text-xs font-medium">
             {item.label}
             {item.badge && (
@@ -414,15 +416,19 @@ function Sidebar({
           )}
 
           {onToggleCollapse && !collapsed && (
-            <TooltipProvider delayDuration={0}>
+            <TooltipProvider delay={0}>
               <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={onToggleCollapse}
-                    className="h-8 w-8 flex items-center justify-center rounded-xl border border-slate-100 text-slate-300 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-100 transition-all duration-200"
-                  >
-                    <ChevronLeft size={16} />
-                  </button>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      variant="outline"
+                      size="icon-sm"
+                      onClick={onToggleCollapse}
+                      className="text-muted-foreground hover:text-primary"
+                    />
+                  }
+                >
+                  <ChevronLeft size={16} />
                 </TooltipTrigger>
                 <TooltipContent side="right" className="text-xs">Collapse menu</TooltipContent>
               </Tooltip>
@@ -432,12 +438,14 @@ function Sidebar({
 
         {collapsed && onToggleCollapse && (
           <div className="px-3 pb-2 pt-1 flex justify-center">
-            <button
+            <Button
+              variant="outline"
+              size="icon-sm"
               onClick={onToggleCollapse}
-              className="h-9 w-9 flex items-center justify-center rounded-xl border border-slate-100 text-slate-300 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-100 transition-all duration-200"
+              className="text-muted-foreground hover:text-primary"
             >
               <ChevronRight size={16} />
-            </button>
+            </Button>
           </div>
         )}
 
@@ -492,39 +500,32 @@ function Sidebar({
             </div>
 
             {/* Pro promo card */}
-            <div className="rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-100/80 p-4 relative overflow-hidden">
-              {/* Decorative orb */}
-              <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-indigo-200/30 pointer-events-none" />
-              <div className="absolute -left-4 -bottom-4 h-14 w-14 rounded-full bg-violet-200/20 pointer-events-none" />
-
-              <div className="relative">
-                <div className="flex items-center gap-2 mb-2.5">
-                  <div className="h-7 w-7 rounded-lg bg-indigo-600 flex items-center justify-center shadow-md shadow-indigo-300/50">
-                    <Zap size={13} className="text-white" />
+            <Card size="sm" className="bg-muted/50 relative overflow-hidden">
+              <CardContent className="relative space-y-2">
+                <div className="flex items-center gap-2">
+                  <div className="size-7 rounded-lg bg-primary flex items-center justify-center">
+                    <Zap size={13} className="text-primary-foreground" />
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-600">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-primary">
                     Pro Feature
                   </span>
                 </div>
-                <p className="text-xs font-semibold text-slate-900 leading-snug">
+                <p className="text-xs font-semibold text-foreground leading-snug">
                   Automate Fee Collection
                 </p>
-                <p className="text-[10px] text-slate-500 mt-1 leading-relaxed">
-                  Collect fees instantly via M-PESA API & STK Push.
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  Collect fees instantly via M-PESA API &amp; STK Push.
                 </p>
-                <button
+                <Button
+                  size="sm"
                   onClick={() => navigate("/admin/settings?tab=integrations")}
-                  className={cn(
-                    "mt-3 w-full h-8 rounded-xl text-[11px] font-semibold transition-all duration-150",
-                    "bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm shadow-indigo-200",
-                    "flex items-center justify-center gap-1.5"
-                  )}
+                  className="w-full mt-1 text-xs font-semibold"
                 >
                   <Zap size={11} fill="currentColor" />
                   Enable Now
-                </button>
-              </div>
-            </div>
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         )}
 
@@ -532,15 +533,19 @@ function Sidebar({
         {collapsed && (
           <div className="shrink-0 pb-4 flex flex-col items-center gap-2">
             <Separator className="w-8 mb-1" />
-            <TooltipProvider delayDuration={0}>
+            <TooltipProvider delay={0}>
               <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={() => navigate("/admin/settings")}
-                    className="h-9 w-9 flex items-center justify-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
-                  >
-                    <Settings size={16} />
-                  </button>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => navigate("/admin/settings")}
+                      className="text-muted-foreground hover:text-foreground"
+                    />
+                  }
+                >
+                  <Settings size={16} />
                 </TooltipTrigger>
                 <TooltipContent side="right" className="text-xs">Settings</TooltipContent>
               </Tooltip>
@@ -983,21 +988,20 @@ export function PageHeader({
   const sub = subtitle || description;
   if (variant === "banner") {
     return (
-      <div className="relative overflow-hidden rounded-[24px] bg-primary text-white p-6 sm:p-8 mb-8 shadow-xl shadow-indigo-200/20">
-        {/* Decorative elements */}
+      <Card className="relative overflow-hidden bg-primary text-primary-foreground border-0 ring-0 py-0 mb-8">
         <div className="absolute top-0 right-0 h-full w-1/2 opacity-10 pointer-events-none select-none">
           <Building2 size={180} className="absolute -right-4 -bottom-8 rotate-12" />
         </div>
         <div className="absolute top-0 left-1/4 h-full w-1/4 bg-white/5 skew-x-[30deg] pointer-events-none" />
-        
-        <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6">
+
+        <CardContent className="relative z-10 p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6">
           <div className="text-center sm:text-left">
-            <p className="text-indigo-100/80 text-xs sm:text-sm font-medium mb-1.5 uppercase tracking-widest">{subtitle}</p>
+            <p className="text-primary-foreground/80 text-xs sm:text-sm font-medium mb-1.5 uppercase tracking-widest">{subtitle}</p>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2 flex items-center justify-center sm:justify-start gap-3">
               {title}
             </h1>
-            <div className="flex items-center justify-center sm:justify-start gap-2 text-indigo-100/70 text-[11px] font-semibold uppercase tracking-wider">
-               <MapPin size={12} /> {typeof window !== "undefined" ? (localStorage.getItem("educore_school_name") || "EduCore Academy") : "EduCore Academy"}
+            <div className="flex items-center justify-center sm:justify-start gap-2 text-primary-foreground/75 text-[11px] font-semibold uppercase tracking-wider">
+              <MapPin size={12} /> {typeof window !== "undefined" ? (localStorage.getItem("educore_school_name") || "EduCore Academy") : "EduCore Academy"}
             </div>
           </div>
           {actions && (
@@ -1005,8 +1009,8 @@ export function PageHeader({
               {actions}
             </div>
           )}
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     );
   }
 

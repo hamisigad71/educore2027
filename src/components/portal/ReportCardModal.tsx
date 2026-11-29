@@ -72,7 +72,7 @@ export function ReportCardModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl w-[95vw] p-0 overflow-hidden bg-slate-100 border border-slate-200 rounded-3xl text-slate-900 max-h-[95vh] flex flex-col">
+      <DialogContent className="max-w-4xl w-[95vw] p-0 overflow-hidden bg-slate-100 text-slate-900 max-h-[95vh] flex flex-col">
         {/* Modal Controls Header (Screen only, hidden on print) */}
         <div className="p-4 bg-white border-b border-slate-200 flex items-center justify-between shrink-0 print:hidden">
           <div className="flex items-center gap-2">

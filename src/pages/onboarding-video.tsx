@@ -3,6 +3,9 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { LogoFull } from "../components/Logo";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 declare global {
   interface Window {
@@ -97,10 +100,10 @@ export default function OnboardingVideo({ onComplete, destination: propDestinati
         className="relative z-10 flex items-center justify-between px-6 pt-10 pb-4"
       >
         <LogoFull className="h-10 w-auto" />
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-          <CheckCircle2 size={12} className="text-emerald-400" />
-          <span className="text-[11px] font-bold text-emerald-400">Account Created!</span>
-        </div>
+        <Badge variant="secondary" className="bg-emerald-500/15 text-emerald-300 border-emerald-500/25 py-1 px-3">
+          <CheckCircle2 size={12} />
+          Account Created!
+        </Badge>
       </motion.div>
 
       {/* Welcome text */}
@@ -123,33 +126,40 @@ export default function OnboardingVideo({ onComplete, destination: propDestinati
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, delay: 0.25 }}
-        className="relative z-10 flex-1 mx-5 mb-6 rounded-3xl overflow-hidden shadow-2xl border border-white/10"
+        className="relative z-10 flex-1 mx-5 mb-6 flex"
         style={{ minHeight: "200px" }}
       >
-        {!playerReady && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0d1f3c] gap-3">
-            <div className="w-10 h-10 rounded-full border-2 border-[#2E62A6] border-t-white animate-spin" />
-            <span className="text-xs text-white/40 font-semibold">Loading video...</span>
-          </div>
-        )}
-        <div id="yt-player" className="w-full h-full min-h-[220px]" />
+        <Card className="relative flex-1 py-0 bg-[#0d1f3c] ring-white/15 shadow-2xl">
+          {!playerReady && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0d1f3c] gap-3">
+              <div className="w-10 h-10 rounded-full border-2 border-[#2E62A6] border-t-white animate-spin" />
+              <span className="text-xs text-white/40 font-semibold">Loading video...</span>
+            </div>
+          )}
+          <div id="yt-player" className="w-full h-full min-h-[220px]" />
+        </Card>
       </motion.div>
 
       {/* Bottom navigation bar */}
       <div className="relative z-10 px-5 pb-10">
         <AnimatePresence>
           {!videoEnded ? (
-            <motion.button
+            <motion.div
               key="skip"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              onClick={handleFinish}
-              className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-white/40 text-sm font-semibold flex items-center justify-center gap-2 hover:bg-white/10 transition-all active:scale-95"
             >
-              Skip intro
-              <ArrowRight size={15} />
-            </motion.button>
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={handleFinish}
+                className="w-full h-12 bg-white/5 border-white/15 text-white/70 hover:bg-white/10 hover:text-white"
+              >
+                Skip intro
+                <ArrowRight size={15} />
+              </Button>
+            </motion.div>
           ) : (
             <motion.div
               key="proceed"
@@ -160,17 +170,14 @@ export default function OnboardingVideo({ onComplete, destination: propDestinati
               <p className="text-white/60 text-xs font-semibold">
                 Redirecting to your portal in <span className="text-white font-black">{countdown}s</span>...
               </p>
-              <button
+              <Button
+                size="lg"
                 onClick={handleFinish}
-                className="w-full py-4 rounded-2xl font-black text-sm text-white active:scale-95 transition-all flex items-center justify-center gap-2"
-                style={{
-                  background: "linear-gradient(135deg, #0A2540 0%, #2E62A6 100%)",
-                  boxShadow: "0 4px 20px rgba(10,37,64,0.45)",
-                }}
+                className="w-full h-12 font-bold bg-[#2E62A6] hover:bg-[#2E62A6]/90 text-white"
               >
                 Go to My Portal
                 <ArrowRight size={16} />
-              </button>
+              </Button>
             </motion.div>
           )}
         </AnimatePresence>

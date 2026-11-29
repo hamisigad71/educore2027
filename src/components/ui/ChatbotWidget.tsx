@@ -2,6 +2,10 @@ import React, { useState, useRef, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
+import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -532,100 +536,100 @@ export default function ChatbotWidget() {
   return (
     <>
       {/* ── Chat Panel ──────────────────────────────────────────────────────── */}
-      <div
+      <Card
+        size="sm"
         className={cn(
-          "fixed bottom-24 right-5 z-[9998] w-[340px] flex flex-col",
-          "bg-slate-900 rounded-3xl shadow-2xl shadow-slate-900/40 border border-slate-700/60",
-          "transition-all duration-300 ease-out origin-bottom-right overflow-hidden",
+          "fixed bottom-24 right-5 z-[9998] w-[340px] py-0 gap-0",
+          "bg-slate-900 text-slate-100 shadow-2xl border-slate-700/60 ring-white/10",
+          "transition-all duration-300 ease-out origin-bottom-right",
           open ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"
         )}
         style={{ maxHeight: "520px" }}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-700/60 bg-slate-800/60 shrink-0">
+        <CardHeader className="items-center py-3.5 border-b border-slate-700/60 bg-slate-800/60 shrink-0">
           <div className="flex items-center gap-3">
             <div className="relative">
-              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
-                <span className="text-white text-sm font-black">E</span>
+              <div className="size-9 rounded-full bg-primary flex items-center justify-center">
+                <span className="text-primary-foreground text-sm font-bold">E</span>
               </div>
               <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 border-2 border-slate-800" />
             </div>
             <div>
-              <p className="text-white text-[14px] font-bold leading-none">EduBot</p>
-              <p className="text-slate-400 text-[11px] mt-0.5 font-medium">Navigation Assistant • Online</p>
+              <CardTitle className="text-white text-sm font-bold leading-none">EduBot</CardTitle>
+              <p className="text-slate-400 text-[11px] mt-0.5">Navigation Assistant • Online</p>
             </div>
           </div>
-          <button
-            onClick={() => setOpen(false)}
-            className="h-8 w-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-700 hover:text-white transition-all"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M18 6L6 18M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
+          <CardAction>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => setOpen(false)}
+              className="rounded-full text-slate-400 hover:bg-slate-700 hover:text-white"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </Button>
+          </CardAction>
+        </CardHeader>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-0 scrollbar-none" style={{ minHeight: "200px", maxHeight: "300px" }}>
+        <CardContent className="flex-1 overflow-y-auto px-4 py-4 space-y-0 scrollbar-none" style={{ minHeight: "200px", maxHeight: "300px" }}>
           {messages.map((msg) => (
             <MessageBubble key={msg.id} msg={msg} onLinkClick={handleLinkClick} />
           ))}
           {typing && <TypingIndicator />}
           <div ref={messagesEndRef} />
-        </div>
+        </CardContent>
 
         {/* Quick Actions */}
         {messages.length <= 1 && (
           <div className="px-4 pb-3 flex flex-wrap gap-1.5 shrink-0">
             {quickActions.map((action) => (
-              <button
+              <Badge
                 key={action}
+                variant="outline"
                 onClick={() => sendMessage(action)}
-                className="text-[11px] font-medium px-3 py-1.5 rounded-full bg-slate-700/80 text-slate-300 border border-slate-600/50 hover:bg-indigo-600 hover:text-white hover:border-indigo-500 transition-all duration-150"
+                className="cursor-pointer bg-slate-800 text-slate-300 border-slate-600/60 hover:bg-primary hover:text-primary-foreground transition-colors py-1 px-2.5"
               >
                 {action}
-              </button>
+              </Badge>
             ))}
           </div>
         )}
 
         {/* Input */}
-        <div className="px-4 pb-4 pt-2 shrink-0 border-t border-slate-700/40">
-          <div className="flex items-center gap-2 bg-slate-800 rounded-2xl px-4 py-2.5 border border-slate-700/60 focus-within:border-indigo-500/50 transition-colors">
-            <input
+        <CardFooter className="px-3 py-3 shrink-0 border-t border-slate-700/40 bg-slate-900/80">
+          <div className="flex items-center gap-2 w-full">
+            <Input
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && sendMessage(input)}
               placeholder="Ask me anything..."
-              className="flex-1 bg-transparent text-[13px] text-white placeholder-slate-500 outline-none"
+              className="flex-1 h-9 bg-slate-800 border-slate-700 text-white placeholder:text-slate-500"
             />
-            <button
+            <Button
+              size="icon"
               onClick={() => sendMessage(input)}
               disabled={!input.trim()}
-              className={cn(
-                "h-7 w-7 rounded-full flex items-center justify-center transition-all duration-150 shrink-0",
-                input.trim()
-                  ? "bg-indigo-600 text-white hover:bg-indigo-500 shadow-md shadow-indigo-500/30"
-                  : "bg-slate-700 text-slate-500 cursor-not-allowed"
-              )}
+              className="rounded-full shrink-0"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M22 2L11 13M22 2L15 22l-4-9-9-4z" />
               </svg>
-            </button>
+            </Button>
           </div>
-        </div>
-      </div>
+        </CardFooter>
+      </Card>
 
       {/* ── FAB ─────────────────────────────────────────────────────────────── */}
-      <button
+      <Button
         onClick={() => setOpen((v) => !v)}
+        size="icon-lg"
         className={cn(
-          "fixed bottom-5 right-5 z-[9999] h-14 w-14 rounded-full shadow-2xl",
-          "flex items-center justify-center transition-all duration-300",
-          "bg-gradient-to-br from-indigo-600 to-violet-700 hover:from-indigo-500 hover:to-violet-600",
-          "shadow-indigo-500/40 hover:shadow-indigo-500/60 hover:scale-110",
+          "fixed bottom-5 right-5 z-[9999] size-14 rounded-full shadow-xl",
+          "hover:scale-105 transition-transform",
           open && "rotate-12"
         )}
         aria-label="Open EduBot assistant"
@@ -654,7 +658,7 @@ export default function ChatbotWidget() {
         {!open && (
           <span className="absolute inset-0 rounded-full bg-indigo-400/30 animate-ping" />
         )}
-      </button>
+      </Button>
     </>
   );
 }

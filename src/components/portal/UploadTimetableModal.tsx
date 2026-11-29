@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
+} from "@/components/ui/table";
 import { 
   Upload, FileText, CheckCircle2, AlertCircle, 
   Calendar, User, BookOpen, Clock, Building2,
@@ -231,7 +234,7 @@ export function UploadTimetableModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[94vw] max-w-2xl sm:max-w-2xl p-0 overflow-hidden bg-white border border-slate-200/90 rounded-[28px] sm:rounded-[32px] text-slate-900 max-h-[90vh] flex flex-col shadow-[0_25px_70px_-15px_rgba(15,23,42,0.18)]">
+      <DialogContent className="w-[94vw] max-w-2xl sm:max-w-2xl p-0 overflow-hidden max-h-[90vh] flex flex-col">
         
         {/* Modal Header */}
         <div className="p-5 sm:p-6 pb-4 sm:pb-5 bg-gradient-to-b from-slate-50 to-white border-b border-slate-100 shrink-0">
@@ -250,33 +253,35 @@ export function UploadTimetableModal({
           </div>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-5 p-1 bg-slate-100/80 rounded-2xl flex gap-1 border border-slate-200/50">
-            <button
+          <div className="mt-5 p-1 bg-slate-100/80 rounded-xl flex gap-1 border border-slate-200/50">
+            <Button
               type="button"
+              variant={tab === "upload" ? "secondary" : "ghost"}
               onClick={() => setTab("upload")}
               className={cn(
-                "flex-1 py-2 sm:py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 flex items-center justify-center gap-2",
-                tab === "upload" 
-                  ? "bg-white text-indigo-700 shadow-sm shadow-slate-200" 
+                "flex-1 h-9 sm:h-10 text-xs sm:text-[13px] font-bold flex items-center justify-center gap-2",
+                tab === "upload"
+                  ? "bg-white text-indigo-700 shadow-sm hover:bg-white"
                   : "text-slate-500 hover:text-slate-800"
               )}
             >
               <FileText size={15} /> 
               <span>PDF / File Upload</span>
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant={tab === "manual" ? "secondary" : "ghost"}
               onClick={() => setTab("manual")}
               className={cn(
-                "flex-1 py-2 sm:py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 flex items-center justify-center gap-2",
-                tab === "manual" 
-                  ? "bg-white text-indigo-700 shadow-sm shadow-slate-200" 
+                "flex-1 h-9 sm:h-10 text-xs sm:text-[13px] font-bold flex items-center justify-center gap-2",
+                tab === "manual"
+                  ? "bg-white text-indigo-700 shadow-sm hover:bg-white"
                   : "text-slate-500 hover:text-slate-800"
               )}
             >
               <Plus size={15} /> 
               <span>Direct Slot Assignment</span>
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -471,19 +476,21 @@ export function UploadTimetableModal({
                 <p className="text-xs font-black text-slate-900 uppercase tracking-wider">
                   Draft Schedule ({parsedEntries.length} Slots)
                 </p>
-                <button
+                <Button
                   type="button"
+                  variant="link"
+                  size="sm"
                   onClick={() => setParsedEntries([])}
-                  className="text-[11px] font-bold text-rose-600 hover:underline"
+                  className="h-auto p-0 text-[11px] font-bold text-rose-600"
                 >
                   Clear All
-                </button>
+                </Button>
               </div>
 
               {/* Mobile Card List View (< sm screens) */}
               <div className="space-y-2 sm:hidden">
                 {parsedEntries.map((entry) => (
-                  <div key={entry.id} className="p-3 bg-slate-50 border border-slate-200/80 rounded-2xl flex items-center justify-between gap-3 text-xs">
+                  <div key={entry.id} className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-between gap-3 text-xs">
                     <div className="space-y-0.5 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-slate-900">{entry.day}</span>
@@ -494,55 +501,59 @@ export function UploadTimetableModal({
                         <User size={11} /> {entry.teacher} ({entry.room})
                       </p>
                     </div>
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="icon-sm"
                       onClick={() => handleRemoveEntry(entry.id)}
-                      className="text-slate-400 hover:text-rose-600 p-2 shrink-0"
+                      className="text-slate-400 hover:text-rose-600 shrink-0"
                     >
                       <Trash2 size={15} />
-                    </button>
+                    </Button>
                   </div>
                 ))}
               </div>
 
               {/* Desktop Table View (>= sm screens) */}
-              <div className="hidden sm:block border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-                <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50 text-slate-500 font-bold text-[10px] uppercase border-b border-slate-200">
-                    <tr>
-                      <th className="py-2.5 px-4">Day & Time</th>
-                      <th className="py-2.5 px-4">Subject</th>
-                      <th className="py-2.5 px-4">Teacher Assigned</th>
-                      <th className="py-2.5 px-3">Class</th>
-                      <th className="py-2.5 px-3">Room</th>
-                      <th className="py-2.5 px-3 text-right">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 font-medium">
+              <div className="hidden sm:block border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                <Table className="text-xs">
+                  <TableHeader className="bg-slate-50 text-slate-500 font-bold text-[10px] uppercase">
+                    <TableRow className="border-b border-slate-200">
+                      <TableHead className="py-2.5 px-4 h-auto">Day & Time</TableHead>
+                      <TableHead className="py-2.5 px-4 h-auto">Subject</TableHead>
+                      <TableHead className="py-2.5 px-4 h-auto">Teacher Assigned</TableHead>
+                      <TableHead className="py-2.5 px-3 h-auto">Class</TableHead>
+                      <TableHead className="py-2.5 px-3 h-auto">Room</TableHead>
+                      <TableHead className="py-2.5 px-3 text-right h-auto">Action</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody className="divide-y divide-slate-100 font-medium">
                     {parsedEntries.map((entry) => (
-                      <tr key={entry.id} className="hover:bg-slate-50/70">
-                        <td className="py-2.5 px-4 font-bold text-slate-900">
+                      <TableRow key={entry.id} className="hover:bg-slate-50/70">
+                        <TableCell className="py-2.5 px-4 font-bold text-slate-900">
                           {entry.day} <span className="font-mono text-slate-400 font-normal">({entry.time})</span>
-                        </td>
-                        <td className="py-2.5 px-4 font-bold text-indigo-700">{entry.subject}</td>
-                        <td className="py-2.5 px-4 text-slate-800 flex items-center gap-1.5">
+                        </TableCell>
+                        <TableCell className="py-2.5 px-4 font-bold text-indigo-700">{entry.subject}</TableCell>
+                        <TableCell className="py-2.5 px-4 text-slate-800 flex items-center gap-1.5">
                           <User size={13} className="text-slate-400" /> {entry.teacher}
-                        </td>
-                        <td className="py-2.5 px-3 font-semibold text-slate-600">{entry.class}</td>
-                        <td className="py-2.5 px-3 font-mono text-slate-500">{entry.room}</td>
-                        <td className="py-2.5 px-3 text-right">
-                          <button
+                        </TableCell>
+                        <TableCell className="py-2.5 px-3 font-semibold text-slate-600">{entry.class}</TableCell>
+                        <TableCell className="py-2.5 px-3 font-mono text-slate-500">{entry.room}</TableCell>
+                        <TableCell className="py-2.5 px-3 text-right">
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="icon-xs"
                             onClick={() => handleRemoveEntry(entry.id)}
-                            className="text-slate-300 hover:text-rose-600 transition-colors p-1"
+                            className="text-slate-400 hover:text-rose-600"
                           >
                             <Trash2 size={14} />
-                          </button>
-                        </td>
-                      </tr>
+                          </Button>
+                        </TableCell>
+                      </TableRow>
                     ))}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
               </div>
             </div>
           )}

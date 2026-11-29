@@ -72,7 +72,7 @@ export default function PortalVault() {
 
       <div className="flex flex-col lg:flex-row gap-8">
          <div className="flex-1 space-y-6">
-            <Card className="border-slate-200/60 shadow-soft bg-white rounded-[32px] overflow-hidden">
+            <Card className="overflow-hidden">
                <div className="p-8 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex items-center gap-6">
                      <h3 className="text-xl font-medium text-slate-900 tracking-tight">Recent Documents</h3>
@@ -80,8 +80,8 @@ export default function PortalVault() {
                   </div>
                   <div className="flex items-center gap-3">
                      <div className="relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-slate-400" />
-                        <input type="text" placeholder="Search vault..." className="bg-slate-50/50 border border-slate-100 rounded-xl pl-9 pr-4 py-2 text-xs font-medium w-48 lg:w-64 outline-none focus:border-indigo-300" />
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground z-10" />
+                        <Input type="text" placeholder="Search vault..." className="pl-9 w-48 lg:w-64 text-xs" />
                      </div>
                      <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl text-slate-400 border border-slate-100 hover:bg-slate-50">
                         <Filter size={16} />
@@ -157,7 +157,7 @@ export default function PortalVault() {
          </div>
 
          <div className="w-full lg:w-80 space-y-6">
-            <Card className="border-slate-200 shadow-soft bg-white rounded-[32px] overflow-hidden p-8">
+            <Card className="overflow-hidden p-8">
                <div className="flex items-center gap-3 mb-6">
                   <div className="h-8 w-8 rounded-xl bg-indigo-50 flex items-center justify-center">
                      <ShieldCheck size={18} className="text-indigo-600" />
@@ -290,17 +290,19 @@ export default function PortalVault() {
              </DialogHeader>
              <div className="space-y-3 mt-4">
                 {["Official Stamped Transcript", "Letter of Introduction & Good Conduct", "KCPE/CBC Completion Verification", "Fee Clearance Certificate"].map((docName, i) => (
-                   <button
+                   <Button
                      key={i}
+                     type="button"
+                     variant="outline"
                      onClick={() => {
                         setRequestDocModalOpen(false);
                         toast({ title: "Request Submitted to Administration", description: `Your request for ${docName} has been routed to the Registry.` });
                      }}
-                     className="w-full p-3 rounded-2xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 flex items-center justify-between text-left text-xs font-bold text-slate-800 transition-all"
+                     className="w-full h-auto p-3 justify-between text-left text-xs font-semibold"
                    >
                       <span>{docName}</span>
-                      <ChevronRight size={14} className="text-slate-400" />
-                   </button>
+                      <ChevronRight size={14} className="text-muted-foreground" />
+                   </Button>
                 ))}
              </div>
           </DialogContent>

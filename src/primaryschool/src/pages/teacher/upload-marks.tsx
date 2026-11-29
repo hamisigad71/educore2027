@@ -9,12 +9,14 @@ import {
   BroadsheetStudentRow 
 } from "@/lib/academicBroadsheet";
 
-import { Card } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/toaster";
 import { useToast } from "@/components/ui/use-toast";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 import { 
   Upload, FileText, CheckCircle2, AlertTriangle, 
@@ -257,57 +259,62 @@ export default function PrimaryTeacherUploadMarks() {
 
       {/* Class Selector & Exam Controls */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
-            Select Class / Grade
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {profile.classes.map(c => (
-              <button
-                key={c}
-                onClick={() => {
-                  setKlass(c);
-                  clearUpload();
-                }}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border active:scale-[0.98]",
-                  klass === c
-                    ? "bg-[#0A2540] border-[#0A2540] text-white shadow-sm"
-                    : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-                )}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        </div>
-        
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
-            CBC Assessment Evaluation
-          </label>
-          <Input 
-            value={exam} 
-            onChange={(e) => setExam(e.target.value)} 
-            className="h-10 border-slate-200 font-semibold text-sm"
-          />
-        </div>
+        <Card size="sm">
+          <CardContent className="space-y-2">
+            <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+              Select Class / Grade
+            </Label>
+            <div className="flex flex-wrap gap-2">
+              {profile.classes.map(c => (
+                <Button
+                  key={c}
+                  type="button"
+                  size="sm"
+                  variant={klass === c ? "default" : "outline"}
+                  onClick={() => {
+                    setKlass(c);
+                    clearUpload();
+                  }}
+                  className="text-xs font-bold"
+                >
+                  {c}
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
-        <div className="bg-gradient-to-br from-emerald-50 to-teal-50 p-4 rounded-2xl border border-emerald-100 flex flex-col justify-between">
-          <div>
-            <p className="text-xs font-bold text-emerald-900 uppercase tracking-wider">CBC Class Broadsheet</p>
-            <p className="text-xs text-slate-600 mt-0.5">
-              Download pre-filled template with EE, ME, AE, BE rubrics for your {myStudents.length} students.
-            </p>
-          </div>
-          <Button 
-            onClick={handleDownloadTemplateClick}
-            variant="outline"
-            className="mt-2 h-9 bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50 text-xs font-bold flex items-center gap-1.5 active:scale-[0.98]"
-          >
-            <Download size={14} /> Download {klass} CBC Template
-          </Button>
-        </div>
+        <Card size="sm">
+          <CardContent className="space-y-2">
+            <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+              CBC Assessment Evaluation
+            </Label>
+            <Input
+              value={exam}
+              onChange={(e) => setExam(e.target.value)}
+              className="h-10 font-semibold text-sm"
+            />
+          </CardContent>
+        </Card>
+
+        <Card size="sm" className="bg-emerald-50/70 border-emerald-200 ring-emerald-200/70">
+          <CardContent className="flex flex-col justify-between h-full gap-2">
+            <div>
+              <p className="text-xs font-bold text-emerald-900 uppercase tracking-wider">CBC Class Broadsheet</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Download pre-filled template with EE, ME, AE, BE rubrics for your {myStudents.length} students.
+              </p>
+            </div>
+            <Button
+              onClick={handleDownloadTemplateClick}
+              variant="outline"
+              size="sm"
+              className="bg-background text-emerald-700 border-emerald-200 hover:bg-emerald-50 text-xs font-bold"
+            >
+              <Download size={14} /> Download {klass} CBC Template
+            </Button>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Upload Zone or Data Table */}
@@ -398,43 +405,43 @@ export default function PrimaryTeacherUploadMarks() {
              </div>
           </div>
 
-          <Card className="rounded-2xl border-slate-200 overflow-hidden shadow-sm">
-            <div className="overflow-x-auto max-h-[55vh]">
-              <table className="w-full text-xs text-left">
-                <thead className="bg-[#f8fafc] text-slate-500 text-[10px] uppercase tracking-wider font-bold sticky top-0 border-b border-slate-200">
-                  <tr>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3">Adm No.</th>
-                    <th className="px-4 py-3">Learner Name</th>
+          <Card className="py-0">
+            <div className="max-h-[55vh] overflow-y-auto">
+              <Table className="text-xs">
+                <TableHeader className="bg-muted/50 sticky top-0">
+                  <TableRow>
+                    <TableHead className="px-4 text-[10px] uppercase tracking-wider font-bold">Status</TableHead>
+                    <TableHead className="px-4 text-[10px] uppercase tracking-wider font-bold">Adm No.</TableHead>
+                    <TableHead className="px-4 text-[10px] uppercase tracking-wider font-bold">Learner Name</TableHead>
                     {activeHeaders.map(h => (
-                      <th key={h} className="px-3 py-3 text-center">{h}</th>
+                      <TableHead key={h} className="px-3 text-center text-[10px] uppercase tracking-wider font-bold">{h}</TableHead>
                     ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {matchedStudents.map((m, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="px-4 py-2.5">
+                    <TableRow key={idx}>
+                      <TableCell className="px-4 py-2.5">
                         {m.status === "matched" ? (
-                          <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md text-[10px] font-bold">
+                          <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px]">
                             <CheckCircle2 size={11} /> Matched
-                          </span>
+                          </Badge>
                         ) : (
-                          <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-md text-[10px] font-bold" title="Learner not in enrolled database">
+                          <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200 text-[10px]" title="Learner not in enrolled database">
                             <AlertTriangle size={11} /> Unlinked
-                          </span>
+                          </Badge>
                         )}
-                      </td>
-                      <td className="px-4 py-2.5 font-mono text-slate-600 font-semibold">
+                      </TableCell>
+                      <TableCell className="px-4 py-2.5 font-mono text-muted-foreground font-semibold">
                         {m.admissionNumber}
-                      </td>
-                      <td className="px-4 py-2.5 font-bold text-slate-900">
+                      </TableCell>
+                      <TableCell className="px-4 py-2.5 font-semibold text-foreground">
                         {m.studentName}
-                      </td>
+                      </TableCell>
                       {activeHeaders.map(h => {
                         const val = String(m.subjects[h] || "-").toUpperCase();
                         return (
-                          <td key={h} className="px-3 py-2.5 text-center">
+                          <TableCell key={h} className="px-3 py-2.5 text-center">
                             {["EE", "ME", "AE", "BE"].includes(val) ? (
                               <Badge variant="outline" className={cn(
                                 "text-[10px] font-bold px-1.5 py-0.5",
@@ -446,15 +453,15 @@ export default function PrimaryTeacherUploadMarks() {
                                 {val}
                               </Badge>
                             ) : (
-                              <span className="text-slate-500 font-medium">{val}</span>
+                              <span className="text-muted-foreground font-medium">{val}</span>
                             )}
-                          </td>
+                          </TableCell>
                         );
                       })}
-                    </tr>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
           </Card>
         </div>

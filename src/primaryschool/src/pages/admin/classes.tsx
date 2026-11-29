@@ -81,7 +81,7 @@ export default function AdminClasses() {
         {classes.map((c) => {
           const t = teachersSeed.find((x) => x.id === c.teacherId);
           return (
-            <Card key={c.id} className="shadow-sm border-slate-200/80 hover:border-indigo-200 transition-colors group">
+            <Card key={c.id} className="hover:border-indigo-200 transition-colors group">
               <CardContent className="p-5">
                 <div className="flex items-start justify-between mb-4">
                   <div>
@@ -195,11 +195,12 @@ export default function AdminClasses() {
 
           <div className="space-y-2 mt-4 max-h-[50vh] overflow-y-auto">
             {teachersSeed.map((t) => (
-              <button
+              <Button
                 key={t.id}
                 type="button"
+                variant="outline"
                 onClick={() => handleAssignTeacher(assignModalClass.id, t.id)}
-                className="w-full p-3 rounded-2xl border border-slate-200/80 hover:border-indigo-500 hover:bg-indigo-50/50 flex items-center justify-between text-left transition-all group"
+                className="w-full h-auto p-3 justify-between text-left group"
               >
                 <div className="flex items-center gap-3">
                   <Avatar className="h-9 w-9">
@@ -207,14 +208,14 @@ export default function AdminClasses() {
                     <AvatarFallback className="text-xs font-bold">{t.name.slice(0, 2)}</AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{t.name}</p>
-                    <p className="text-[11px] text-slate-400">{t.subject}</p>
+                    <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">{t.name}</p>
+                    <p className="text-[11px] text-muted-foreground">{t.subject}</p>
                   </div>
                 </div>
                 {assignModalClass?.teacherId === t.id && (
-                  <CheckCircle2 size={16} className="text-indigo-600" />
+                  <CheckCircle2 size={16} className="text-primary" />
                 )}
-              </button>
+              </Button>
             ))}
           </div>
         </DialogContent>

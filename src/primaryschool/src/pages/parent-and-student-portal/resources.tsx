@@ -78,19 +78,17 @@ export default function PortalResources() {
             { id: "paper", label: "Past Papers",   icon: Library   },
             { id: "video", label: "Video Lessons", icon: Video     },
           ].map((tab) => (
-            <button
+            <Button
               key={tab.id}
+              type="button"
+              variant={activeTab === tab.id ? "default" : "secondary"}
+              size="sm"
               onClick={() => setActiveTab(tab.id)}
-              className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold transition-all duration-200",
-                activeTab === tab.id
-                  ? "bg-primary text-primary-foreground shadow-md"
-                  : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-              )}
+              className="gap-2 font-semibold"
             >
               <tab.icon size={14} />
               {tab.label}
-            </button>
+            </Button>
           ))}
         </div>
         <div className="relative w-full lg:w-72">
@@ -179,11 +177,11 @@ export default function PortalResources() {
                       </div>
 
                       {/* CTA */}
-                      <button className="flex items-center gap-1 text-[12px] font-bold text-primary group/btn">
+                      <Button variant="link" size="xs" className="px-0 h-auto font-bold text-primary group/btn">
                         {item.type === "video" ? <PlayCircle size={13} /> : <Download size={13} />}
-                        <span className="group-hover/btn:underline">{meta.action}</span>
+                        <span>{meta.action}</span>
                         <ChevronRight size={11} className="group-hover/btn:translate-x-0.5 transition-transform" />
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 </div>

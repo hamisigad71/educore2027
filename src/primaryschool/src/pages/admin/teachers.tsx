@@ -59,7 +59,7 @@ function StatCard({
   icon: React.ReactNode; iconBg: string; trend?: string;
 }) {
   return (
-    <Card className="shadow-sm border-slate-200/80">
+    <Card>
       <CardContent className="p-5">
         <div className="flex items-start justify-between mb-4">
           <div className={cn("h-11 w-11 rounded-xl flex items-center justify-center border", iconBg)}>
@@ -186,7 +186,7 @@ export default function AdminTeachers() {
       </div>
 
       {/* ── Table Card ───────────────────────────────────────────── */}
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardHeader className="p-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 pt-5 pb-4">
             <div>

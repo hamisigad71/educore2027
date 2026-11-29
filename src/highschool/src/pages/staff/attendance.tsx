@@ -120,7 +120,7 @@ export default function StaffAttendance() {
           { label: "Days Absent",     value: absentCount,           icon: XCircle,      bg: "bg-rose-50",    color: "text-rose-600" },
           { label: "Avg Hours/Day",   value: `${avgHours}h`,        icon: Timer,        bg: "bg-amber-50",   color: "text-amber-600" },
         ].map(kpi => (
-          <Card key={kpi.label} className="shadow-sm border-slate-200/80">
+          <Card key={kpi.label}>
             <CardContent className="p-5 flex items-center gap-4">
               <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center shrink-0", kpi.bg)}>
                 <kpi.icon size={18} className={kpi.color} />
@@ -137,7 +137,7 @@ export default function StaffAttendance() {
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Monthly summary */}
         <div className="space-y-4">
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardContent className="p-6">
               <div className="flex items-center gap-3 mb-5">
                 <div className="h-10 w-10 rounded-xl bg-indigo-50 flex items-center justify-center">
@@ -194,7 +194,7 @@ export default function StaffAttendance() {
             </CardContent>
           </Card>
 
-          <Card className="shadow-sm border-slate-200/80 border-l-4 border-l-indigo-600">
+          <Card className="border-l-4 border-l-indigo-600">
             <CardContent className="p-5 flex items-start gap-4">
               <div className="h-9 w-9 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0">
                 <MapPin size={16} />
@@ -210,7 +210,7 @@ export default function StaffAttendance() {
         </div>
 
         {/* Attendance log table */}
-        <Card className="lg:col-span-2 shadow-sm border-slate-200/80">
+        <Card className="lg:col-span-2">
           <CardHeader className="px-6 py-5 border-b border-slate-100 flex flex-row items-center justify-between">
             <div>
               <CardTitle className="text-sm font-semibold">Staff Log History</CardTitle>

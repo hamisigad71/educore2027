@@ -141,7 +141,7 @@ export default function BursarFees() {
             { label: "Outstanding", value: currency(stats?.totalFeeBalance || 63000), icon: Clock, color: "text-amber-600" },
             { label: "Defaulters", value: `${transactions.filter(t => t.status === "pending").length} Students`, icon: Ban, color: "text-rose-600" },
           ].map((stat, i) => (
-            <Card key={i} className="shadow-sm border-slate-200/80">
+            <Card key={i}>
               <CardContent className="p-5">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="h-8 w-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center">
@@ -155,7 +155,7 @@ export default function BursarFees() {
           ))}
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardHeader className="p-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between px-6 pt-5 pb-4 gap-4">
             <div>

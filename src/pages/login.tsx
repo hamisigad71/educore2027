@@ -550,33 +550,35 @@ export default function Login() {
             </div>
 
             {/* Endorsed Testimonial */}
-            <div className="bg-white/[0.05] border border-white/10 backdrop-blur-xl rounded-[24px] p-5 shadow-2xl shadow-indigo-950/60">
-              <div className="flex gap-1 mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    size={11}
-                    className="text-amber-400 fill-amber-400"
-                  />
-                ))}
-              </div>
-              <p className="text-[12.5px] text-indigo-50 leading-relaxed italic mb-4 font-normal">
-                "{testimonial.quote}"
-              </p>
-              <div className="flex items-center gap-3">
-                <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-indigo-600 flex items-center justify-center text-[11px] font-black text-white shadow-md">
-                  {testimonial.initials}
+            <Card size="sm" className="bg-white/[0.06] border-white/10 ring-white/10 backdrop-blur-xl text-white">
+              <CardContent className="p-5">
+                <div className="flex gap-1 mb-3">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      size={11}
+                      className="text-amber-400 fill-amber-400"
+                    />
+                  ))}
                 </div>
-                <div>
-                  <p className="text-[12px] font-bold text-white leading-tight">
-                    {testimonial.name}
-                  </p>
-                  <p className="text-[10px] text-indigo-200/70 font-medium">
-                    {testimonial.role}
-                  </p>
+                <p className="text-[12.5px] text-indigo-50 leading-relaxed italic mb-4 font-normal">
+                  "{testimonial.quote}"
+                </p>
+                <div className="flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-lg bg-gradient-to-tr from-emerald-500 to-indigo-600 flex items-center justify-center text-[11px] font-black text-white shadow-md">
+                    {testimonial.initials}
+                  </div>
+                  <div>
+                    <p className="text-[12px] font-bold text-white leading-tight">
+                      {testimonial.name}
+                    </p>
+                    <p className="text-[10px] text-indigo-200/70 font-medium">
+                      {testimonial.role}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
           </div>
 
           {/* Bottom Trust Status */}
@@ -636,25 +638,26 @@ export default function Login() {
             <div className="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
 
-            <Card className="w-full relative z-10 border border-slate-200/80 shadow-[0_20px_50px_-15px_rgba(10,37,64,0.08),0_0_1px_rgba(0,0,0,0.05)] bg-white rounded-[32px] overflow-hidden">
-              <CardContent className="p-6 sm:p-8 lg:p-8 relative z-20">
+            <Card className="w-full relative z-10 shadow-md">
+              <CardContent className="p-6 sm:p-8 relative z-20">
                 <div className="w-full">
                   {/* ── Segmented Control Toggles (Emil Kowalski Shared-Pill Physics) ── */}
                   <div className="w-full flex flex-col gap-2.5 mb-6">
                     {/* Institution Portal Segmented Switch */}
-                    <div className="grid grid-cols-2 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/70 relative">
+                    <div className="grid grid-cols-2 p-1 rounded-xl bg-muted border border-border relative">
                       {(["primary", "highschool"] as const).map((p) => {
                         const active = portal === p;
                         return (
-                          <button
+                          <Button
                             key={p}
                             type="button"
+                            variant="ghost"
                             onClick={() => setPortal(p)}
                             className={cn(
-                              "relative z-10 flex items-center justify-center gap-2 h-10 rounded-xl text-[12.5px] font-bold transition-colors duration-150 active:scale-[0.98]",
+                              "relative z-10 h-10 rounded-lg text-[12.5px] font-bold hover:bg-transparent",
                               active
-                                ? "text-slate-900"
-                                : "text-slate-500 hover:text-slate-800",
+                                ? "text-foreground"
+                                : "text-muted-foreground hover:text-foreground",
                             )}
                           >
                             {active && (
@@ -665,7 +668,7 @@ export default function Login() {
                                   stiffness: 450,
                                   damping: 35,
                                 }}
-                                className="absolute inset-0 bg-white rounded-xl shadow-sm border border-slate-200/60 z-[-1]"
+                                className="absolute inset-0 bg-background rounded-lg shadow-sm border border-border/60 z-[-1]"
                               />
                             )}
                             {p === "primary" ? (
@@ -673,7 +676,7 @@ export default function Login() {
                                 size={14}
                                 className={cn(
                                   "transition-colors",
-                                  active ? "text-indigo-600" : "text-slate-400",
+                                  active ? "text-indigo-600" : "text-muted-foreground",
                                 )}
                               />
                             ) : (
@@ -683,7 +686,7 @@ export default function Login() {
                                   "transition-colors",
                                   active
                                     ? "text-emerald-600"
-                                    : "text-slate-400",
+                                    : "text-muted-foreground",
                                 )}
                               />
                             )}
@@ -702,31 +705,32 @@ export default function Login() {
                                 )}
                               />
                             )}
-                          </button>
+                          </Button>
                         );
                       })}
                     </div>
 
                     {/* Sign In / Sign Up Mode Segmented Switch */}
-                    <div className="grid grid-cols-2 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/70 relative">
+                    <div className="grid grid-cols-2 p-1 rounded-xl bg-muted border border-border relative">
                       {[
                         { id: "signin", label: "Sign In" },
                         { id: "signup", label: "Create Account" },
                       ].map((m) => {
                         const active = authMode === m.id;
                         return (
-                          <button
+                          <Button
                             key={m.id}
                             type="button"
+                            variant="ghost"
                             onClick={() => {
                               setAuthMode(m.id as "signin" | "signup");
                               setAuthError(null);
                             }}
                             className={cn(
-                              "relative z-10 flex items-center justify-center gap-1.5 h-10 rounded-xl text-[12.5px] font-bold transition-colors duration-150 active:scale-[0.98]",
+                              "relative z-10 h-10 rounded-lg text-[12.5px] font-bold hover:bg-transparent",
                               active
-                                ? "text-white"
-                                : "text-slate-500 hover:text-slate-800",
+                                ? "text-primary-foreground hover:text-primary-foreground"
+                                : "text-muted-foreground hover:text-foreground",
                             )}
                           >
                             {active && (
@@ -737,11 +741,11 @@ export default function Login() {
                                   stiffness: 450,
                                   damping: 35,
                                 }}
-                                className="absolute inset-0 bg-[#0A2540] rounded-xl shadow-sm z-[-1]"
+                                className="absolute inset-0 bg-primary rounded-lg shadow-sm z-[-1]"
                               />
                             )}
                             <span>{m.label}</span>
-                          </button>
+                          </Button>
                         );
                       })}
                     </div>
@@ -765,13 +769,15 @@ export default function Login() {
                       Select Your Role
                     </p>
                     {selected && (
-                      <button
+                      <Button
                         type="button"
+                        variant="link"
+                        size="xs"
                         onClick={() => setSelected(null)}
-                        className="text-[11px] font-semibold text-primary hover:underline"
+                        className="h-auto p-0 text-[11px] font-semibold"
                       >
                         Clear Selection
-                      </button>
+                      </Button>
                     )}
                   </div>
 
@@ -838,31 +844,27 @@ export default function Login() {
                       </p>
                       <div className="grid grid-cols-2 gap-2.5">
                         {deptRoles.map((d) => (
-                          <button
+                          <Button
                             key={d.id}
                             type="button"
+                            variant={staffRole === d.id ? "default" : "outline"}
                             onClick={() => setStaffRole(d.id)}
-                            className={cn(
-                              "flex items-center gap-3 p-3.5 rounded-[18px] border text-left transition-all duration-300",
-                              staffRole === d.id
-                                ? "bg-primary border-primary text-white shadow-lg shadow-slate-300"
-                                : "bg-white border-slate-200/60 hover:border-primary/30 text-slate-600",
-                            )}
+                            className="h-auto justify-start gap-2.5 p-3 text-left"
                           >
                             <div
                               className={cn(
-                                "h-8 w-8 rounded-xl flex items-center justify-center flex-shrink-0",
+                                "h-8 w-8 rounded-lg flex items-center justify-center shrink-0",
                                 staffRole === d.id
                                   ? "bg-white/20 text-white"
-                                  : "bg-slate-50 text-slate-400",
+                                  : "bg-muted text-muted-foreground",
                               )}
                             >
                               <d.icon size={15} />
                             </div>
-                            <span className="text-[11.5px] font-bold leading-tight">
+                            <span className="text-[11.5px] font-bold leading-tight whitespace-normal">
                               {d.label}
                             </span>
-                          </button>
+                          </Button>
                         ))}
                       </div>
                     </div>
@@ -893,7 +895,7 @@ export default function Login() {
                               placeholder="John"
                               value={firstName}
                               onChange={(e) => setFirstName(e.target.value)}
-                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
+                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
                             />
                           </div>
                           <div className="space-y-1.5">
@@ -905,7 +907,7 @@ export default function Login() {
                               placeholder="Doe"
                               value={lastName}
                               onChange={(e) => setLastName(e.target.value)}
-                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
+                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
                             />
                           </div>
                         </div>
@@ -919,7 +921,7 @@ export default function Login() {
                               placeholder="+254 7XX XXX XXX"
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
-                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
+                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
                             />
                           </div>
                           <div className="space-y-1.5">
@@ -931,7 +933,7 @@ export default function Login() {
                               placeholder="BFA-2025"
                               value={schoolCode}
                               onChange={(e) => setSchoolCode(e.target.value)}
-                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all uppercase bg-white"
+                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all uppercase bg-white"
                             />
                           </div>
                         </div>
@@ -945,7 +947,7 @@ export default function Login() {
                               placeholder="e.g. Alliance High School"
                               value={schoolName}
                               onChange={(e) => setSchoolName(e.target.value)}
-                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
+                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
                             />
                           </div>
                           <div className="space-y-1.5">
@@ -956,7 +958,7 @@ export default function Login() {
                               type="date"
                               value={joinDate}
                               onChange={(e) => setJoinDate(e.target.value)}
-                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all text-slate-700 block w-full bg-white"
+                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all text-slate-700 block w-full bg-white"
                             />
                           </div>
                         </div>
@@ -983,7 +985,7 @@ export default function Login() {
                                   onChange={(e) =>
                                     setAdmissionNumber(e.target.value)
                                   }
-                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all uppercase bg-white"
+                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all uppercase bg-white"
                                 />
                               </div>
                               <div className="space-y-1.5">
@@ -1001,7 +1003,7 @@ export default function Login() {
                                   onChange={(e) =>
                                     setStudentClass(e.target.value)
                                   }
-                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
+                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
                                 />
                               </div>
                             </motion.div>
@@ -1027,7 +1029,7 @@ export default function Login() {
                                   onChange={(e) =>
                                     setAdmissionNumber(e.target.value)
                                   }
-                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all uppercase bg-white"
+                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all uppercase bg-white"
                                 />
                               </div>
                               <div className="space-y-1.5">
@@ -1045,7 +1047,7 @@ export default function Login() {
                                   onChange={(e) =>
                                     setStudentClass(e.target.value)
                                   }
-                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
+                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
                                 />
                               </div>
                             </motion.div>
@@ -1068,7 +1070,7 @@ export default function Login() {
                                     placeholder="e.g. 543210"
                                     value={tscNumber}
                                     onChange={(e) => setTscNumber(e.target.value)}
-                                    className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
+                                    className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
                                   />
                                 </div>
                                 <div className="space-y-1.5">
@@ -1082,7 +1084,7 @@ export default function Login() {
                                     onChange={(e) =>
                                       setEmployeeNumber(e.target.value)
                                     }
-                                    className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all uppercase bg-white"
+                                    className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all uppercase bg-white"
                                   />
                                 </div>
                               </div>
@@ -1143,18 +1145,20 @@ export default function Login() {
                                 {/* Dropdown Menu Options */}
                                 {isSubjectDropdownOpen && (
                                   <div className="absolute z-30 left-0 right-0 mt-1.5 p-2 bg-white rounded-xl border border-slate-200 shadow-xl max-h-56 overflow-y-auto space-y-1">
-                                    <div className="px-2 py-1 flex items-center justify-between text-[11px] text-slate-400 font-semibold border-b border-slate-100 mb-1">
+                                    <div className="px-2 py-1 flex items-center justify-between text-[11px] text-muted-foreground font-semibold border-b border-border mb-1">
                                       <span>Select all subjects you teach</span>
-                                      <button
+                                      <Button
                                         type="button"
+                                        variant="link"
+                                        size="xs"
                                         onClick={(e) => {
                                           e.stopPropagation();
                                           setIsSubjectDropdownOpen(false);
                                         }}
-                                        className="text-sky-600 hover:text-sky-700 font-bold"
+                                        className="h-auto p-0 text-sky-600 font-bold"
                                       >
                                         Done
-                                      </button>
+                                      </Button>
                                     </div>
                                     {(portal === "highschool" ? [
                                       "Mathematics",
@@ -1218,67 +1222,62 @@ export default function Login() {
                               </div>
 
                               {/* Class Teacher Inquiry Card */}
-                              <div className="rounded-2xl border border-sky-100 bg-sky-50/50 p-3.5 sm:p-4 space-y-3 transition-all">
-                                <div className="flex items-center justify-between">
-                                  <div>
-                                    <p className="text-xs font-bold text-slate-800">
-                                      Are you a designated Class Teacher?
-                                    </p>
-                                    <p className="text-[11px] text-slate-500">
-                                      Grants broadsheet upload, attendance, and pastoral oversight for your stream
-                                    </p>
+                              <Card size="sm" className="bg-sky-50/50 border-sky-100 ring-sky-200/60">
+                                <CardContent className="space-y-3">
+                                  <div className="flex items-center justify-between gap-3">
+                                    <div>
+                                      <p className="text-xs font-bold text-foreground">
+                                        Are you a designated Class Teacher?
+                                      </p>
+                                      <p className="text-[11px] text-muted-foreground">
+                                        Grants broadsheet upload, attendance, and pastoral oversight for your stream
+                                      </p>
+                                    </div>
+                                    <div className="flex items-center gap-1 bg-background p-1 rounded-lg border border-border shrink-0">
+                                      <Button
+                                        type="button"
+                                        variant={!isClassTeacher ? "secondary" : "ghost"}
+                                        size="xs"
+                                        onClick={() => setIsClassTeacher(false)}
+                                      >
+                                        No
+                                      </Button>
+                                      <Button
+                                        type="button"
+                                        variant={isClassTeacher ? "default" : "ghost"}
+                                        size="xs"
+                                        onClick={() => setIsClassTeacher(true)}
+                                        className={cn(isClassTeacher && "bg-sky-600 hover:bg-sky-700 text-white")}
+                                      >
+                                        Yes
+                                      </Button>
+                                    </div>
                                   </div>
-                                  <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200/80 shadow-xs">
-                                    <button
-                                      type="button"
-                                      onClick={() => setIsClassTeacher(false)}
-                                      className={cn(
-                                        "px-2.5 py-1 text-xs font-bold rounded-lg transition-all",
-                                        !isClassTeacher
-                                          ? "bg-slate-100 text-slate-700"
-                                          : "text-slate-400 hover:text-slate-600"
-                                      )}
-                                    >
-                                      No
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => setIsClassTeacher(true)}
-                                      className={cn(
-                                        "px-2.5 py-1 text-xs font-bold rounded-lg transition-all",
-                                        isClassTeacher
-                                          ? "bg-sky-600 text-white shadow-xs"
-                                          : "text-slate-400 hover:text-slate-600"
-                                      )}
-                                    >
-                                      Yes
-                                    </button>
-                                  </div>
-                                </div>
 
-                                {isClassTeacher && (
-                                  <motion.div
-                                    initial={{ opacity: 0, height: 0 }}
-                                    animate={{ opacity: 1, height: "auto" }}
-                                    exit={{ opacity: 0, height: 0 }}
-                                    className="pt-2 border-t border-sky-100/80 space-y-1.5"
-                                  >
-                                    <Label className="text-[11px] font-bold uppercase tracking-wider text-sky-900 ml-1">
-                                      Assigned Class / Stream Name
-                                    </Label>
-                                    <Input
-                                      type="text"
-                                      placeholder={portal === "highschool" ? "e.g. Form 3 West" : "e.g. Grade 5 Blue"}
-                                      value={assignedClass}
-                                      onChange={(e) => setAssignedClass(e.target.value)}
-                                      className="h-10 px-3.5 text-xs font-bold border-sky-200 rounded-xl focus-visible:ring-2 focus-visible:ring-sky-500/20 focus-visible:border-sky-500 bg-white"
-                                    />
-                                    <p className="text-[10px] text-sky-700 font-medium">
-                                      Tip: Match your school's official class name (e.g. Form 3 West or Grade 5 Blue) to auto-link all enrolled learners.
-                                    </p>
-                                  </motion.div>
-                                )}
-                              </div>
+                                  {isClassTeacher && (
+                                    <motion.div
+                                      initial={{ opacity: 0, height: 0 }}
+                                      animate={{ opacity: 1, height: "auto" }}
+                                      exit={{ opacity: 0, height: 0 }}
+                                      className="pt-2 border-t border-sky-100 space-y-1.5"
+                                    >
+                                      <Label className="text-[11px] font-bold uppercase tracking-wider text-sky-900 ml-1">
+                                        Assigned Class / Stream Name
+                                      </Label>
+                                      <Input
+                                        type="text"
+                                        placeholder={portal === "highschool" ? "e.g. Form 3 West" : "e.g. Grade 5 Blue"}
+                                        value={assignedClass}
+                                        onChange={(e) => setAssignedClass(e.target.value)}
+                                        className="h-10 px-3 text-xs font-bold border-sky-200 bg-background"
+                                      />
+                                      <p className="text-[10px] text-sky-700 font-medium">
+                                        Tip: Match your school's official class name (e.g. Form 3 West or Grade 5 Blue) to auto-link all enrolled learners.
+                                      </p>
+                                    </motion.div>
+                                  )}
+                                </CardContent>
+                              </Card>
                             </motion.div>
                           )}
 
@@ -1300,7 +1299,7 @@ export default function Login() {
                                   onChange={(e) =>
                                     setEmployeeNumber(e.target.value)
                                   }
-                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all uppercase bg-white"
+                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all uppercase bg-white"
                                 />
                               </div>
                               <div className="space-y-1.5">
@@ -1312,7 +1311,7 @@ export default function Login() {
                                   placeholder="e.g. Accountant"
                                   value={position}
                                   onChange={(e) => setPosition(e.target.value)}
-                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
+                                  className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all bg-white"
                                 />
                               </div>
                             </motion.div>
@@ -1369,19 +1368,21 @@ export default function Login() {
                             value={passwordInput}
                             onChange={(e) => setPasswordInput(e.target.value)}
                             key={`pwd-${selected || "custom"}`}
-                            className="h-10 sm:h-11 px-3 sm:px-4 pr-10 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all duration-200 bg-white"
+                            className="h-10 sm:h-11 px-3 sm:px-4 pr-10 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all duration-200 bg-white"
                           />
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="icon-xs"
                             onClick={() => setShowPassword((v) => !v)}
-                            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-primary transition-colors p-1"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
                           >
                             {showPassword ? (
-                              <EyeOff size={16} />
+                              <EyeOff size={15} />
                             ) : (
-                              <Eye size={16} />
+                              <Eye size={15} />
                             )}
-                          </button>
+                          </Button>
                         </div>
                       </div>
 
@@ -1398,7 +1399,7 @@ export default function Login() {
                               onChange={(e) =>
                                 setConfirmPasswordInput(e.target.value)
                               }
-                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all duration-200 bg-white"
+                              className="h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-[13.5px] border-slate-200/90 rounded-lg focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all duration-200 bg-white"
                             />
                           </div>
                         </div>
@@ -1522,7 +1523,6 @@ export default function Login() {
                         id="remember"
                         checked={rememberMe}
                         onCheckedChange={(v) => setRememberMe(!!v)}
-                        className="size-4.5 rounded-lg border-slate-200 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-all duration-300"
                       />
                       <Label
                         htmlFor="remember"
@@ -1575,11 +1575,12 @@ export default function Login() {
                     <Button
                       onClick={handleLogin}
                       disabled={(!selected && !emailInput) || loading}
+                      size="lg"
                       className={cn(
-                        "relative w-full h-14 rounded-[22px] text-[15px] font-black tracking-tight transition-all duration-500 group overflow-hidden",
-                        (selected || emailInput) && !loading
-                          ? "bg-primary hover:bg-[var(--primary)]/90 text-white shadow-[0_20px_40px_-12px_rgba(10,37,64,0.3)]"
-                          : "bg-slate-100 text-slate-400 cursor-not-allowed shadow-none",
+                        "relative w-full h-12 rounded-lg text-sm font-bold tracking-tight transition-all group overflow-hidden",
+                        (!selected && !emailInput) || loading
+                          ? "bg-muted text-muted-foreground"
+                          : "bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm",
                       )}
                     >
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shimmer" />
@@ -1616,17 +1617,19 @@ export default function Login() {
                   </div>
 
                   {/* ── Google Sign In / Sign Up Button ── */}
-                  <button
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="lg"
                     onClick={handleGoogleAuth}
                     disabled={googleLoading}
-                    className="w-full h-13 px-4 rounded-[20px] border border-slate-200 bg-white hover:bg-slate-50/80 active:bg-slate-100/90 text-slate-700 font-bold text-[14px] shadow-sm hover:shadow transition-all duration-200 flex items-center justify-center gap-3 group disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full h-11 font-semibold text-sm gap-2.5"
                   >
                     {googleLoading ? (
-                      <ButtonLoader className="text-slate-600" />
+                      <ButtonLoader className="text-muted-foreground" />
                     ) : (
                       <svg
-                        className="w-5 h-5 flex-shrink-0"
+                        className="w-5 h-5 shrink-0"
                         viewBox="0 0 24 24"
                       >
                         <path
@@ -1654,7 +1657,7 @@ export default function Login() {
                           ? "Sign up with Google"
                           : "Sign in with Google"}
                     </span>
-                  </button>
+                  </Button>
 
                   {/* ── Demo Portals (Sign In Only) ── */}
                   {authMode === "signin" && (
@@ -1723,24 +1726,25 @@ export default function Login() {
                             bg: "bg-emerald-50",
                           },
                         ].map((demo) => (
-                          <button
+                          <Button
                             key={`${demo.portalType}-${demo.role}`}
                             type="button"
+                            variant="outline"
                             onClick={() => {
                               login(demo.role, demo.portalType);
                               navigate(demo.path);
                             }}
-                            className="flex items-center gap-2.5 p-3 rounded-[16px] border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-primary/20 hover:shadow-sm transition-all duration-200 text-left group"
+                            className="h-auto justify-start gap-2.5 p-2.5 text-left group"
                           >
                             <div
-                              className={`h-7 w-7 rounded-xl ${demo.bg} ${demo.color} flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform`}
+                              className={`h-7 w-7 rounded-lg ${demo.bg} ${demo.color} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform`}
                             >
                               {demo.icon}
                             </div>
-                            <span className="text-[11px] font-bold text-slate-600 group-hover:text-slate-900 leading-tight">
+                            <span className="text-[11px] font-bold leading-tight">
                               {demo.label}
                             </span>
-                          </button>
+                          </Button>
                         ))}
                       </div>
                     </div>

@@ -51,7 +51,7 @@ export function StampedFeeReceiptModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl w-[94vw] p-0 overflow-hidden bg-slate-100 border border-slate-200 rounded-3xl text-slate-900 max-h-[92vh] flex flex-col shadow-2xl">
+      <DialogContent className="max-w-2xl w-[94vw] p-0 overflow-hidden bg-slate-100 text-slate-900 max-h-[92vh] flex flex-col">
         {/* Screen Controls Header */}
         <div className="p-4 bg-white border-b border-slate-200 flex items-center justify-between shrink-0 print:hidden">
           <div className="flex items-center gap-2">

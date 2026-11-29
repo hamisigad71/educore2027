@@ -42,7 +42,7 @@ export default function CanteenInventory() {
           { label: "Low Stock", val: "3", icon: TrendingDown, color: "text-amber-600", bg: "bg-amber-50" },
           { label: "Critical", val: "2", icon: AlertCircle, color: "text-rose-600", bg: "bg-rose-50" },
         ].map((s) => (
-          <Card key={s.label} className="shadow-sm border-slate-200/80">
+          <Card key={s.label}>
             <CardContent className="p-5">
               <div className="flex items-center gap-3 mb-3">
                 <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center", s.bg)}>
@@ -56,7 +56,7 @@ export default function CanteenInventory() {
         ))}
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardHeader className="p-0">
           <div className="px-6 pt-5 pb-4">
             <CardTitle className="text-base font-bold text-slate-900 leading-none">Current Stock Levels</CardTitle>

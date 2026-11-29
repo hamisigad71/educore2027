@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { getPosts, PostItem, createPost, uploadPostImage, deletePost } from '@/lib/api';
 import { PostCard } from './PostCard';
-import { Send, Image as ImageIcon } from 'lucide-react';
+import { Send, Image as ImageIcon, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 import { useAuth } from "@/context/AuthContext";
 
 export function PostsFeed({ className }: { className?: string }) {
@@ -28,19 +32,16 @@ export function PostsFeed({ className }: { className?: string }) {
     fetchPosts();
   }, []);
 
-  // Called by CreatePostWidget after a post is saved — prepend optimistically
   const handlePostCreated = (newPost: PostItem) => {
     setPosts(prev => [newPost, ...prev]);
   };
 
   const handlePostDeleted = async (id: string) => {
-    // Optimistic delete
     setPosts(prev => prev.filter(p => p.id !== id));
     try {
       await deletePost(id);
     } catch (e) {
       console.error("Failed to delete post", e);
-      // Revert if needed (simplified here)
     }
   };
 
@@ -48,7 +49,7 @@ export function PostsFeed({ className }: { className?: string }) {
     return (
       <div className={cn("flex flex-col space-y-4 animate-pulse", className)}>
         {[1, 2].map((i) => (
-          <div key={i} className="bg-gray-100 h-96 w-full rounded-3xl" />
+          <Card key={i} className="h-72 bg-muted/50" />
         ))}
       </div>
     );
@@ -58,20 +59,19 @@ export function PostsFeed({ className }: { className?: string }) {
     <div className={cn("max-w-xl mx-auto flex flex-col w-full", className)}>
       {isAdmin && <CreatePostWidget onPostCreated={handlePostCreated} />}
       {posts.map(post => (
-        <PostCard 
-          key={post.id} 
-          post={post} 
+        <PostCard
+          key={post.id}
+          post={post}
           isAdmin={isAdmin}
           onDelete={handlePostDeleted}
         />
       ))}
-      <div className="py-8 text-center text-sm text-gray-400 font-medium">
+      <div className="py-8 text-center text-sm text-muted-foreground font-medium">
         You are all caught up!
       </div>
     </div>
   );
 }
-
 
 export function CreatePostWidget({ onPostCreated }: { onPostCreated?: (post: PostItem) => void }) {
   const [content, setContent] = useState('');
@@ -85,7 +85,6 @@ export function CreatePostWidget({ onPostCreated }: { onPostCreated?: (post: Pos
     const file = e.target.files?.[0];
     if (!file) return;
     setImageFile(file);
-    // Show a local base64 preview instantly — upload happens on submit
     const reader = new FileReader();
     reader.onloadend = () => setImagePreview(reader.result as string);
     reader.readAsDataURL(file);
@@ -103,7 +102,6 @@ export function CreatePostWidget({ onPostCreated }: { onPostCreated?: (post: Pos
 
     setSubmitting(true);
     try {
-      // Upload image to Supabase Storage first to get a persistent public URL
       let finalImageUrl: string | undefined;
       if (imageFile) {
         setUploading(true);
@@ -122,7 +120,7 @@ export function CreatePostWidget({ onPostCreated }: { onPostCreated?: (post: Pos
       setImagePreview(null);
       if (fileInputRef.current) fileInputRef.current.value = '';
       onPostCreated?.(newPost);
-    } catch(err) {
+    } catch (err) {
       console.error(err);
       setUploading(false);
     } finally {
@@ -131,35 +129,37 @@ export function CreatePostWidget({ onPostCreated }: { onPostCreated?: (post: Pos
   };
 
   return (
-    <div className="bg-white border border-gray-100 rounded-3xl shadow-sm p-4 mb-6 max-w-xl mx-auto w-full transition-all">
-      <div className="flex space-x-3">
-        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex-shrink-0 flex items-center justify-center text-white font-bold text-sm shadow-inner">
-          SA
-        </div>
-        <form onSubmit={handleSubmit} className="flex-1 flex flex-col">
-          <textarea
+    <Card className="mb-6 max-w-xl mx-auto w-full">
+      <CardContent className="flex gap-3">
+        <Avatar size="lg">
+          <AvatarFallback className="bg-primary text-primary-foreground font-semibold text-xs">
+            SA
+          </AvatarFallback>
+        </Avatar>
+        <form onSubmit={handleSubmit} className="flex-1 flex flex-col gap-3">
+          <Textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Share an update or announcement..."
-            className="w-full bg-transparent resize-none outline-none text-gray-800 placeholder:text-gray-400 pt-2 min-h-[60px]"
+            className="resize-none border-0 bg-muted/40 focus-visible:ring-1"
           />
 
-          {/* Image preview */}
           {imagePreview && (
-            <div className="mt-2 relative w-full rounded-2xl overflow-hidden border border-gray-100">
+            <div className="relative w-full rounded-lg overflow-hidden border border-border">
               <img src={imagePreview} alt="Preview" className="w-full max-h-56 object-cover" />
-              <button
+              <Button
                 type="button"
+                size="icon-xs"
+                variant="secondary"
                 onClick={removeImage}
-                className="absolute top-2 right-2 bg-black/50 hover:bg-black/70 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold transition-colors"
+                className="absolute top-2 right-2 rounded-full"
               >
-                ✕
-              </button>
+                <X className="size-3.5" />
+              </Button>
             </div>
           )}
 
-          {/* Hidden file input */}
-          <input
+          <Input
             ref={fileInputRef}
             type="file"
             accept="image/*"
@@ -167,28 +167,29 @@ export function CreatePostWidget({ onPostCreated }: { onPostCreated?: (post: Pos
             onChange={handleImageChange}
           />
 
-          <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-50">
-            <button
+          <div className="flex items-center justify-between pt-2 border-t border-border/60">
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-sm"
               onClick={() => fileInputRef.current?.click()}
               title="Upload image"
-              className={cn("p-2 rounded-full transition-colors", imagePreview ? "bg-indigo-50 text-indigo-600" : "text-gray-400 hover:bg-gray-50")}
+              className={cn(imagePreview ? "text-primary bg-primary/10" : "text-muted-foreground")}
             >
-              <ImageIcon className="w-5 h-5" />
-            </button>
-            
-            <Button 
-              type="submit" 
+              <ImageIcon className="size-4" />
+            </Button>
+
+            <Button
+              type="submit"
               disabled={submitting || (!content.trim() && !imageFile)}
-              className="rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 shadow-sm"
               size="sm"
             >
               {uploading ? 'Uploading…' : submitting ? 'Posting…' : 'Post'}
-              {!submitting && <Send className="w-4 h-4 ml-2 -mr-1" />}
+              {!submitting && <Send className="size-3.5" data-icon="inline-end" />}
             </Button>
           </div>
         </form>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 }

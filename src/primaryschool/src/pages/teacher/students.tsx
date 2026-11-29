@@ -69,7 +69,7 @@ export default function TeacherStudents() {
         subtitle={`Tracking ${students.length} students across your assigned classes`} 
       />
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardHeader className="p-0 border-b border-slate-50">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 pt-5 pb-4">
             <div>
@@ -150,9 +150,7 @@ export default function TeacherStudents() {
                           <div className="flex justify-between items-center text-[9px] font-bold">
                             <span className={cn((att < 75) ? "text-rose-500" : "text-slate-400")}>{att}%</span>
                           </div>
-                          <Progress value={att} className={cn("h-1 bg-slate-100", 
-                            (att < 75) ? "[&>div]:bg-rose-500" : "[&>div]:bg-indigo-500"
-                          )} />
+                          <Progress value={att} className="h-1 bg-slate-100" indicatorClassName={(att < 75) ? "bg-rose-500" : "bg-indigo-500"} />
                        </div>
                     </TableCell>
 

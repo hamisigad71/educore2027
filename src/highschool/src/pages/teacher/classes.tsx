@@ -31,7 +31,7 @@ export default function TeacherClasses() {
 
       <div className="grid gap-6 md:grid-cols-2">
         {classData.map((c, i) => (
-          <Card key={i} className="shadow-sm border-slate-200/80 hover:border-indigo-200 transition-all group overflow-hidden">
+          <Card key={i} className="hover:border-indigo-200 transition-all group overflow-hidden">
             <CardContent className="p-0">
                <div className="p-6">
                 <div className="flex items-start justify-between mb-4">

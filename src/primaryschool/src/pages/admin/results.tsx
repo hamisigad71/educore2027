@@ -85,7 +85,7 @@ export default function AdminResults() {
           { label: "Students Indexed", val: list.length, sub: "Verified for Term 2", icon: Star, color: "bg-emerald-50 text-emerald-600 border-emerald-100" },
           { label: "Target Growth", val: "80.0%", sub: "End of year goal", icon: TrendingUp, color: "bg-purple-50 text-purple-600 border-purple-100" },
         ].map((item, i) => (
-          <Card key={i} className="shadow-sm border-slate-200/80 group overflow-hidden">
+          <Card key={i} className="group overflow-hidden">
             <CardContent className="p-5">
               <div className="flex items-center justify-between mb-4">
                 <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center border transition-all group-hover:scale-105", item.color)}>
@@ -134,7 +134,7 @@ export default function AdminResults() {
          </div>
       </div>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
              <Table>
@@ -180,10 +180,7 @@ export default function AdminResults() {
                          </TableCell>
                          <TableCell className="py-4">
                             <div className="w-32">
-                               <Progress value={s.performance} className={cn(
-                                  "h-1 bg-slate-50 shadow-inner [&>div]:transition-all",
-                                  s.performance >= 80 ? "[&>div]:bg-emerald-500" : "[&>div]:bg-indigo-500"
-                               )} />
+                               <Progress value={s.performance} className="h-1 bg-slate-50" indicatorClassName={cn("transition-all", s.performance >= 80 ? "bg-emerald-500" : "bg-indigo-500")} />
                             </div>
                          </TableCell>
                          <TableCell className="pr-6 py-4 text-right">

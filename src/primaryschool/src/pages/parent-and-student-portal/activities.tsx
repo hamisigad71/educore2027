@@ -2,6 +2,7 @@ import { FeatureHeader } from "@/components/portal/FeatureHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { 
   Trophy, Music, Palette, Code, 
@@ -41,7 +42,7 @@ export default function PortalActivities() {
            { label: "Arts", icon: Palette, count: 10, color: "text-rose-600", bg: "bg-rose-50" },
            { label: "Drama", icon: Users, count: 4, color: "text-violet-600", bg: "bg-violet-50" },
          ].map((cat) => (
-           <Card key={cat.label} className="border-slate-200/60 shadow-soft bg-white/50 backdrop-blur-sm rounded-[24px] group hover:bg-white hover:shadow-xl transition-all duration-300">
+           <Card key={cat.label} className="group hover:bg-white transition-all duration-300">
               <CardContent className="p-5 text-center">
                  <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center mx-auto mb-3 transition-transform group-hover:scale-110", cat.bg)}>
                     <cat.icon className={cn("size-6", cat.color)} />
@@ -60,8 +61,8 @@ export default function PortalActivities() {
                <h4 className="text-[13px] font-bold text-slate-400 uppercase tracking-widest">Ongoing Activities</h4>
                <div className="flex items-center gap-4">
                   <div className="relative">
-                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3 text-slate-400" />
-                     <input type="text" placeholder="Search..." className="bg-white border border-slate-200 rounded-xl pl-8 pr-4 py-1.5 text-[11px] font-medium w-48 outline-none focus:border-indigo-300" />
+                     <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground z-10" />
+                     <Input type="text" placeholder="Search..." className="h-8 pl-8 pr-3 text-xs w-48 bg-background" />
                   </div>
                   <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-slate-400">
                      <Filter size={14} />
@@ -71,7 +72,7 @@ export default function PortalActivities() {
 
             <div className="grid gap-6 md:grid-cols-2">
                {ACTIVITIES.map((act) => (
-                  <Card key={act.id} className="border-slate-200/60 shadow-soft bg-white rounded-[32px] overflow-hidden group hover:shadow-xl transition-all duration-500">
+                  <Card key={act.id} className="overflow-hidden group transition-all duration-500">
                      <CardContent className="p-0">
                         <div className="h-44 w-full relative overflow-hidden">
                            <img src={act.image} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" alt={act.name} />
@@ -119,7 +120,7 @@ export default function PortalActivities() {
 
          {/* Achievements / Highlights */}
          <div className="w-full lg:w-80 space-y-6">
-            <Card className="border-indigo-100 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white rounded-[32px] overflow-hidden p-8 shadow-2xl shadow-indigo-200/40">
+            <Card className="border-indigo-100 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white overflow-hidden p-8">
                <Award className="size-8 text-indigo-200 mb-6" />
                <h4 className="text-xl font-medium tracking-tight mb-4">Achievements</h4>
                <div className="space-y-6">

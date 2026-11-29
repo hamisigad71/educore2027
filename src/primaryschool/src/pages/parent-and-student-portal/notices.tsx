@@ -48,19 +48,16 @@ export default function PortalNotices() {
               { id: "all", label: "All Notices", icon: Bell },
               { id: "important", label: "Important", icon: AlertCircle },
             ].map(tab => (
-              <button
+              <Button
                 key={tab.id}
+                type="button"
+                variant={activeFilter === tab.id ? "default" : "ghost"}
                 onClick={() => setActiveFilter(tab.id)}
-                className={cn(
-                  "flex items-center gap-2 px-6 py-2 rounded-xl text-sm font-medium transition-all duration-300",
-                  activeFilter === tab.id 
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-100" 
-                    : "text-slate-500 hover:text-slate-900"
-                )}
+                className="gap-2 px-5"
               >
                 <tab.icon className="size-4" />
                 {tab.label}
-              </button>
+              </Button>
             ))}
          </div>
          <p className="hidden md:block text-[10px] font-bold text-slate-400 uppercase tracking-widest">{filtered.length} Announcements Found</p>
@@ -75,7 +72,7 @@ export default function PortalNotices() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <Card className="border-slate-200/60 shadow-soft bg-white hover:shadow-xl hover:shadow-slate-200/40 transition-all duration-500 rounded-[32px] overflow-hidden group">
+              <Card className="transition-all duration-500 overflow-hidden group">
                  <CardContent className="p-0">
                     <div className="p-8 lg:p-10 flex flex-col lg:flex-row gap-8">
                        {/* Date/Status Info */}

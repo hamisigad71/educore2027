@@ -50,7 +50,7 @@ const AssignmentsPage = () => {
           { label: "Marking Pending", val: "18", color: "bg-amber-500" },
           { label: "Overdue", val: "2", color: "bg-rose-500" },
         ].map((stat, i) => (
-          <Card key={i} className="border-none shadow-sm group hover:scale-[1.02] transition-transform duration-300">
+          <Card key={i} className="group hover:scale-[1.02] transition-transform duration-300">
             <CardContent className="pt-6">
                <div className="flex justify-between items-start">
                  <div>
@@ -74,7 +74,7 @@ const AssignmentsPage = () => {
         {activeAssignments.map((task, i) => {
           const progressVal = (task.submissions / task.total) * 100;
           return (
-            <Card key={i} className="border-slate-100 hover:shadow-md transition-all duration-300 overflow-hidden group">
+            <Card key={i} className="transition-all duration-300 overflow-hidden group">
               <CardContent className="p-0">
                 <div className="flex flex-col md:flex-row md:items-center">
                   <div className="p-6 flex-1 space-y-4">

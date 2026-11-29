@@ -137,7 +137,7 @@ export default function GateExeatPage() {
           { label: "Returned & Logged", val: exeats.filter(e => e.status === "returned").length, color: "text-emerald-600 bg-emerald-50" },
           { label: "Overdue Alerts", val: "0", color: "text-rose-600 bg-rose-50" },
         ].map((item, i) => (
-          <Card key={i} className="border-slate-200/80 shadow-sm bg-white rounded-2xl">
+          <Card key={i}>
             <CardContent className="p-4 sm:p-5">
               <span className={cn("text-xs font-bold px-2 py-1 rounded-lg", item.color)}>{item.label}</span>
               <p className="text-2xl font-black text-slate-900 mt-2">{item.val}</p>
@@ -147,7 +147,7 @@ export default function GateExeatPage() {
       </div>
 
       {/* Exeat List */}
-      <Card className="border-slate-200 shadow-sm bg-white rounded-3xl overflow-hidden">
+      <Card className="overflow-hidden">
         <CardHeader className="p-5 border-b border-slate-100 flex flex-row items-center justify-between">
           <div>
             <CardTitle className="text-base font-black text-slate-900">Active Gate Pass Clearance Ledger</CardTitle>

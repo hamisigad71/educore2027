@@ -124,15 +124,15 @@ export default function PortalProfile() {
 
         {/* ── LEFT: Profile Card ─────────────────────────────────── */}
         <div className="lg:col-span-1 space-y-5">
-          <Card className="shadow-sm border-slate-200/80 overflow-hidden">
+          <Card className="overflow-hidden">
             {/* Cover */}
             <div className="h-24 bg-gradient-to-r from-indigo-500/80 to-violet-500/80 relative overflow-hidden">
               <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-white/20" />
               <div className="absolute -bottom-4 left-8 w-20 h-20 rounded-full bg-indigo-400/20" />
               {/* Edit cover button */}
-              <button className="absolute top-3 right-3 h-7 w-7 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors">
-                <Pencil size={12} className="text-white" />
-              </button>
+              <Button variant="ghost" size="icon-xs" className="absolute top-3 right-3 bg-white/20 hover:bg-white/30 text-white">
+                <Pencil size={12} />
+              </Button>
             </div>
 
             <CardContent className="px-5 pb-5 -mt-10">
@@ -170,7 +170,7 @@ export default function PortalProfile() {
                     <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Profile completeness</span>
                     <span className="text-[11px] font-semibold text-indigo-600">{profileCompleteness}%</span>
                   </div>
-                  <Progress value={profileCompleteness} className="h-1.5 bg-slate-200 [&>div]:bg-indigo-500" />
+                  <Progress value={profileCompleteness} className="h-1.5 bg-slate-200" indicatorClassName="bg-indigo-500" />
                   <p className="text-[10px] text-slate-400 mt-1.5">Add emergency contact to reach 100%</p>
                 </div>
               </div>
@@ -203,7 +203,7 @@ export default function PortalProfile() {
           </Card>
 
           {/* Academic snapshot */}
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardContent className="p-4">
               <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-3">Academic Snapshot</p>
               <div className="space-y-3">
@@ -217,7 +217,7 @@ export default function PortalProfile() {
                       <span className="text-[11px] text-slate-600 font-medium">{s.label}</span>
                       <span className="text-[11px] font-semibold text-slate-700">{s.value}</span>
                     </div>
-                    <Progress value={s.pct} className={cn("h-1.5 bg-slate-100", `[&>div]:${s.color}`)} />
+                    <Progress value={s.pct} className="h-1.5 bg-slate-100" indicatorClassName={s.color} />
                   </div>
                 ))}
               </div>
@@ -229,7 +229,7 @@ export default function PortalProfile() {
         <div className="lg:col-span-2 space-y-5">
 
           {/* Background Information */}
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardHeader className="px-6 pt-5 pb-4 border-b border-slate-100">
               <CardTitle className="text-base font-semibold text-slate-900">Background Information</CardTitle>
               <CardDescription className="text-sm text-slate-500 mt-0.5">
@@ -249,7 +249,7 @@ export default function PortalProfile() {
           </Card>
 
           {/* Account Security */}
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardHeader className="px-6 pt-5 pb-4 border-b border-slate-100">
               <CardTitle className="text-base font-semibold text-slate-900">Account Security</CardTitle>
               <CardDescription className="text-sm text-slate-500 mt-0.5">
@@ -309,7 +309,7 @@ export default function PortalProfile() {
           </Card>
 
           {/* Recent Activity */}
-          <Card className="shadow-sm border-slate-200/80">
+          <Card>
             <CardHeader className="px-6 pt-5 pb-4 border-b border-slate-100">
               <div className="flex items-center justify-between">
                 <div>
@@ -357,10 +357,10 @@ export default function PortalProfile() {
               <div className="relative">
                 <Input type={showPwd ? "text" : "password"} placeholder="••••••••"
                   className="h-9 text-sm border-slate-200 pr-10 focus-visible:ring-indigo-500/20 focus-visible:border-indigo-400" />
-                <button onClick={() => setShowPwd(v => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                <Button type="button" variant="ghost" size="icon-xs" onClick={() => setShowPwd(v => !v)}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                   {showPwd ? <EyeOff size={14} /> : <Eye size={14} />}
-                </button>
+                </Button>
               </div>
             </div>
             <div className="space-y-1.5">

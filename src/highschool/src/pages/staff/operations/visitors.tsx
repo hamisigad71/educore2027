@@ -37,7 +37,7 @@ export default function OperationsVisitors() {
         }
       />
       
-      <Card className="shadow-sm border-emerald-200/80 bg-emerald-50/30">
+      <Card className="border-emerald-200/80 bg-emerald-50/30">
          <CardContent className="p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
                <ShieldCheck size={24} className="text-emerald-600"/>
@@ -52,7 +52,7 @@ export default function OperationsVisitors() {
          </CardContent>
       </Card>
 
-      <Card className="shadow-sm border-slate-200/80">
+      <Card>
         <CardHeader className="p-0">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 pt-5 pb-4">
              <div>

@@ -62,7 +62,7 @@ export default function OperationsPortal() {
         {/* Security Tab */}
         <TabsContent value="security" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <Card className="lg:col-span-2 shadow-sm border-slate-200/80">
+            <Card className="lg:col-span-2">
               <CardHeader className="p-0">
                 <div className="flex items-center justify-between px-6 pt-5 pb-4">
                   <div>
@@ -118,7 +118,7 @@ export default function OperationsPortal() {
             </Card>
 
             <div className="space-y-6">
-              <Card className="shadow-sm border-slate-200/80">
+              <Card>
                 <CardHeader>
                   <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
                     <Shield size={16} className="text-indigo-600" /> Security Checkpoints
@@ -143,7 +143,7 @@ export default function OperationsPortal() {
                 </CardContent>
               </Card>
 
-              <Card className="shadow-sm border-slate-200/80 bg-slate-900 text-white p-5 overflow-hidden group">
+              <Card className="bg-slate-900 text-white p-5 overflow-hidden group">
                  <div className="relative z-10 space-y-3">
                     <div className="flex items-center gap-2">
                        <AlertCircle size={16} className="text-amber-400" />
@@ -163,7 +163,7 @@ export default function OperationsPortal() {
         {/* Maintenance Tab */}
         <TabsContent value="maintenance" className="space-y-6">
            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 text-center lg:text-left">
-              <Card className="lg:col-span-2 shadow-sm border-slate-200/80">
+              <Card className="lg:col-span-2">
                 <CardHeader className="px-6 pt-5 pb-4">
                    <div className="flex items-center justify-between">
                      <div>
@@ -207,7 +207,7 @@ export default function OperationsPortal() {
               </Card>
 
               <div className="space-y-6">
-                 <Card className="shadow-sm border-slate-200/80">
+                 <Card>
                    <CardHeader>
                       <CardTitle className="text-sm font-bold text-slate-900 border-l-2 border-amber-500 pl-3">Maintenance Stats</CardTitle>
                    </CardHeader>
@@ -216,7 +216,7 @@ export default function OperationsPortal() {
                          <span className="text-xs font-bold text-slate-700">Monthly Completion</span>
                          <span className="text-xl font-bold text-slate-900">82%</span>
                       </div>
-                      <Progress value={82} className="h-2 bg-slate-100 [&>div]:bg-amber-500 rounded-full" />
+                      <Progress value={82} className="h-2 bg-slate-100" indicatorClassName="bg-amber-500" />
                       <div className="grid grid-cols-2 gap-3 pt-2">
                          <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
                             <p className="text-lg font-bold text-slate-900">12</p>
@@ -237,7 +237,7 @@ export default function OperationsPortal() {
         <TabsContent value="transport" className="space-y-6">
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
              {transportSeed.map((route) => (
-               <Card key={route.id} className="shadow-sm border-slate-200/80 hover:border-indigo-200 transition-colors group">
+               <Card key={route.id} className="hover:border-indigo-200 transition-colors group">
                  <CardContent className="p-6">
                    <div className="flex items-center justify-between mb-4">
                      <div className="h-10 w-10 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center group-hover:bg-indigo-50 group-hover:border-indigo-100 transition-all">

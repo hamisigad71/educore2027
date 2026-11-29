@@ -33,7 +33,7 @@ function TeacherStatCard({
   icon: any; sparkData: number[];
 }) {
   return (
-    <Card className="shadow-sm border-border/50">
+    <Card>
       <CardContent className="p-3.5 sm:p-5">
         <div className="flex items-center justify-between mb-3 sm:mb-4">
           <div className={cn("h-8 w-8 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl flex items-center justify-center border", color)}>
@@ -136,7 +136,7 @@ export default function TeacherDashboard() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Row 1, Col 1-2: Performance Trend */}
-        <Card className="lg:col-span-2 shadow-sm border-border/50">
+        <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between px-6 py-5 border-b border-secondary/50">
             <div>
               <CardTitle className="text-base font-semibold">Student Performance Trend</CardTitle>
@@ -153,7 +153,7 @@ export default function TeacherDashboard() {
         </Card>
 
         {/* Quick Actions */}
-        <Card className="shadow-sm border-border/50 overflow-hidden h-fit">
+        <Card className="overflow-hidden h-fit">
           <CardHeader className="px-6 py-5 border-b border-secondary/50">
             <CardTitle className="text-base font-semibold">Instant Actions</CardTitle>
             <CardDescription className="text-xs text-muted-foreground">Common administrative tasks</CardDescription>
@@ -165,26 +165,24 @@ export default function TeacherDashboard() {
               { label: "Performance Reports", icon: TrendingUp, desc: "Download analytics", color: "text-amber-600", bg: "bg-amber-50" },
               { label: "Message Parents", icon: MessageSquare, desc: "Send SMS or Email", color: "text-purple-600", bg: "bg-purple-50" },
             ].map((a, i) => (
-              <button key={i} className="flex items-center justify-between p-3 rounded-[20px] border border-secondary/50 bg-card hover:bg-secondary/30 hover:border-primary/20 hover:shadow-sm transition-all text-left group">
-                <div className="flex items-center gap-4">
-                  <div className={cn("h-11 w-11 rounded-[14px] flex items-center justify-center shrink-0 border border-transparent group-hover:border-white transition-all shadow-sm", a.bg)}>
-                    <a.icon size={20} className={a.color} />
+              <Button key={i} type="button" variant="outline" className="h-auto justify-between p-3 text-left group">
+                <div className="flex items-center gap-3.5">
+                  <div className={cn("h-10 w-10 rounded-lg flex items-center justify-center shrink-0", a.bg)}>
+                    <a.icon size={18} className={a.color} />
                   </div>
                   <div>
-                    <p className="text-[14px] font-bold text-foreground group-hover:text-primary transition-colors leading-tight">{a.label}</p>
-                    <p className="text-[10px] text-muted-foreground font-medium mt-1">{a.desc}</p>
+                    <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors leading-tight">{a.label}</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">{a.desc}</p>
                   </div>
                 </div>
-                <div className="h-8 w-8 rounded-full flex items-center justify-center group-hover:bg-card shadow-transparent group-hover:shadow-soft transition-all">
-                  <ChevronRight size={14} className="text-muted-foreground/40 group-hover:text-primary transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </button>
+                <ChevronRight size={14} className="text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-0.5" />
+              </Button>
             ))}
           </CardContent>
         </Card>
 
         {/* Row 2, Col 1-2: Today's lessons */}
-        <Card className="lg:col-span-2 shadow-sm border-border/50">
+        <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between px-6 py-5 border-b border-secondary/50">
             <div>
               <CardTitle className="text-base font-semibold">Today's Schedule</CardTitle>
@@ -228,7 +226,7 @@ export default function TeacherDashboard() {
         </Card>
 
         {/* Attendance Heatmap */}
-        <Card className="shadow-sm border-border/50">
+        <Card>
           <CardHeader className="px-6 py-5 border-b border-secondary/50">
             <CardTitle className="text-base font-semibold">EduCore Features</CardTitle>
             <CardDescription className="text-xs text-muted-foreground">Discover what's new in the portal</CardDescription>
@@ -254,7 +252,7 @@ export default function TeacherDashboard() {
         </Card>
 
         {/* Row 3: Notices, Assessments, Tasks */}
-        <Card className="shadow-sm border-border/50">
+        <Card>
           <CardHeader className="px-6 py-5 border-b border-secondary/50">
             <CardTitle className="text-base font-semibold">Department Notices</CardTitle>
             <CardDescription className="text-xs text-muted-foreground">From Math & Science</CardDescription>
@@ -275,7 +273,7 @@ export default function TeacherDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm border-border/50">
+        <Card>
           <CardHeader className="px-6 py-5 border-b border-secondary/50">
             <CardTitle className="text-base font-semibold">Upcoming Assessments</CardTitle>
             <CardDescription className="text-xs text-muted-foreground">Next 14 days</CardDescription>
@@ -301,7 +299,7 @@ export default function TeacherDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm border-border/50">
+        <Card>
           <CardHeader className="px-6 py-5 border-b border-secondary/50">
             <CardTitle className="text-base font-semibold">Administrative Tasks</CardTitle>
             <CardDescription className="text-xs text-muted-foreground">Weekly chores</CardDescription>
