@@ -1,25 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { LogoFull } from "../components/Logo";
-import { ArrowRight, ShieldCheck, Check } from "lucide-react";
+import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 
-const fadeUp: any = {
-  hidden: { opacity: 0, y: 18 },
-  visible: (delay: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] },
-  }),
-};
-
-const TRUST_METRICS = [
+const TRUST_STATS = [
   { value: "1,500+", label: "Schools" },
   { value: "500k+", label: "Learners" },
   { value: "99.9%", label: "Uptime" },
 ];
 
-const HIGHLIGHTS = [
+const FEATURES = [
   "Staff & Learner Records",
   "Automated Timetabling",
   "CBC & KCSE Gradebooks",
@@ -28,165 +18,146 @@ const HIGHLIGHTS = [
 
 export default function WelcomeScreen() {
   return (
-    <div className="md:hidden flex flex-col min-h-[100dvh] bg-[#F8FAFC] text-slate-800 antialiased selection:bg-[#0A2540]/10 selection:text-[#0A2540]">
-      
-      {/* ─── TOP HERO WITH PROFESSIONAL PHOTOGRAPHY ───────────────── */}
-      <div className="relative w-full h-[54dvh] min-h-[340px] max-h-[460px] flex flex-col justify-between p-5 overflow-hidden">
-        {/* Background Image with Deep Gradient Shroud */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/mobile-hero-bg.jpg')" }}
+    <div className="md:hidden flex flex-col min-h-[100dvh] bg-white text-slate-900">
+      {/* ─── TOP EDITORIAL HERO ─────────────────────────────────────────── */}
+      <header className="relative flex-1 min-h-[54dvh] flex flex-col justify-between overflow-hidden bg-[#0A2540]">
+        <img
+          src="/mobile-hero-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-top"
         />
-        {/* Multilayered high-contrast gradient so text pops with crisp legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540] via-[#0A2540]/75 to-[#061628]/45 pointer-events-none" />
 
-        {/* Top Floating Brand Pill */}
-        <motion.div 
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={0.05}
-          className="relative z-10 flex items-center justify-between"
-        >
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 shadow-sm">
-            <div className="h-5 w-5 rounded-full bg-white/20 p-1 flex items-center justify-center">
-              <img src="/favicon.png" alt="EduCore" className="h-full w-full object-contain" />
+        {/* Directional navy scrim keeps classroom faces visible above and text crisp below */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(10,37,64,0.62) 0%, rgba(10,37,64,0.22) 24%, rgba(10,37,64,0.12) 42%, rgba(10,37,64,0.82) 72%, #0A2540 100%)",
+          }}
+        />
+
+        {/* Top bar */}
+        <div className="relative z-10 flex items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
+          <div className="flex items-center gap-2.5">
+            <div className="h-8 w-8 rounded-lg bg-white/95 shadow-sm overflow-hidden flex items-start justify-center shrink-0">
+              <img
+                src="/logo.png"
+                alt=""
+                aria-hidden="true"
+                className="w-[168%] max-w-none -mt-[12%]"
+              />
             </div>
-            <span className="text-[12px] font-black tracking-tight text-white flex items-center gap-1">
-              EduCore <span className="text-emerald-400 text-[10px]">●</span>
+            <span className="text-[15px] font-bold tracking-tight text-white drop-shadow-sm">
+              EduCore
             </span>
           </div>
 
-          <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-bold text-emerald-300">
-            <ShieldCheck size={11} className="text-emerald-400" />
-            <span>MOE Compliant</span>
-          </div>
-        </motion.div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A2540]/55 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md border border-white/15">
+            <ShieldCheck size={12} className="text-emerald-300 shrink-0" aria-hidden="true" />
+            MOE Compliant
+          </span>
+        </div>
 
-        {/* Hero Headline & Subtitle */}
+        {/* Bottom-anchored hero copy */}
         <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={0.15}
-          className="relative z-10 text-center px-1 mb-2"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 px-6 pb-11 pt-24"
         >
-          <h1 className="text-[1.85rem] xs:text-[2.1rem] font-black text-white leading-[1.12] tracking-tight">
-            Manage your school<br />
-            <span className="text-emerald-300">
+          <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight text-white">
+            Manage your school
+            <br />
+            <span
+              className="italic font-normal text-emerald-300"
+              style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
+            >
               with absolute clarity.
             </span>
           </h1>
 
-          <p className="mt-2.5 text-[12.5px] text-indigo-100/85 font-normal leading-relaxed max-w-[290px] mx-auto">
-            Fee reconciliation, CBC rubrics, timetables & real-time guardian updates.
+          <p className="mt-3 max-w-[300px] text-[13.5px] leading-relaxed text-slate-200/90">
+            Fees, CBC &amp; KCSE gradebooks, timetables, and guardian updates — in one place.
           </p>
 
-          {/* Social Proof Pill Bar */}
-          <div className="mt-4 inline-flex items-center justify-center gap-2.5 px-3 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/10">
-            {TRUST_METRICS.map((item, i) => (
-              <React.Fragment key={item.label}>
-                <div className="flex items-center gap-1">
-                  <span className="text-[11px] font-black text-white">{item.value}</span>
-                  <span className="text-[10px] font-medium text-indigo-200/70">{item.label}</span>
+          <div className="mt-5 flex items-center gap-3.5 text-[11.5px]">
+            {TRUST_STATS.map((stat, i) => (
+              <React.Fragment key={stat.label}>
+                <div className="flex items-baseline gap-1 whitespace-nowrap">
+                  <span className="font-semibold text-white tabular-nums">{stat.value}</span>
+                  <span className="text-white/65">{stat.label}</span>
                 </div>
-                {i < TRUST_METRICS.length - 1 && (
-                  <span className="w-1 h-1 rounded-full bg-white/20" />
+                {i < TRUST_STATS.length - 1 && (
+                  <span aria-hidden="true" className="h-3 w-px bg-white/20" />
                 )}
               </React.Fragment>
             ))}
           </div>
         </motion.div>
-      </div>
+      </header>
 
-      {/* ─── BOTTOM FLOATING CARD BODY ────────────────────────────── */}
-      <div className="relative -mt-6 z-20 flex-1 flex flex-col justify-between bg-white rounded-t-[32px] shadow-[0_-12px_30px_rgba(10,37,64,0.08)] px-5 pt-6 pb-6">
-        
-        <div className="space-y-5">
-          {/* Subtle drag-pill handle */}
-          <div className="w-10 h-1 rounded-full bg-slate-200 mx-auto -mt-2 mb-3" />
-
-          {/* Value Proposition Pills (Clean 2-column grid) */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.25}
-            className="grid grid-cols-2 gap-2"
-          >
-            {HIGHLIGHTS.map((item) => (
-              <div 
-                key={item} 
-                className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100/90 text-left"
-              >
-                <div className="h-4.5 w-4.5 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                  <Check size={11} strokeWidth={3} />
-                </div>
-                <span className="text-[11px] font-semibold text-slate-700 leading-tight">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </motion.div>
-
-          {/* Prominent Action Buttons with Emil Kowalski Direct Touch Physics */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.35}
-            className="flex flex-col gap-2.5 pt-1"
-          >
-            <motion.div
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 450, damping: 25 }}
-            >
-              <Link
-                to="/login?tab=register"
-                className="w-full h-12 flex items-center justify-center gap-2 rounded-2xl font-bold text-[13.5px] text-white shadow-md shadow-[#0A2540]/25 bg-[#0A2540] hover:bg-[#0A2540]/90 transition-colors"
-              >
-                <span>Create Account</span>
-                <ArrowRight size={15} />
-              </Link>
-            </motion.div>
-
-            <motion.div
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 450, damping: 25 }}
-            >
-              <Link
-                to="/login"
-                className="w-full h-11 flex items-center justify-center rounded-2xl font-bold text-[13px] text-slate-700 border border-slate-200/90 bg-white hover:bg-slate-50 transition-colors"
-              >
-                Sign In
-              </Link>
-            </motion.div>
-          </motion.div>
+      {/* ─── BOTTOM ACTION SHEET ────────────────────────────────────────── */}
+      <main className="relative z-20 -mt-5 rounded-t-[28px] bg-white shadow-[0_-10px_28px_rgba(10,37,64,0.16)] px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        {/* Borderless 2x2 feature grid */}
+        <div className="mb-6 grid grid-cols-2 gap-x-4 gap-y-3">
+          {FEATURES.map((feature) => (
+            <div key={feature} className="flex items-start gap-2">
+              <span className="mt-[1px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <Check size={11} strokeWidth={2.75} aria-hidden="true" />
+              </span>
+              <span className="text-[12px] font-medium leading-snug text-slate-700">
+                {feature}
+              </span>
+            </div>
+          ))}
         </div>
 
-        {/* Clean, Non-Crowded Footer */}
-        <motion.footer
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={0.45}
-          className="mt-6 pt-4 border-t border-slate-100 flex flex-col items-center gap-2 text-center"
-        >
-          <div className="flex items-center gap-3 text-[11px] font-medium text-slate-400">
-            <a href="#" className="hover:text-slate-600 transition-colors">Support</a>
-            <span className="w-1 h-1 rounded-full bg-slate-200" />
-            <a href="#" className="hover:text-slate-600 transition-colors">Privacy</a>
-            <span className="w-1 h-1 rounded-full bg-slate-200" />
-            <a href="#" className="hover:text-slate-600 transition-colors">Terms</a>
+        {/* CTA stack */}
+        <div className="flex flex-col gap-2.5">
+          <Link
+            to="/login?tab=register"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0A2540] text-[14px] font-semibold text-white shadow-sm transition hover:bg-[#0d3054] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540] focus-visible:ring-offset-2"
+          >
+            Create Account
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+
+          <Link
+            to="/login"
+            className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-200 bg-white text-[14px] font-semibold text-[#0A2540] transition hover:bg-slate-50 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540] focus-visible:ring-offset-2"
+          >
+            Sign In
+          </Link>
+        </div>
+
+        {/* Minimal footer */}
+        <footer className="mt-6 border-t border-slate-100 pt-4 flex flex-col items-center gap-1.5 text-center">
+          <div className="flex items-center gap-3 text-[11.5px] font-medium text-slate-400">
+            <a href="#" className="py-1 px-0.5 hover:text-[#0A2540] transition-colors">
+              Support
+            </a>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <a href="#" className="py-1 px-0.5 hover:text-[#0A2540] transition-colors">
+              Privacy
+            </a>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <a href="#" className="py-1 px-0.5 hover:text-[#0A2540] transition-colors">
+              Terms
+            </a>
           </div>
 
-          <p className="text-[10px] text-slate-400 font-medium">
+          <p className="text-[11px] text-slate-400/80">
             &copy; {new Date().getFullYear()} EduCore · 🇰🇪 Designed for Kenya
           </p>
-        </motion.footer>
-
-      </div>
-
+        </footer>
+      </main>
     </div>
   );
 }
